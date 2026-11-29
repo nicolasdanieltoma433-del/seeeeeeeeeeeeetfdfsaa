@@ -1,0 +1,23 @@
+# Encabezados para Netlify (https://docs.netlify.com/routing/headers/)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Imágenes y recursos: 30 días en caché. Si reemplazás una imagen, cambiale el nombre al archivo.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/og-image.jpg
+  Cache-Control: public, max-age=604800
+
+/favicon.*
+  Cache-Control: public, max-age=2592000
+
+/gracias
+  X-Robots-Tag: noindex
+/gracias.html
+  X-Robots-Tag: noindex
+/404.html
+  X-Robots-Tag: noindex

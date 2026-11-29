@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outlet de Casas — Sistema Wood Frame</title>
+<meta name="description" content="Sistema constructivo Wood Frame de Outlet de Casas: 80% fabricado en fábrica, 20% montado en el terreno. Recorrido 3D interactivo, dossier técnico y simulador de etapas.">
+<meta name="theme-color" content="#1F2A24">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn, X). Al conectar el dominio definitivo,
+     og:image/og:url pasan a URL absoluta y se agrega <link rel="canonical">. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Outlet de Casas">
+<meta property="og:title" content="Outlet de Casas — Sistema Wood Frame">
+<meta property="og:description" content="Viviendas y ampliaciones en seco: 80% fabricado en fábrica, 20% montado en tu terreno. Recorré el sistema en 3D y pedí tu presupuesto.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vivienda construida con el sistema Wood Frame de Outlet de Casas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>/* precarga de la foto de la casa (no aplica al abrir con doble clic) */
+if (location.protocol !== 'file:') { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.type = 'image/webp'; pl.href = 'assets/casa.webp'; pl.crossOrigin = 'anonymous'; document.head.appendChild(pl); }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Inter+Tight:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1EA; --paper-2:#ECE6DA; --paper-3:#E2D9C8;
+  --ink:#17140F; --ink-2:#4A443B; --ink-3:#675F54;
+  --wood:#B59472; --wood-d:#7A5C3F; --wood-l:#D9C3A5;
+  --forest:#1F2A24; --forest-2:#2C3B33; --forest-3:#3E5246;
+  --brand:#0E3B8C;
+  --line:rgba(23,20,15,.14); --line-l:rgba(244,241,234,.18);
+  --serif:"Fraunces", "Times New Roman", serif;
+  --sans:"Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gutter:clamp(16px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--forest);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--serif)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ───────── LOADER ───────── */
+#loader{position:fixed;inset:0;z-index:100;background:var(--forest);color:var(--paper);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-inner{display:grid;gap:18px;justify-items:center;text-align:center;padding:24px}
+.ld-word{font-family:var(--serif);font-size:clamp(34px,6vw,64px);font-weight:400;letter-spacing:-.02em;line-height:1}
+.ld-word em{font-style:italic;color:var(--wood-l)}
+.ld-bar{width:min(260px,60vw);height:1px;background:var(--line-l);position:relative;overflow:hidden}
+.ld-bar i{position:absolute;inset:0;background:var(--wood-l);transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
+.ld-pct{opacity:.7}
+
+/* ───────── NAV ───────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gutter);color:#fff;transition:background .5s var(--ease),color .5s var(--ease),box-shadow .5s}
+.nav.on-paper{background:rgba(244,241,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav.on-forest{background:rgba(31,42,36,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--paper)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;filter:drop-shadow(0 1px 8px rgba(10,30,60,.25))}
+.nav.on-paper .logo,.nav.on-forest .logo{filter:none}
+.logo svg{width:34px;height:28px;flex:none}
+.logo-t{display:grid;line-height:.92}
+.logo-t b{font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.01em}
+.logo-t b span{font-weight:500;font-style:italic;font-family:var(--serif)}
+.logo-t small{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;opacity:.8;margin-top:4px}
+@media (max-width:420px){.logo-t small{letter-spacing:.12em;font-size:7.5px;white-space:nowrap}}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{text-decoration:none;background:none;border:0;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.01em;opacity:.9;transition:background .3s,opacity .3s}
+.nav-links a:hover{opacity:1;background:rgba(255,255,255,.14)}
+.nav.on-paper .nav-links a:hover{background:rgba(23,20,15,.06)}
+.nav-cta{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:13px 22px;font-weight:600;font-size:14px;letter-spacing:.01em;text-decoration:none;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--forest-2)}
+.btn-wood{background:var(--wood-d);color:#fff}
+.btn-wood:hover{background:#5F4630}
+.btn-wa{background:#0F7A41;color:#fff;padding:16px 26px;font-size:15px}
+.btn-wa:hover{background:#0B6234;box-shadow:0 14px 34px -14px rgba(15,122,65,.8)}
+.btn-sm{padding:9px 15px;font-size:12.5px}
+.nav .btn-ghost{color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.nav.on-paper .btn-ghost{background:transparent}
+.nav.on-paper .btn-light{background:var(--ink);color:var(--paper)}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0}
+.icon-btn svg{width:18px;height:18px}
+
+/* ───────── STAGE (ACTO 1 + 2) ───────── */
+#stage{position:relative;height:640vh;background:var(--forest)}
+.stage-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(10,18,14,.38) 100%)}
+.scrim{position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;background:linear-gradient(rgba(12,22,18,.38),rgba(12,22,18,0))}
+.hero-ui{position:absolute;inset:0;pointer-events:none;color:#fff}
+.hero-ui [data-hero]{pointer-events:auto}
+.hero-copy{position:absolute;left:var(--gutter);bottom:clamp(22px,4.5vh,48px);max-width:min(640px,52vw)}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;opacity:.9}
+.hero-eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.hero-lead{font-family:var(--serif);font-weight:350;font-size:clamp(22px,2vw,30px);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.hero-lead em{font-style:italic;color:var(--wood-l)}
+.hero-sub{margin:0 0 18px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.75);max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-side{position:absolute;right:var(--gutter);bottom:clamp(96px,13vh,120px);display:grid;gap:14px;justify-items:end;text-align:right}
+.hero-stat{display:flex;align-items:baseline;gap:10px}
+.hero-stat b{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,52px);line-height:1;letter-spacing:-.03em}
+.hero-stat span{max-width:110px;text-align:left;font-size:12px;line-height:1.3;color:rgba(255,255,255,.75)}
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:rgba(255,255,255,.75)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(rgba(255,255,255,.9),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hero-tag{position:absolute;top:84px;right:var(--gutter);display:grid;gap:4px;text-align:right;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(10,40,80,.35)}
+
+/* Hotspots */
+.hs-layer{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
+.is-tour .hs-layer{opacity:1}
+.is-tour .hs-layer .hs{pointer-events:auto}
+.hs{position:absolute;left:0;top:0;width:0;height:0;border:0;background:none;padding:0;will-change:transform}
+.hs-core{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(244,241,234,.92);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);transition:transform .45s var(--ease),background .3s,color .3s}
+.hs-ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.9);animation:ring 2.4s var(--ease) infinite}
+.hs-ring.r2{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.hs-label{position:absolute;left:30px;top:-15px;white-space:nowrap;background:rgba(23,20,15,.78);color:var(--paper);padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.01em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s var(--ease);pointer-events:none}
+.hs:hover .hs-label,.hs:focus-visible .hs-label,.hs.active .hs-label{opacity:1;transform:none}
+.hs:hover .hs-core{transform:scale(1.12)}
+.hs.active .hs-core{background:var(--wood);color:#fff;transform:scale(1.18)}
+.has-active .hs:not(.active){opacity:.55}
+.hs{transition:opacity .4s}
+.hs.flip .hs-label{left:auto;right:30px;transform:translateX(6px)}
+.hs.flip:hover .hs-label,.hs.flip.active .hs-label{transform:none}
+
+/* Tour panel */
+.tour-ui{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
+.is-tour .tour-ui{opacity:1}
+.is-tour .tour-ui .tp.on,.is-tour .tour-ui .tour-bar,.is-tour .tour-ui .tour-hint{pointer-events:auto}
+.tour-panels{position:absolute;left:var(--gutter);top:52%;width:min(420px,36vw)}
+.tp{position:absolute;left:0;top:0;translate:0 -50%;width:100%;max-height:72vh;overflow:auto;overscroll-behavior:contain;background:rgba(244,241,234,.95);color:var(--ink);border-radius:22px;padding:26px 26px 24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;scrollbar-width:thin}
+.tp.on{visibility:visible}
+.tp-k{display:flex;justify-content:space-between;color:var(--wood-d);margin-bottom:14px}
+.tp h3{font-family:var(--serif);font-weight:380;font-size:clamp(26px,2.2vw,34px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+.tp h3 em{font-style:italic;color:var(--wood-d)}
+.tp p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px}
+.tp-steps{display:grid;gap:10px;margin:16px 0}
+.tp-step{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tp-step b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--wood-d)}
+.tp-step h4{margin:0 0 4px;font-size:14px;font-weight:650}
+.tp-step ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
+.tp-step li::before{content:"— ";color:var(--wood)}
+.tp-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.tp-imgs img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.tp-imgs figcaption{font-size:11px;color:var(--ink-3);margin-top:5px}
+.tp-circles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+.tp-circles figure{margin:0;display:grid;gap:10px;justify-items:start}
+.tp-circles img{width:100%;max-width:150px;aspect-ratio:1;object-fit:cover;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 66%,transparent 67.5%);mask-image:radial-gradient(circle,#000 66%,transparent 67.5%)}
+.tp-circles h4{margin:0;font-size:13.5px;font-weight:650}
+.tp-circles p{margin:2px 0 0;font-size:12.5px;line-height:1.4}
+.tp-wide{width:100%;aspect-ratio:2.1;object-fit:cover;border-radius:14px;margin:4px 0 16px}
+.tp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tour-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(20px,4vh,40px);display:flex;align-items:center;gap:14px;color:#fff;background:rgba(23,20,15,.42);padding:8px 8px 8px 20px;border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.tb-text{display:grid;line-height:1.1;min-width:170px}
+.tb-text .mono{opacity:.7;font-size:10px}
+.tb-text b{font-family:var(--serif);font-weight:400;font-style:italic;font-size:21px;letter-spacing:-.01em}
+.tb-arrows{display:flex;gap:6px}
+.tb-arrows button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;transition:background .3s}
+.tb-arrows button:hover{background:rgba(255,255,255,.28)}
+.tb-arrows svg{width:18px;height:18px}
+.tb-dots{display:flex;gap:6px}
+.tb-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s,transform .3s}
+.tb-dots i.on{background:#fff;transform:scale(1.3)}
+.tour-hint{position:absolute;left:50%;top:92px;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 1px 12px rgba(10,30,60,.45);transition:opacity .4s}
+.tour-hint b{display:block;font-family:var(--serif);font-weight:350;font-size:clamp(24px,3vw,40px);letter-spacing:-.02em;line-height:1.05}
+.tour-hint b em{font-style:italic}
+.tour-hint span{display:block;margin-top:8px}
+.hide{opacity:0 !important;pointer-events:none !important}
+
+/* WebGL fallback (si el navegador no soporta WebGL2) */
+.fb{display:none;position:absolute;inset:0;background:linear-gradient(#8FC3EE,#BFDDF6 40%,#1F2A24 62%,#121a16)}
+.no-webgl .fb{display:block}
+.no-webgl #gl{display:none}
+.fb-scene{position:absolute;left:50%;top:62%;width:min(86vw,150vh);transform:translate(-50%,-100%)}
+.fb-scene > img,.fb-title{position:absolute;left:0;top:0;width:100%}
+.fb-scene .fb-bg{position:relative}
+.fb-title{top:-2%;text-align:center;font-family:var(--serif);font-weight:600;color:#F7F3EA;font-size:min(11.5vw,20vh);line-height:1;letter-spacing:-.02em}
+.fb-refl{top:100% !important;transform:scaleY(-1);opacity:.35;filter:blur(2px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 72%);mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 72%)}
+.fb-fg{-webkit-mask-mode:luminance;mask-mode:luminance;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+
+/* ───────── DOSSIER (ACTO 3) ───────── */
+.dossier{position:relative;z-index:3;background:var(--forest);padding:0 0 0}
+.sheet{background:var(--paper);color:var(--ink);clip-path:inset(6% 5% 0 5% round 28px);will-change:clip-path}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+.d-head{padding:clamp(100px,14vh,160px) 0 clamp(40px,6vh,70px);border-bottom:1px solid var(--line);position:relative}
+.d-meta{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--ink-3);margin-bottom:clamp(28px,5vh,56px)}
+.d-meta span:first-child{color:var(--wood-d)}
+.d-title{font-family:var(--serif);font-weight:330;font-size:clamp(44px,8.4vw,128px);line-height:.92;letter-spacing:-.035em;margin:0;max-width:12ch}
+.d-title em{font-style:italic;color:var(--wood-d);font-weight:300}
+.d-lead{display:grid;grid-template-columns:1fr minmax(0,460px);gap:24px;align-items:end;margin-top:clamp(28px,5vh,48px)}
+.d-lead p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink-2)}
+.d-lead .mono{color:var(--ink-3)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpi{padding:clamp(26px,4vh,44px) clamp(10px,1.6vw,24px) clamp(26px,4vh,44px) 0;border-right:1px solid var(--line)}
+.kpi + .kpi{padding-left:clamp(14px,2vw,28px)}
+.kpi:last-child{border-right:0}
+.kpi .mono{color:var(--ink-3);display:block;margin-bottom:14px}
+.kpi b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(52px,7vw,104px);line-height:.9;letter-spacing:-.05em}
+.kpi b small{font-size:.42em;letter-spacing:-.02em;margin-left:4px;color:var(--wood-d)}
+.kpi p{margin:12px 0 0;font-size:14px;color:var(--ink-2);max-width:220px}
+.d-block{padding:clamp(56px,10vh,120px) 0;border-bottom:1px solid var(--line)}
+.d-block-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);margin-bottom:clamp(30px,5vh,56px);align-items:end}
+.d-num{color:var(--wood-d);display:block;margin-bottom:16px}
+.d-h{font-family:var(--serif);font-weight:350;font-size:clamp(34px,4.6vw,66px);line-height:.98;letter-spacing:-.03em;margin:0}
+.d-h em{font-style:italic;color:var(--wood-d)}
+.d-block-head p{margin:0;font-size:16.5px;color:var(--ink-2);max-width:560px}
+
+/* Proceso tabs */
+.split{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-bottom:26px;box-shadow:inset 0 0 0 1px var(--line)}
+.split div{display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:600;font-size:14px}
+.split .s80{flex:80;background:var(--forest);color:var(--paper)}
+.split .s20{flex:20;background:var(--wood-d);color:#fff}
+.split b{font-family:var(--serif);font-weight:300;font-size:30px;letter-spacing:-.03em}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-right:1px solid var(--line);text-align:left;padding:22px 20px 20px 0;display:grid;gap:6px;position:relative;color:var(--ink-3);transition:color .3s}
+.tab + .tab{padding-left:20px}
+.tab:last-child{border-right:0}
+.tab b{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.8vw,26px);letter-spacing:-.02em;line-height:1.1}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--wood-d);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.tab + .tab::after{left:20px}
+.tab.on{color:var(--ink)}
+.tab.on::after{transform:scaleX(1)}
+.tab:hover{color:var(--ink)}
+.tabpanes{position:relative;margin-top:clamp(26px,4vh,44px)}
+.tabpane{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.tabpane.on{display:grid}
+.tabpane figure{margin:0}
+.tabpane img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.tabpane figcaption{margin-top:10px;color:var(--ink-3)}
+.tabpane h3{font-family:var(--serif);font-weight:380;font-size:clamp(28px,2.6vw,40px);letter-spacing:-.025em;line-height:1.02;margin:0 0 14px}
+.tabpane > div > p{color:var(--ink-2);margin:0 0 22px}
+.checklist{list-style:none;margin:0;padding:0;counter-reset:c}
+.checklist li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.checklist li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--wood-d);padding-top:4px}
+.checklist li small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.route{display:flex;align-items:center;gap:14px;margin:0 0 22px;flex-wrap:wrap}
+.route span{padding:8px 14px;border-radius:999px;background:var(--paper-2);font-size:13px;font-weight:550}
+.route svg{width:22px;height:22px;color:var(--wood-d)}
+.truck{width:100%;height:auto;border-radius:18px;background:var(--paper-2)}
+
+/* Beneficios */
+.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.bf{display:grid;grid-template-columns:72px 1fr 28px;gap:16px;padding:26px 20px 26px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;align-items:start;transition:background .35s}
+.benefits .bf:nth-child(odd){border-right:1px solid var(--line)}
+.benefits .bf:nth-child(even){padding-left:24px}
+.bf:hover{background:rgba(181,148,114,.08)}
+.bf-n{font-family:var(--serif);font-weight:300;font-size:46px;line-height:.9;letter-spacing:-.04em;color:var(--wood)}
+.bf-t{display:block;margin:4px 0 6px;font-size:18px;font-weight:650;letter-spacing:-.01em}
+.bf-s{display:block;color:var(--ink-2);font-size:14.5px}
+.bf .bf-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.bf .bf-more > span{overflow:hidden;display:block}
+.bf .bf-m{display:block;padding-top:10px;color:var(--ink-3);font-size:13.5px}
+.bf.open .bf-more{grid-template-rows:1fr}
+.bf-plus{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;margin-top:4px;transition:transform .4s var(--ease),background .3s}
+.bf.open .bf-plus{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.bf-plus svg{width:12px;height:12px}
+.bf.wide{grid-column:1/-1;border-right:0 !important;padding-left:0 !important}
+.bf.highlight{background:var(--forest);color:var(--paper);padding-left:24px !important;padding-right:24px;border-radius:0}
+.bf.highlight .bf-s{color:rgba(244,241,234,.78)}
+.bf.highlight .bf-m{color:rgba(244,241,234,.6)}
+.bf.highlight .bf-plus{box-shadow:inset 0 0 0 1px rgba(244,241,234,.3)}
+.bf.highlight.open .bf-plus{background:var(--paper);color:var(--ink)}
+.bf.highlight .bf-n{color:var(--wood-l)}
+
+/* Memoria constructiva */
+.memoria{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.spec{border-top:1px solid var(--line)}
+.spec-row{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.spec-row dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood-d);padding-top:3px}
+.spec-row dd{margin:0;font-size:15.5px}
+.spec-row dd b{font-weight:650}
+.drawings{display:grid;gap:16px}
+.drawing{background:var(--paper-2);border-radius:18px;padding:18px 18px 14px;position:relative}
+.drawing svg{width:100%;height:auto;display:block}
+.drawing .mono{color:var(--ink-3);display:flex;justify-content:space-between;margin-top:8px;font-size:10px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.views figure{margin:0}
+.views img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.views figcaption{margin-top:6px;color:var(--ink-3);font-size:10px}
+.on-sobre{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(36px,6vh,64px)}
+.on-sobre div{border-top:2px solid var(--ink);padding-top:14px}
+.on-sobre h4{margin:0 0 4px;font-size:16px}
+.on-sobre p{margin:0;color:var(--ink-2);font-size:14px}
+
+/* Simulador */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sim-controls{display:grid;gap:30px}
+.ctl h4{margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:650}
+.ctl h4 .mono{color:var(--ink-3);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:var(--paper-2);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:550;transition:background .3s,color .3s,transform .3s var(--ease)}
+.chip:hover{background:var(--paper-3)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.range{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.range output{font-family:var(--serif);font-size:34px;font-weight:350;letter-spacing:-.03em;min-width:110px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--wood-d) var(--fill,30%),var(--paper-3) var(--fill,30%))}
+input[type=range]::-moz-range-track{height:2px;background:var(--paper-3)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--wood-d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:-10px;box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--line)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0;box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--line)}
+.steppers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--paper-2);border-radius:14px;padding:8px 8px 8px 16px;font-size:14px;font-weight:550}
+.stepper div{display:flex;align-items:center;gap:8px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:var(--paper);font-size:18px;line-height:1;display:grid;place-items:center}
+.stepper button:hover{background:#fff}
+.stepper output{min-width:18px;text-align:center;font-family:var(--mono)}
+.toggles{display:grid;gap:8px;margin-top:10px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper-2);border-radius:14px;padding:12px 14px 12px 16px;font-size:14px;font-weight:550;cursor:pointer}
+.toggle small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px}
+.toggle input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:999px;background:var(--paper-3);position:relative;flex:none;cursor:pointer;transition:background .3s}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .35s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle input:checked{background:var(--forest)}
+.toggle input:checked::after{transform:translateX(18px)}
+.bases{display:grid;gap:8px}
+.base{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;background:var(--paper-2);cursor:pointer;transition:background .3s,box-shadow .3s}
+.base input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3);margin:2px 0 0;transition:box-shadow .25s}
+.base input:checked{box-shadow:inset 0 0 0 5.5px var(--ink)}
+.base:has(input:checked){background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.base b{display:block;font-size:14.5px;font-weight:600}
+.base small{color:var(--ink-3);font-size:12.5px}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mod{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:550;text-align:left;transition:background .3s,box-shadow .3s}
+.mod:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--ink-3)}
+.mod span{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.mod:disabled{opacity:.4;cursor:not-allowed}
+.sim-out{position:sticky;top:90px;background:var(--forest);color:var(--paper);border-radius:24px;padding:clamp(20px,2.4vw,32px);display:grid;gap:22px}
+.sim-out .mono{color:rgba(244,241,234,.6)}
+.so-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.so-big{font-family:var(--serif);font-weight:300;font-size:clamp(54px,6vw,88px);line-height:.88;letter-spacing:-.05em}
+.so-big small{font-size:.36em;letter-spacing:-.01em;margin-left:6px;color:var(--wood-l)}
+.so-meta{text-align:right;display:grid;gap:4px}
+.so-meta b{font-family:var(--serif);font-weight:350;font-size:30px;letter-spacing:-.03em;line-height:1}
+.plan{position:relative;min-height:150px;border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;
+  background-color:rgba(244,241,234,.04);background-image:linear-gradient(rgba(244,241,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.07) 1px,transparent 1px);background-size:18px 18px;box-shadow:inset 0 0 0 1px rgba(244,241,234,.12)}
+.blk{min-height:118px;border-radius:8px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;line-height:1.25;color:var(--ink);background:var(--wood-l);box-shadow:inset 0 0 0 1.5px rgba(23,20,15,.25);transition:flex-grow .6s var(--ease);min-width:62px;overflow:hidden}
+.blk b{font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.blk.e1{background:var(--paper)}
+.blk.semi{background:repeating-linear-gradient(135deg,rgba(217,195,165,.9) 0 6px,rgba(217,195,165,.35) 6px 12px)}
+.blk.e2{background:#E7D3B6}.blk.e3{background:#D9BE98}.blk.e4{background:#CBAA80}.blk.e5{background:#BE996F}.blk.e6{background:#B08A61}.blk.e7{background:#A47E57}
+.so-stages{display:grid;gap:8px;max-height:260px;overflow:auto;scrollbar-width:thin}
+.so-stage{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(244,241,234,.06);font-size:13.5px}
+.so-stage .mono{color:var(--wood-l)}
+.so-stage .bar{display:flex;width:70px;height:6px;border-radius:3px;overflow:hidden}
+.so-stage .bar i:first-child{flex:80;background:var(--paper)}
+.so-stage .bar i:last-child{flex:20;background:var(--wood)}
+.so-stage button{border:0;background:none;color:rgba(244,241,234,.6);width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.so-stage button:hover{background:rgba(244,241,234,.12);color:#fff}
+.so-stage button svg{width:12px;height:12px}
+.so-notes{display:grid;gap:6px;font-size:13px;color:rgba(244,241,234,.78)}
+.so-notes div{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.so-notes div::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--wood-l);margin-top:7px}
+.so-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ───────── CONTACTO (ACTO 4) ───────── */
+.contact{position:relative;z-index:3;background:var(--forest);color:var(--paper);padding:clamp(80px,14vh,150px) 0 clamp(50px,8vh,90px)}
+.c-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(36px,6vh,64px)}
+.c-title{font-family:var(--serif);font-weight:320;font-size:clamp(42px,7vw,104px);line-height:.92;letter-spacing:-.04em;margin:0}
+.c-title em{font-style:italic;color:var(--wood-l)}
+.c-head p{margin:0;color:rgba(244,241,234,.72);font-size:16.5px}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.c-card{border-radius:24px;padding:clamp(20px,2.6vw,34px);background:rgba(244,241,234,.05);box-shadow:inset 0 0 0 1px rgba(244,241,234,.12)}
+.c-card h3{margin:0 0 18px;font-size:13px}
+.c-sum{margin:0;display:grid}
+.c-sum div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid rgba(244,241,234,.12);font-size:14.5px}
+.c-sum dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,241,234,.55);padding-top:3px}
+.c-sum dd{margin:0}
+.c-sum .em{font-family:var(--serif);font-size:24px;font-weight:350;letter-spacing:-.02em;line-height:1.1}
+.c-form{display:grid;gap:12px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+.field input,.field textarea{width:100%;border:0;border-radius:12px;padding:13px 15px;background:rgba(244,241,234,.08);color:var(--paper);font:inherit;font-size:15px;box-shadow:inset 0 0 0 1px rgba(244,241,234,.14);transition:box-shadow .3s,background .3s;resize:vertical}
+.field input:focus,.field textarea:focus{outline:0;background:rgba(244,241,234,.12);box-shadow:inset 0 0 0 1px var(--wood-l)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(244,241,234,.38)}
+.c-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.c-note{font-size:12.5px;color:rgba(244,241,234,.55)}
+.ideal{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ideal span{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(244,241,234,.2);font-size:13px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(50px,8vh,90px);border-top:1px solid rgba(244,241,234,.14)}
+.trust div{display:flex;gap:14px;align-items:center;padding:22px 18px 0 0;font-size:14px;color:rgba(244,241,234,.8)}
+.trust svg{width:26px;height:26px;color:var(--wood-l);flex:none}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid rgba(244,241,234,.14);color:rgba(244,241,234,.5);font-size:12.5px}
+.foot .logo{color:var(--paper);filter:none}
+
+/* Dialog + toast */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(15,20,17,.55);backdrop-filter:blur(4px)}
+.dlg{padding:26px;display:grid;gap:16px}
+.dlg h3{margin:0;font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.02em}
+.dlg p{margin:0;color:var(--ink-2);font-size:14px}
+.drop{display:grid;gap:6px;padding:16px;border-radius:14px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:550}
+.drop small{font-weight:400;color:var(--ink-3)}
+.drop input{font-size:13px}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-size:13.5px;max-width:min(560px,calc(100vw - 32px));box-shadow:0 20px 50px -20px rgba(0,0,0,.6);transition:opacity .4s,transform .5s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+[data-reveal]{opacity:0;transform:translateY(26px)}
+[hidden]{display:none !important}
+.hero-link{background:none;border:0;padding:12px 6px;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45);transition:text-decoration-color .3s}
+.hero-link:hover{text-decoration-color:#fff}
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:#0F7A41;color:#fff;text-decoration:none;font-weight:650;font-size:14.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);transition:transform .4s var(--ease),background .3s,bottom .5s var(--ease)}
+.wa-fab:hover{background:#0B6234;transform:translateY(-2px)}
+.wa-fab svg{width:24px;height:24px;flex:none}
+.no-js [data-reveal]{opacity:1;transform:none}
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .tour-panels{width:min(400px,44vw)}
+  .benefits{grid-template-columns:1fr}
+  .benefits .bf:nth-child(odd){border-right:0}
+  .benefits .bf:nth-child(even){padding-left:0}
+  .sim{grid-template-columns:1fr}
+  .sim-out{position:relative;top:0}
+  .memoria{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .hero-side{display:none}
+  .hero-actions{padding-right:68px}
+  .wa-fab{right:14px;bottom:14px;width:56px;padding:0;justify-content:center}
+  .wa-fab span{display:none}
+  body.in-tour .wa-fab{bottom:calc(47svh + 22px)}
+  .hero-tag{display:none}
+  .hero-copy{right:var(--gutter);max-width:none;bottom:22px}
+  .hero-sub{font-size:14px;margin-bottom:16px}
+  .scroll-cue{display:none}
+  .tour-panels{left:12px;right:12px;width:auto;top:auto;bottom:12px;height:47svh}
+  .tp{top:auto;bottom:0;translate:none;max-height:47svh;padding:20px 20px 18px;border-radius:20px}
+  .tp h3{font-size:26px}
+  .tour-bar{left:12px;right:12px;transform:none;bottom:auto;top:70px;justify-content:space-between;padding:6px 6px 6px 16px}
+  .tb-text{min-width:0}
+  .tb-text b{font-size:18px}
+  .tb-dots{display:none}
+  .tb-arrows button{width:40px;height:40px}
+  .tour-hint{top:auto;bottom:calc(47svh + 26px)}
+  .is-ov .tour-hint{bottom:26%}
+  .hs-label{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .kpi:nth-child(3){padding-left:0}
+  .d-lead,.d-block-head,.c-head,.c-grid{grid-template-columns:1fr}
+  .tabs{grid-template-columns:1fr}
+  .tab{border-right:0;border-bottom:1px solid var(--line);padding:16px 0 !important}
+  .tab:last-child{border-bottom:0}
+  .tab::after{left:0 !important}
+  .tabpane{grid-template-columns:1fr}
+  .spec-row{grid-template-columns:1fr;gap:4px}
+  .on-sobre{grid-template-columns:1fr}
+  .mods{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr}
+  .c-sum div{grid-template-columns:1fr;gap:2px}
+  .split b{font-size:22px}
+  .split div{padding:0 12px;font-size:12px}
+  .nav .btn-ghost .lbl{display:none}
+  .bf{grid-template-columns:52px 1fr 28px}
+  .bf-n{font-size:36px}
+}
+@media (max-width:820px) and (max-height:700px){ .hero-sub{display:none} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body class="no-js">
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="mono">Outlet de Casas · Construcción en seco</div>
+    <div class="ld-word">Wood <em>Frame</em></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="mono ld-pct" id="ldPct">0%</div>
+  </div>
+</div>
+
+<!-- ───────── NAV ───────── -->
+<header class="nav" id="nav">
+  <a class="logo" href="./" data-go="top" aria-label="Outlet de Casas — inicio">
+    <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16 20 3l17 13"/><path d="M9 12v17h22V12" stroke-width="2.2"/></svg>
+    <span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>CONSTRUCCIÓN EN SECO</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#stage" data-go="tour">Recorrido</a>
+    <a href="#proceso" data-go="proceso">Proceso</a>
+    <a href="#beneficios" data-go="beneficios">Beneficios</a>
+    <a href="#simulador" data-go="simulador">Simulador</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="btn btn-ghost btn-sm" id="imgBtn" hidden aria-label="Usar mi imagen de la casa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="lbl">Tu imagen</span></button>
+    <a class="btn btn-light btn-sm" href="#contacto" data-go="contacto">Presupuesto</a>
+  </div>
+</header>
+
+<main>
+<!-- ───────── ACTO 1 + ACTO 2 · ESCENA 3D ───────── -->
+<section id="stage" aria-label="Escena 3D de la vivienda">
+  <div class="stage-sticky" id="sticky">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- Fallback sin WebGL: mismas capas con CSS (reflejo scaleY(-1), opacity .35, blur 2px, máscara degradada) -->
+    <div class="fb" aria-hidden="true">
+      <div class="fb-scene" id="fbScene">
+        <img class="fb-bg" data-asset="casa" alt="">
+        <div class="fb-title" id="fbTitle">WOOD FRAME</div>
+        <img class="fb-fg" id="fbFg" data-asset="casa" alt="">
+        <img class="fb-refl" data-asset="casa" alt="">
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+    <div class="scrim"></div>
+
+    <!-- HERO UI -->
+    <div class="hero-ui" id="heroUi">
+      <div class="hero-tag mono" data-hero><span>Sistema constructivo</span><span>80% fábrica · 20% terreno</span></div>
+      <div class="hero-copy">
+        <div class="hero-eyebrow mono" data-hero>Construcción moderna, rápida y eficiente</div>
+        <h1 class="hero-lead" data-hero>Una forma inteligente de construir: <em>menos inversión,</em> más rapidez y excelente calidad.</h1>
+        <p class="hero-sub" data-hero>Viviendas, ampliaciones y proyectos por etapas: fabricado en fábrica, montado en tu terreno.</p>
+        <div class="hero-actions" data-hero>
+          <a class="btn btn-light" href="#contacto" data-go="contacto">Pedir presupuesto
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="hero-link" data-go="tour">Ver el recorrido 3D</button>
+        </div>
+      </div>
+      <div class="hero-side" data-hero>
+        <div class="hero-stat"><b>80%</b><span>fabricado en fábrica</span></div>
+        <div class="hero-stat"><b>50%</b><span>avance de obra hasta un 50% más rápido</span></div>
+      </div>
+      <div class="scroll-cue mono" data-hero><span>Desplazá</span><i></i></div>
+    </div>
+
+    <!-- HOTSPOTS anclados a la escena (posiciones en CONFIG.HOTSPOTS) -->
+    <div class="hs-layer" id="hsLayer">
+      <button class="hs" data-hs="0" aria-label="Hotspot 1: Proceso 80% fábrica, traslado y 20% obra"><span class="hs-ring"></span><span class="hs-ring r2"></span><span class="hs-core">01</span><span class="hs-label">Proceso 80 / 20</span></button>
+      <button class="hs" data-hs="1" aria-label="Hotspot 2: Confort térmico y acústico"><span class="hs-ring"></span><span class="hs-ring r2"></span><span class="hs-core">02</span><span class="hs-label">Confort térmico y acústico</span></button>
+      <button class="hs flip" data-hs="2" aria-label="Hotspot 3: Una vivienda que puede crecer con vos — abre el dossier"><span class="hs-ring"></span><span class="hs-ring r2"></span><span class="hs-core">03</span><span class="hs-label">Una vivienda que puede crecer con vos</span></button>
+    </div>
+
+    <!-- TOUR UI (ACTO 2) -->
+    <div class="tour-ui" id="tourUi">
+      <div class="tour-hint" id="tourHint">
+        <b>Recorrido <em>interactivo</em></b>
+        <span class="mono">Tocá un punto · o usá las flechas</span>
+      </div>
+
+      <div class="tour-panels" aria-live="polite">
+        <article class="tp" data-tp="0">
+          <div class="tp-k mono"><span>01 / 03</span><span>Proceso constructivo</span></div>
+          <h3>80% en fábrica.<br><em>20% en tu terreno.</em></h3>
+          <p>Un sistema industrializado que combina fabricación en un entorno organizado con un montaje rápido y limpio en el lote.</p>
+          <div class="tp-imgs">
+            <figure style="margin:0"><img src="assets/fabrica.webp" width="696" height="218" loading="lazy" decoding="async" alt="Paneles de entramado de madera armándose en fábrica"><figcaption class="mono">Fábrica · 80%</figcaption></figure>
+            <figure style="margin:0"><img src="assets/obra.webp" width="688" height="248" loading="lazy" decoding="async" alt="Paneles de madera montados en el terreno"><figcaption class="mono">Terreno · 20%</figcaption></figure>
+          </div>
+          <div class="tp-steps">
+            <div class="tp-step"><b>80%</b><div><h4>Fabricación en fábrica</h4><ul><li>Preparación y organización de materiales</li><li>Corte de piezas de madera</li><li>Armado de soleras y montantes</li><li>Construcción de paneles y muros</li><li>Incorporación de aislaciones</li><li>Preparación de cerramientos</li><li>Control y organización para el traslado</li></ul></div></div>
+            <div class="tp-step"><b>→</b><div><h4>Traslado al terreno</h4><ul><li>Paneles y componentes listos, llevados al lote</li></ul></div></div>
+            <div class="tp-step"><b>20%</b><div><h4>Montaje en obra</h4><ul><li>Base de apoyo según proyecto, o sobre losa existente previa evaluación técnica</li><li>Colocación de paneles, unión y fijación</li><li>Estructura de cubierta</li><li>Cerramientos, conexiones y terminaciones según presupuesto</li></ul></div></div>
+          </div>
+          <div class="tp-actions"><button class="btn btn-ink btn-sm" data-go="proceso">Ver proceso completo</button></div>
+        </article>
+
+        <article class="tp" data-tp="1">
+          <div class="tp-k mono"><span>02 / 03</span><span>Envolvente</span></div>
+          <h3>Confort térmico<br><em>y acústico.</em></h3>
+          <p>La envolvente se resuelve desde fábrica: las aislaciones se incorporan en los paneles antes de llegar a tu terreno.</p>
+          <div class="tp-circles">
+            <figure><img src="assets/aislacion-muro.webp" width="344" height="344" loading="lazy" decoding="async" alt="Lana de vidrio entre montantes de madera"><div><h4>Muros exteriores</h4><p>Lana de vidrio virgen + acústica como aislación termoacústica.</p></div></figure>
+            <figure><img src="assets/aislacion-techo.webp" width="344" height="344" loading="lazy" decoding="async" alt="Espuma aluminizada bajo la chapa del techo"><div><h4>Debajo de la cubierta</h4><p>Espuma con aluminio bajo la chapa: aislación térmica y menos condensación.</p></div></figure>
+          </div>
+          <div class="tp-actions"><button class="btn btn-ink btn-sm" data-go="memoria">Ver memoria constructiva</button></div>
+        </article>
+
+        <article class="tp" data-tp="2">
+          <div class="tp-k mono"><span>03 / 03</span><span>Dossier · Análisis</span></div>
+          <h3>Una vivienda que<br><em>puede crecer con vos.</em></h3>
+          <img class="tp-wide" src="assets/galeria.webp" width="616" height="290" loading="lazy" decoding="async" alt="Vista de la vivienda con galería opcional">
+          <p>Proyectá por etapas: empezá con lo que necesitás hoy y sumá ambientes, ampliá superficies o adaptá espacios mañana, con la planificación estructural adecuada desde el inicio.</p>
+          <div class="tp-actions">
+            <button class="btn btn-wood btn-sm" data-go="dossier">Abrir dossier técnico
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+            <button class="btn btn-ink btn-sm" data-go="simulador">Simular etapas</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="tour-bar" role="group" aria-label="Navegación del recorrido">
+        <div class="tb-text"><span class="mono" id="tbIdx">00 / 03</span><b id="tbName">Vista general</b></div>
+        <div class="tb-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="tb-arrows">
+          <button id="tbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button id="tbNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── ACTO 3 · DOSSIER TÉCNICO ───────── -->
+<section id="dossier" class="dossier" aria-label="Dossier técnico">
+  <div class="sheet" id="sheet">
+    <div class="wrap">
+      <header class="d-head">
+        <div class="d-meta mono"><span>Dossier técnico</span><span>Outlet de Casas</span><span>Sistema Wood Frame</span><span>Construcción en seco</span></div>
+        <h2 class="d-title" data-reveal>Construir <em>por etapas,</em> con método.</h2>
+        <div class="d-lead">
+          <span class="mono" data-reveal>Lámina 01 — Indicadores clave</span>
+          <p data-reveal>Un sistema industrializado que combina fabricación en fábrica y montaje en el terreno. Más rapidez, menos desperdicio y una obra limpia y organizada, con materiales de primera línea.</p>
+        </div>
+      </header>
+
+      <div class="kpis">
+        <div class="kpi" data-reveal><span class="mono">Fabricación</span><b><span data-count="80">0</span><small>%</small></b><p>del trabajo se realiza en fábrica, en un entorno organizado.</p></div>
+        <div class="kpi" data-reveal><span class="mono">Terreno</span><b><span data-count="20">0</span><small>%</small></b><p>se completa en el lote: montaje, fijación, cubierta y terminaciones.</p></div>
+        <div class="kpi" data-reveal><span class="mono">Etapas</span><b><span data-count="3">0</span></b><p>Fábrica · Traslado · Montaje.</p></div>
+        <div class="kpi" data-reveal><span class="mono">Crecimiento</span><b><span data-count="100">0</span><small>%</small></b><p>proyectable por etapas: tu vivienda crece con vos.</p></div>
+      </div>
+
+      <!-- Proceso -->
+      <section class="d-block" id="proceso">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 02 — Proceso</span><h3 class="d-h" data-reveal>Fabricación, traslado <em>y montaje.</em></h3></div>
+          <p data-reveal>La mayor parte de la obra se resuelve antes de llegar a tu terreno. Explorá cada etapa del proceso.</p>
+        </div>
+        <div class="split" data-reveal><div class="s80"><span>Fábrica</span><b>80%</b></div><div class="s20"><b>20%</b></div></div>
+        <div class="tabs" role="tablist" aria-label="Etapas del proceso" data-reveal>
+          <button class="tab on" role="tab" aria-selected="true" data-tab="0"><span class="mono">01 · 80%</span><b>Fabricación en fábrica</b></button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="1"><span class="mono">02</span><b>Traslado al terreno</b></button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="2"><span class="mono">03 · 20%</span><b>Montaje e instalación</b></button>
+        </div>
+        <div class="tabpanes">
+          <div class="tabpane on" role="tabpanel" data-pane="0">
+            <figure><img src="assets/fabrica.webp" width="696" height="218" loading="lazy" decoding="async" alt="Fabricación de paneles de madera en planta"><figcaption class="mono">Entorno organizado · paneles y muros</figcaption></figure>
+            <div>
+              <h3>El 80% de la obra, en fábrica.</h3>
+              <p>Se trabaja en un entorno organizado: cada pieza se prepara, corta y arma con planificación, lo que reduce tiempos y desperdicio.</p>
+              <ol class="checklist">
+                <li>Preparación y organización de materiales</li>
+                <li>Corte de piezas de madera</li>
+                <li>Armado de soleras y montantes</li>
+                <li>Construcción de paneles y muros</li>
+                <li>Incorporación de aislaciones<small>Lana de vidrio en muros exteriores.</small></li>
+                <li>Preparación de cerramientos</li>
+                <li>Control y organización para el traslado</li>
+              </ol>
+            </div>
+          </div>
+          <div class="tabpane" role="tabpanel" data-pane="1">
+            <figure>
+              <svg class="truck" viewBox="0 0 640 400" role="img" aria-label="Esquema del traslado de paneles al terreno">
+                <rect width="640" height="400" fill="#ECE6DA"/>
+                <g stroke="#17140F" stroke-opacity=".08">
+                  <path d="M0 40h640M0 80h640M0 120h640M0 160h640M0 200h640M0 240h640M0 280h640M0 320h640M0 360h640"/>
+                  <path d="M40 0v400M80 0v400M120 0v400M160 0v400M200 0v400M240 0v400M280 0v400M320 0v400M360 0v400M400 0v400M440 0v400M480 0v400M520 0v400M560 0v400M600 0v400"/>
+                </g>
+                <path d="M40 300h560" stroke="#17140F" stroke-width="2"/>
+                <g fill="#D9C3A5" stroke="#8A6A4B" stroke-width="2">
+                  <rect x="92" y="150" width="260" height="22" rx="2"/><rect x="92" y="176" width="260" height="22" rx="2"/><rect x="92" y="202" width="260" height="22" rx="2"/>
+                </g>
+                <g stroke="#8A6A4B" stroke-width="1.5" opacity=".7"><path d="M132 150v74M172 150v74M212 150v74M252 150v74M292 150v74M332 150v74"/></g>
+                <rect x="80" y="228" width="300" height="24" rx="4" fill="#1F2A24"/>
+                <path d="M380 252v-70h70l36 40v30z" fill="#1F2A24"/>
+                <path d="M398 198h44l24 26h-68z" fill="#F4F1EA" opacity=".8"/>
+                <g fill="#17140F"><circle cx="140" cy="268" r="20"/><circle cx="320" cy="268" r="20"/><circle cx="450" cy="268" r="20"/></g>
+                <g fill="#F4F1EA"><circle cx="140" cy="268" r="7"/><circle cx="320" cy="268" r="7"/><circle cx="450" cy="268" r="7"/></g>
+                <path d="M500 130c40 0 60 20 60 60" stroke="#B59472" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+                <path d="M553 182l7 10 7-11" stroke="#B59472" stroke-width="2" fill="none"/>
+                <text x="40" y="70" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" fill="#7A7266">FÁBRICA  →  LOTE</text>
+                <text x="40" y="350" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2" fill="#7A7266">PANELES Y COMPONENTES LISTOS</text>
+              </svg>
+              <figcaption class="mono">Esquema ilustrativo</figcaption>
+            </figure>
+            <div>
+              <h3>Del taller a tu lote.</h3>
+              <p>Los paneles y componentes, ya fabricados y con sus aislaciones incorporadas, se trasladan al terreno listos para montar.</p>
+              <div class="route"><span>Fábrica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Traslado</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Terreno</span></div>
+              <ol class="checklist">
+                <li>Paneles y componentes listos<small>Muros armados, aislados y preparados en fábrica.</small></li>
+                <li>Control y organización previa<small>Todo ordenado para un montaje ágil en el lote.</small></li>
+                <li>Llegada al terreno<small>Comienza el 20% restante de la obra.</small></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tabpane" role="tabpanel" data-pane="2">
+            <figure><img src="assets/obra.webp" width="688" height="248" loading="lazy" decoding="async" alt="Montaje de paneles de madera en el terreno"><figcaption class="mono">Montaje en terreno · 20%</figcaption></figure>
+            <div>
+              <h3>El 20% final, en tu terreno.</h3>
+              <p>Instalación a cargo de personal especializado y mano de obra calificada.</p>
+              <ol class="checklist">
+                <li>Base de apoyo según proyecto<small>O sobre losa existente, previa evaluación técnica.</small></li>
+                <li>Presentación y colocación de paneles</li>
+                <li>Unión y fijación</li>
+                <li>Estructura de cubierta</li>
+                <li>Cerramientos</li>
+                <li>Conexiones y terminaciones<small>Según lo incluido en el presupuesto.</small></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beneficios -->
+      <section class="d-block" id="beneficios">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 03 — Beneficios</span><h3 class="d-h" data-reveal>Siete razones <em>para elegir</em> el sistema.</h3></div>
+          <p data-reveal>Tocá cada punto para ver el detalle.</p>
+        </div>
+        <div class="benefits" id="benefits"></div>
+      </section>
+
+      <!-- Memoria constructiva -->
+      <section class="d-block" id="memoria">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 04 — Memoria constructiva</span><h3 class="d-h" data-reveal>Línea Americana <em>Estándar.</em></h3></div>
+          <p data-reveal>Diseño funcional, confort y durabilidad: lo que lleva cada vivienda, capa por capa.</p>
+        </div>
+        <div class="memoria">
+          <dl class="spec" data-reveal>
+            <div class="spec-row"><dt>Estructura</dt><dd>Entramado de madera de <b>2" x 1"</b> (2,5 x 5 cm), con soleras y montantes <b>cada 40 cm</b>.</dd></div>
+            <div class="spec-row"><dt>Aislación de muros</dt><dd>Lana de vidrio <b>virgen + acústica</b>, como aislación termoacústica en muros exteriores.</dd></div>
+            <div class="spec-row"><dt>Aislación de techo</dt><dd><b>Espuma con aluminio</b> colocada bajo la chapa: aislación térmica y menor condensación.</dd></div>
+            <div class="spec-row"><dt>Cerramiento exterior</dt><dd>Placas cementicias <b>Superboard de 8 mm</b>.</dd></div>
+            <div class="spec-row"><dt>Interior y divisiones</dt><dd>Construcción en seco con placas de yeso (Durlock o equivalente).</dd></div>
+            <div class="spec-row"><dt>Techo</dt><dd>Chapa trapezoidal <b>calibre 27</b>, con tornillos autoperforantes.</dd></div>
+            <div class="spec-row"><dt>Opcional</dt><dd>Se pueden agregar m² de galerías con <b>tirantes de 2x2</b>.</dd></div>
+          </dl>
+          <div class="drawings">
+            <div class="drawing" data-reveal>
+              <svg viewBox="0 0 420 210" role="img" aria-label="Panel de muro: soleras y montantes cada 40 cm">
+                <g fill="#D9C3A5" stroke="#8A6A4B" stroke-width="1.5">
+                  <rect x="20" y="20" width="380" height="10"/><rect x="20" y="170" width="380" height="10"/>
+                  <rect x="20" y="30" width="9" height="140"/><rect x="82.5" y="30" width="9" height="140"/><rect x="145" y="30" width="9" height="140"/><rect x="207.5" y="30" width="9" height="140"/><rect x="270" y="30" width="9" height="140"/><rect x="332.5" y="30" width="9" height="140"/><rect x="391" y="30" width="9" height="140"/>
+                </g>
+                <g fill="#F2E27A" opacity=".55"><rect x="30" y="31" width="52" height="138"/><rect x="92.5" y="31" width="52" height="138"/><rect x="155" y="31" width="52" height="138"/><rect x="217.5" y="31" width="52" height="138"/><rect x="280" y="31" width="52" height="138"/><rect x="342.5" y="31" width="48" height="138"/></g>
+                <g stroke="#17140F" stroke-width="1"><path d="M25 196h62.5M25 192v8M87.5 192v8"/></g>
+                <text x="56" y="207" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#17140F">40 cm</text>
+                <text x="210" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.5" fill="#7A7266">SOLERA SUPERIOR</text>
+              </svg>
+              <div class="mono"><span>Panel de muro · elevación</span><span>Modo ilustrativo</span></div>
+            </div>
+            <div class="drawing" data-reveal>
+              <svg viewBox="0 0 420 150" role="img" aria-label="Estructura de techo de madera, modo ilustrativo">
+                <g stroke="#8A6A4B" stroke-width="5" stroke-linecap="round" fill="none">
+                  <path d="M20 128h380"/><path d="M20 128 210 22 400 128"/>
+                </g>
+                <g stroke="#B59472" stroke-width="3.2" stroke-linecap="round" fill="none">
+                  <path d="M115 128V75M210 128V22M305 128V75M115 75l95 53M305 75l-95 53M67.5 128v-26M352.5 128v-26M67.5 102l47.5 26M352.5 102l-47.5 26"/>
+                </g>
+                <g fill="#17140F"><circle cx="20" cy="128" r="3"/><circle cx="400" cy="128" r="3"/><circle cx="210" cy="22" r="3"/></g>
+              </svg>
+              <div class="mono"><span>Estructura de techo de madera</span><span>Modo ilustrativo</span></div>
+            </div>
+            <div class="views" data-reveal>
+              <figure><img src="assets/frente.webp" width="616" height="354" loading="lazy" decoding="async" alt="Vista frontal del modelo"><figcaption class="mono">Vista frente</figcaption></figure>
+              <figure><img src="assets/galeria.webp" width="616" height="290" loading="lazy" decoding="async" alt="Vista del modelo con galería opcional"><figcaption class="mono">Vista con galería (opcional)</figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <div class="on-sobre">
+          <div data-reveal><span class="mono" style="color:var(--ink-3)">Se puede construir sobre</span><h4>Losa existente</h4><p>Previa evaluación técnica.</p></div>
+          <div data-reveal><span class="mono" style="color:var(--ink-3)">Se puede construir sobre</span><h4>Cualquier sistema constructivo</h4><p>Hormigón, mampostería, etc., previa evaluación técnica.</p></div>
+          <div data-reveal><span class="mono" style="color:var(--ink-3)">Se puede construir sobre</span><h4>Plataforma propia del sistema</h4><p>Base de apoyo según proyecto.</p></div>
+        </div>
+      </section>
+
+      <!-- Simulador -->
+      <section class="d-block" id="simulador" style="border-bottom:0">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 05 — Simulador</span><h3 class="d-h" data-reveal>Una vivienda que <em>puede crecer con vos.</em></h3></div>
+          <p data-reveal>Elegí la etapa inicial, la base de apoyo y sumá futuras ampliaciones. El resumen técnico se actualiza en tiempo real y lo podés enviar por WhatsApp.</p>
+        </div>
+        <div class="sim">
+          <div class="sim-controls">
+            <div class="ctl" data-reveal>
+              <h4>Tipo de proyecto <span class="mono">01</span></h4>
+              <div class="chips" id="simTipo"></div>
+            </div>
+            <div class="ctl" data-reveal>
+              <h4>Etapa inicial · superficie cubierta <span class="mono">02</span></h4>
+              <div class="range"><input type="range" id="simM2" min="18" max="120" step="3" value="36" aria-label="Superficie cubierta inicial en metros cuadrados"><output id="simM2Out">36 m²</output></div>
+              <div class="steppers" style="margin-top:12px">
+                <div class="stepper"><span>Dormitorios</span><div><button data-step="dorm" data-d="-1" aria-label="Quitar dormitorio">−</button><output id="simDorm">1</output><button data-step="dorm" data-d="1" aria-label="Agregar dormitorio">+</button></div></div>
+                <div class="stepper"><span>Baños</span><div><button data-step="banos" data-d="-1" aria-label="Quitar baño">−</button><output id="simBanos">1</output><button data-step="banos" data-d="1" aria-label="Agregar baño">+</button></div></div>
+              </div>
+              <div class="toggles">
+                <label class="toggle"><span>Cocina-comedor integrada<small>Ambiente social en la etapa inicial</small></span><input type="checkbox" id="simCocina" checked></label>
+                <label class="toggle"><span>Galería en la etapa inicial<small>Semicubierta con tirantes de 2x2 · aprox. 12 m²</small></span><input type="checkbox" id="simGaleria"></label>
+              </div>
+            </div>
+            <div class="ctl" data-reveal>
+              <h4>Base de apoyo <span class="mono">03</span></h4>
+              <div class="bases" id="simBase"></div>
+            </div>
+            <div class="ctl" data-reveal>
+              <h4>Futuras ampliaciones <span class="mono">04</span></h4>
+              <div class="mods" id="simMods"></div>
+              <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-3)">Cada ampliación se suma como una nueva etapa. Superficies de referencia: se ajustan en el proyecto.</p>
+            </div>
+          </div>
+
+          <aside class="sim-out" aria-live="polite">
+            <div class="so-top">
+              <div><span class="mono">Superficie proyectada final</span><div class="so-big"><span id="soTotal">36</span><small>m² cub.</small></div></div>
+              <div class="so-meta"><span class="mono">Etapas</span><b id="soStages">1</b></div>
+            </div>
+            <div class="plan" id="soPlan" aria-label="Planta esquemática por etapas"></div>
+            <div class="so-stages" id="soList"></div>
+            <div class="so-notes" id="soNotes"></div>
+            <div class="so-actions">
+              <button class="btn btn-light btn-sm" data-go="contacto">Pedir presupuesto</button>
+              <button class="btn btn-ghost btn-sm" id="simReset">Reiniciar</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── ACTO 4 · RESUMEN Y CONTACTO ───────── -->
+<section id="contacto" class="contact" aria-label="Resumen y contacto">
+  <div class="wrap">
+    <div class="c-head">
+      <h2 class="c-title" data-reveal>Tu proyecto, <em>más cerca.</em></h2>
+      <p data-reveal>Revisá el resumen de tu configuración y enviá la consulta directamente por WhatsApp. Te asesoramos de forma personalizada.</p>
+    </div>
+    <div class="c-grid">
+      <div class="c-card" data-reveal>
+        <h3 class="mono" style="color:var(--wood-l)">Resumen del proyecto</h3>
+        <dl class="c-sum" id="cSum"></dl>
+        <div class="ideal"><span>Viviendas nuevas</span><span>Ampliaciones</span><span>Segundas viviendas</span><span>Proyectos evolutivos</span></div>
+      </div>
+      <form class="c-card c-form" id="cForm" data-reveal novalidate>
+        <h3 class="mono" style="color:var(--wood-l);margin-bottom:4px">Consulta / presupuesto</h3>
+        <div class="field"><label for="fNombre">Nombre</label><input id="fNombre" name="nombre" autocomplete="name" placeholder="Tu nombre"></div>
+        <div class="field"><label for="fLocalidad">Localidad del terreno</label><input id="fLocalidad" name="localidad" autocomplete="address-level2" placeholder="Ciudad / zona"></div>
+        <div class="field"><label for="fMsg">Comentarios</label><textarea id="fMsg" name="mensaje" rows="4" placeholder="Contanos sobre tu terreno, plazos o cualquier detalle"></textarea></div>
+        <div class="c-actions">
+          <button type="submit" class="btn btn-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>
+            Enviar por WhatsApp</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="copySum">Copiar resumen</button>
+        </div>
+        <p class="c-note" id="waNote"></p>
+      </form>
+    </div>
+    <div class="trust">
+      <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/></svg>Asesoramiento personalizado</div>
+      <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>Construcción en toda la región</div>
+      <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L15 7.2M8 14l-2 7 6-3 6 3-2-7"/></svg>Materiales de primera calidad</div>
+    </div>
+    <div class="foot">
+      <a class="logo" href="./" data-go="top"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16 20 3l17 13"/><path d="M9 12v17h22V12" stroke-width="2.2"/></svg><span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>CONSTRUCCIÓN EN SECO</small></span></a>
+      <span>Sistema Wood Frame · Imágenes ilustrativas · © <span id="year"></span> Outlet de Casas</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Diálogo: cargar la imagen de la casa -->
+<dialog id="imgDialog" aria-labelledby="dlgTitle">
+  <form method="dialog" class="dlg">
+    <h3 id="dlgTitle">Usar tu imagen de la casa</h3>
+    <p>La escena 3D se construye a partir de la foto que subas: se separa el cielo del primer plano (casa + árboles) para crear profundidad, ubicar la tipografía entre capas y generar el reflejo en el agua.</p>
+    <label class="drop">Imagen de la casa (JPG / PNG / WebP)<small>Ideal: horizontal, cielo despejado, casa centrada.</small><input type="file" id="fileMain" accept="image/*"></label>
+    <label class="drop">Capa de primer plano — opcional<small>PNG con transparencia (casa + árboles, cielo recortado) del mismo tamaño. Mejora el recorte 3D.</small><input type="file" id="fileFg" accept="image/png,image/webp"></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)" id="imgReset">Restaurar original</button>
+      <button value="cancel" class="btn btn-ghost btn-sm" style="color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)">Cerrar</button>
+      <button type="button" class="btn btn-ink btn-sm" id="imgApply">Aplicar a la escena</button>
+    </div>
+  </form>
+</dialog>
+<a class="wa-fab" id="waFab" href="#contacto" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+
+<script type="module">
+/* ════════════════════════════════════════════════════════════════════════
+   CONFIGURACIÓN — todo lo editable está acá
+   ════════════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  // ► PUNTO DE CONEXIÓN DE LA IMAGEN DE LA CASA
+  //   '' = usa la imagen embebida al final de este archivo (window.__OUTLET_ASSETS__.casa).
+  //   Ej.: 'assets/casa.jpg' o 'https://tu-dominio.com/casa.jpg' (el servidor debe permitir CORS).
+  //   Abriendo el archivo con doble clic (file://) el navegador bloquea texturas WebGL externas:
+  //   en ese caso usá el botón "Tu imagen" o serví la carpeta (p. ej. `npx serve .`).
+  IMAGEN_CASA_URL: '',        // '' = assets/casa.webp (o assets/embebidas.js si abrís el archivo con doble clic)
+  // ► Capa opcional de primer plano: PNG con transparencia (casa + árboles, sin cielo), mismo encuadre.
+  CAPA_FRENTE_URL: '',
+  // ► Máscara opcional en blanco y negro (blanco = primer plano, negro = cielo). '' = embebida / automática.
+  MASCARA_URL: '',
+
+  // ► Herramientas de edición (botón "Tu imagen" + modo ?editar=1). Dejalo en false en la web publicada.
+  HERRAMIENTAS_EDICION: false,
+
+  // ► WHATSAPP: número en formato internacional, solo dígitos (54 9 + característica + número).
+  WHATSAPP_NUMERO: '',        // ← PENDIENTE: ej. '5491123456789'. Vacío = el botón flotante lleva al formulario.
+  WHATSAPP_SALUDO: 'Hola Outlet de Casas! Quiero consultar por un proyecto Wood Frame.',
+
+  // ► Tipografía monumental entre capas
+  TITULO_MONUMENTAL: 'WOOD FRAME',
+  TITULO_KICKER: 'OUTLET DE CASAS  ·  SISTEMA CONSTRUCTIVO',
+  TITULO_BASE_V: 0.30,        // línea base del título sobre la imagen (0 = borde superior, 1 = inferior)
+
+  // ► Anclas sobre la imagen (u: 0 izquierda → 1 derecha · v: 0 arriba → 1 abajo).
+  //   Agregá ?editar=1 a la URL y hacé clic sobre la casa para obtener coordenadas exactas.
+  CENTRO_CASA_U: 0.47,
+  HOTSPOTS: [
+    { u: 0.27, v: 0.62 },   // 01 · Proceso 80% fábrica / traslado / 20% obra (paneles del muro)
+    { u: 0.60, v: 0.33 },   // 02 · Confort térmico y acústico (cubierta / hastial)
+    { u: 0.86, v: 0.84 },   // 03 · Una vivienda que puede crecer con vos (lateral libre → ampliación)
+  ],
+
+  // ► Profundidad de capas (unidades de escena detrás del plano de la casa)
+  PROFUNDIDAD_FONDO: 2.8,
+  PROFUNDIDAD_TITULO: 1.3,
+  // ► Reflejo en el agua
+  REFLEJO_OPACIDAD: 0.35,
+  REFLEJO_BLUR_PX: 2,
+  REFLEJO_LARGO: 0.9,         // largo del degradado del reflejo (en alturas de imagen)
+};
+
+/* ════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOOLS = CONFIG.HERRAMIENTAS_EDICION === true;
+const EDIT = TOOLS && new URLSearchParams(location.search).has('editar');
+const LOCAL = location.protocol === 'file:';
+// Imágenes de la casa: archivos WebP al publicar; versión embebida (assets/embebidas.js) al abrir con doble clic,
+// porque el navegador bloquea texturas WebGL de archivos locales.
+const SRC = { casa: 'assets/casa.webp', mascara: 'assets/casa-mascara.webp' };
+function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); }); }
+async function resolveSources() {
+  if (!LOCAL) return;
+  try { await loadScript('assets/embebidas.js'); const E = window.__OUTLET_ASSETS__ || {}; if (E.casa) SRC.casa = E.casa; if (E.mascara) SRC.mascara = E.mascara; }
+  catch (e) { toast('Abrí la web desde un servidor (o publicada) para ver la escena 3D completa.', 6000); }
+}
+document.body.classList.remove('no-js');
+$('#year').textContent = new Date().getFullYear();
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+const toastEl = $('#toast'); let toastT;
+function toast(msg, ms = 4200) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), ms); }
+
+const ldBar = $('#ldBar'), ldPct = $('#ldPct');
+let ldProg = 0;
+function setLoad(p) { ldProg = Math.max(ldProg, p); ldBar.style.transform = `scaleX(${ldProg})`; ldPct.textContent = Math.round(ldProg * 100) + '%'; }
+
+const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+if (!gsap || !ScrollTrigger) { $('#loader').classList.add('out'); toast('No se pudo cargar GSAP desde el CDN. Revisá tu conexión.'); throw new Error('GSAP no disponible'); }
+gsap.registerPlugin(ScrollTrigger);
+
+/* ─────────── Carga de imágenes ─────────── */
+function loadImage(src) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    if (!/^(data:|blob:)/.test(src)) im.crossOrigin = 'anonymous';
+    im.decoding = 'async';
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('No se pudo cargar la imagen: ' + src.slice(0, 80)));
+    im.src = src;
+  });
+}
+function fitSource(img, maxW = 2048) {
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  if (w <= maxW) return img;
+  const c = document.createElement('canvas'); c.width = maxW; c.height = Math.round(h * maxW / w);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
+}
+const dims = s => ({ w: s.naturalWidth || s.width, h: s.naturalHeight || s.height });
+
+/* ─────────── Análisis de la imagen: máscara cielo / primer plano + gradiente de cielo ───────────
+   Si no hay máscara ni capa PNG, se detecta el cielo por color (azules + bruma clara) y se rellena
+   por conectividad desde el borde superior, para que el blanco de la casa no se confunda con cielo. */
+function analyzeImage(src, maskSrc, maskFromAlpha) {
+  const { w, h } = dims(src);
+  const AW = 640, AH = Math.max(2, Math.round(AW * h / w)), N = AW * AH;
+  const c = document.createElement('canvas'); c.width = AW; c.height = AH;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0, AW, AH);
+  const px = ctx.getImageData(0, 0, AW, AH).data;
+  const fg = new Float32Array(N);
+  let selfAlpha = 0;
+  for (let i = 0; i < N; i++) if (px[i * 4 + 3] < 128) selfAlpha++;
+  if (!maskSrc && selfAlpha > N * 0.03) { maskSrc = src; maskFromAlpha = true; }
+  if (maskSrc) {
+    ctx.clearRect(0, 0, AW, AH); ctx.drawImage(maskSrc, 0, 0, AW, AH);
+    const m = ctx.getImageData(0, 0, AW, AH).data;
+    for (let i = 0; i < N; i++) fg[i] = maskFromAlpha ? m[i * 4 + 3] / 255 : (m[i * 4] + m[i * 4 + 1] + m[i * 4 + 2]) / 765;
+  } else {
+    const cand = new Uint8Array(N), strong = new Uint8Array(N), sky = new Uint8Array(N);
+    const limY = Math.floor(AH * 0.8);
+    for (let y = 0; y < limY; y++) for (let x = 0; x < AW; x++) {
+      const i = y * AW + x, r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2], mx = Math.max(r, g);
+      const blue = (b - mx > 22) && b > 140;
+      const haze = b >= 215 && b >= r + 2 && b >= g - 3 && r > 160 && g > 190 && (y < AH * 0.12 || x < AW * 0.08 || x > AW * 0.92);
+      if (blue || haze) cand[i] = 1;
+      if (b - mx > 42 && b > 150) strong[i] = 1;
+    }
+    const st = [];
+    const push = i => { if (cand[i] && !sky[i]) { sky[i] = 1; st.push(i); } };
+    for (let x = 0; x < AW; x++) push(x);
+    for (let y = 0; y < limY; y++) { push(y * AW); push(y * AW + AW - 1); }
+    while (st.length) {
+      const i = st.pop(), x = i % AW, y = (i / AW) | 0;
+      if (x > 0) push(i - 1); if (x < AW - 1) push(i + 1);
+      if (y > 0) push(i - AW); if (y < limY - 1) push(i + AW);
+    }
+    for (let i = 0; i < N; i++) {
+      const x = i % AW;
+      const hole = strong[i] && (x < AW * 0.26 || x > AW * 0.75);   // cielo visto entre ramas
+      fg[i] = (sky[i] || hole) ? 0 : 1;
+    }
+  }
+  // Canvas de máscara (blanco = primer plano)
+  const mc = document.createElement('canvas'); mc.width = AW; mc.height = AH;
+  const mctx = mc.getContext('2d'); const id = mctx.createImageData(AW, AH);
+  for (let i = 0; i < N; i++) { const v = Math.round(fg[i] * 255); id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
+  mctx.putImageData(id, 0, 0);
+  const blurred = document.createElement('canvas'); blurred.width = AW; blurred.height = AH;
+  const bctx = blurred.getContext('2d'); bctx.filter = 'blur(0.6px)'; bctx.drawImage(mc, 0, 0);
+
+  // Gradiente de cielo por fila (para "pintar" el cielo detrás de la casa en la capa de fondo)
+  const ROWS = 128, rowCol = [], frac = [];
+  for (let r = 0; r < ROWS; r++) {
+    const y0 = Math.floor(r * AH / ROWS), y1 = Math.max(y0 + 1, Math.floor((r + 1) * AH / ROWS));
+    let sr = 0, sg = 0, sb = 0, n = 0, tot = 0;
+    for (let y = y0; y < y1; y++) for (let x = 0; x < AW; x++) {
+      const i = y * AW + x; tot++;
+      if (fg[i] < .5 && px[i * 4 + 3] > 200) { sr += px[i * 4]; sg += px[i * 4 + 1]; sb += px[i * 4 + 2]; n++; }
+    }
+    frac.push(n / tot); rowCol.push(n > AW * 0.02 ? [sr / n, sg / n, sb / n] : null);
+  }
+  let first = rowCol.find(Boolean) || [120, 178, 232];
+  let prev = first; for (let r = 0; r < ROWS; r++) { if (rowCol[r]) prev = rowCol[r]; else rowCol[r] = prev; }
+  let hz = 0; for (let r = 0; r < ROWS; r++) if (frac[r] > 0.03) hz = r;
+  const sm = rowCol.map((_, r) => { let a = [0, 0, 0], n = 0; for (let k = -4; k <= 4; k++) { const q = rowCol[clamp(r + k, 0, ROWS - 1)]; a[0] += q[0]; a[1] += q[1]; a[2] += q[2]; n++; } return a.map(v => v / n); });
+  const data = new Uint8Array(ROWS * 4);
+  for (let r = 0; r < ROWS; r++) {
+    data[r * 4] = sm[r][0]; data[r * 4 + 1] = sm[r][1]; data[r * 4 + 2] = sm[r][2];
+    data[r * 4 + 3] = 255 * (1 - sstep(hz, hz + ROWS * 0.05, r));
+  }
+  return { mask: blurred, skyData: data, ROWS, top: sm[0].map(v => v / 255), horizon: sm[hz].map(v => v / 255), aspect: w / h };
+}
+
+/* ─────────── Assets ─────────── */
+async function resolveHouse() {
+  await resolveSources();
+  let main, mask = null, fromAlpha = false, usedDefault = false;
+  try {
+    if (CONFIG.IMAGEN_CASA_URL) main = await loadImage(CONFIG.IMAGEN_CASA_URL);
+  } catch (e) { toast('No se pudo cargar IMAGEN_CASA_URL (si abriste el archivo con doble clic, usá un servidor local). Se usa la imagen original.', 7000); }
+  if (!main) { main = await loadImage(SRC.casa); usedDefault = true; }
+  try {
+    if (CONFIG.CAPA_FRENTE_URL) { mask = await loadImage(CONFIG.CAPA_FRENTE_URL); fromAlpha = true; }
+    else if (CONFIG.MASCARA_URL) { mask = await loadImage(CONFIG.MASCARA_URL); }
+    else if (usedDefault && SRC.mascara) { mask = await loadImage(SRC.mascara); }
+  } catch (e) { toast('No se pudo cargar la capa/máscara configurada: se calcula automáticamente.'); mask = null; }
+  return { main, mask, fromAlpha };
+}
+
+/* ─────────── Fallback CSS (solo si no hay WebGL2) ─────────── */
+function setupFallbackImages() {
+  $$('.fb-scene [data-asset]').forEach(el => { el.src = SRC.casa; });
+  const fg = $('#fbFg'); fg.style.webkitMaskImage = fg.style.maskImage = `url(${SRC.mascara})`;
+}
+if (TOOLS) $('#imgBtn').hidden = false;
+$('#fbTitle').textContent = CONFIG.TITULO_MONUMENTAL;
+
+/* ════════════════════════════════════════════════════════════════════════
+   ESCENA THREE.JS — 3D a partir de la imagen (capas en profundidad)
+   ════════════════════════════════════════════════════════════════════════
+   z = -FONDO  : capa de fondo — la misma imagen con el cielo "reconstruido" detrás de la casa
+                 y extensión lateral en espejo desenfocada (sin bordes al mover la cámara)
+   z = -TITULO : tipografía monumental (queda DETRÁS del techo y los árboles)
+   z = 0       : primer plano — la misma imagen con alfa = máscara (casa + árboles + terreno)
+   y < base    : espejo de agua + reflejo (scaleY(-1), opacidad .35, blur 2px, máscara degradada) */
+let THREE;
+const scene3 = {};
+async function initThree() {
+  try { THREE = await import('three'); } catch (e) { return false; }
+  const canvas = $('#gl');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  } catch (e) { return false; }
+  if (!renderer.capabilities.isWebGL2) { renderer.dispose(); return false; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.setClearColor(0x1F2A24, 1);
+  Object.assign(scene3, { renderer, canvas });
+  return true;
+}
+
+const VERT = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+
+const FRAG_BG = /* glsl */`
+uniform sampler2D uImg, uMask, uSky; uniform vec2 uExt; uniform vec3 uHaze, uTop; uniform float uOpacity;
+varying vec2 vUv;
+void main(){
+  vec2 iuv = (vUv - 0.5) * uExt + 0.5;
+  float outX = max(max(-iuv.x, iuv.x - 1.0), 0.0);
+  vec2 m = iuv;
+  float below = max(-iuv.y, 0.0);
+  m.x = m.x < 0.0 ? -m.x : (m.x > 1.0 ? 2.0 - m.x : m.x);   // extensión lateral en espejo
+  m = clamp(m, vec2(0.002), vec2(0.998));
+  float bias = max(outX > 0.0 ? 4.5 + outX * 12.0 : 0.0, below > 0.0 ? 5.0 + below * 6.0 : 0.0);
+  vec3 col = texture(uImg, m, bias).rgb;
+  // máscara dilatada (mip desenfocado + umbral bajo): sin "fantasmas" del contorno de la casa
+  float fgm = max(texture(uMask, m, 2.5).r, texture(uMask, m).r);
+  vec4 sk = texture(uSky, vec2(0.5, clamp(1.0 - iuv.y, 0.0, 1.0)));
+  col = mix(col, sk.rgb, smoothstep(0.02, 0.35, fgm) * sk.a);
+  float above = max(iuv.y - 1.0, 0.0);
+  if (iuv.y > 1.0) col = mix(uTop, uTop * vec3(0.80, 0.87, 0.97), smoothstep(0.0, 0.9, above));
+  vec3 haze = mix(uHaze, sk.rgb, sk.a * 0.7);
+  col = mix(col, mix(col, vec3(0.20, 0.29, 0.25), 0.75), smoothstep(0.0, 0.12, below));   // bajo la orilla: sin vetas
+  col = mix(col, haze, smoothstep(0.0, 0.3, outX) * 0.9);
+  gl_FragColor = vec4(col * uOpacity, 1.0);
+}`;
+
+const FRAG_FG = /* glsl */`
+uniform sampler2D uImg, uMask; uniform vec2 uPar; uniform float uOpacity;
+varying vec2 vUv;
+void main(){
+  float depth = 1.0 - vUv.y;
+  vec2 uv = vUv + uPar * (depth - 0.45) * 0.006;
+  vec3 col = texture(uImg, uv).rgb;
+  float a = smoothstep(0.12, 0.88, texture(uMask, uv).r);
+  a *= smoothstep(0.0, 0.07, vUv.x) * smoothstep(1.0, 0.95, vUv.x) * smoothstep(0.0, 0.006, vUv.y);
+  gl_FragColor = vec4(col, a * uOpacity);
+}`;
+
+const FRAG_TITLE = /* glsl */`
+uniform sampler2D uTex; uniform float uOpacity;
+varying vec2 vUv;
+void main(){ vec4 t = texture(uTex, vUv); gl_FragColor = vec4(t.rgb, t.a * uOpacity); }`;
+
+const NOISE = /* glsl */`
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ v += a * vnoise(p); p *= 2.03; a *= 0.5; } return v; }`;
+
+const FRAG_WATER = /* glsl */`
+uniform float uTime; uniform vec3 uShallow, uDeep, uSkyC; uniform vec2 uSize;
+varying vec2 vUv;
+${NOISE}
+void main(){
+  float d = 1.0 - vUv.y;
+  vec3 col = mix(uShallow, uDeep, smoothstep(0.0, 0.5, d));
+  col = mix(col, uSkyC * 0.62, 0.22 * (1.0 - smoothstep(0.0, 0.18, d)));
+  float z = 1.0 / (d * 3.0 + 0.12);
+  float n = fbm(vec2(vUv.x * uSize.x * 0.55 + uTime * 0.03, z * 1.6 - uTime * 0.22));
+  float n2 = fbm(vec2(vUv.x * uSize.x * 1.4 - uTime * 0.05, z * 3.2 + uTime * 0.17));
+  col += (smoothstep(0.58, 0.92, n) * 0.06 + smoothstep(0.62, 0.95, n2) * 0.04) * (1.0 - d * 0.7);
+  col *= mix(0.72, 1.0, smoothstep(0.0, 0.01, d));
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const FRAG_REFL = /* glsl */`
+uniform sampler2D uImg; uniform float uOpacity, uTime, uFade; uniform vec2 uBlur;
+varying vec2 vUv;
+${NOISE}
+void main(){
+  float d = 1.0 - vUv.y;                 // distancia a la orilla (0) hacia el agua
+  vec2 uv = vec2(vUv.x, d);              // scaleY(-1): espejo vertical respecto de la orilla
+  float w = (vnoise(vec2(uv.x * 9.0, uv.y * 70.0 - uTime * 1.3)) - 0.5) * 0.010 * (0.25 + d * 1.6)
+          + sin(uv.y * 160.0 - uTime * 1.8 + sin(uv.x * 14.0) * 1.4) * 0.0018 * (0.3 + d);
+  uv.x += w; uv.y += w * 0.4;
+  vec3 c = vec3(0.0);
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+    c += texture(uImg, clamp(uv + vec2(float(i), float(j)) * uBlur * (1.0 + d * 1.4), 0.001, 0.999)).rgb;
+  }
+  c /= 9.0;                              // blur(2px)
+  float grad = 1.0 - smoothstep(0.0, uFade, d);   // máscara degradada hacia el agua
+  float side = smoothstep(0.0, 0.07, vUv.x) * smoothstep(1.0, 0.93, vUv.x);
+  gl_FragColor = vec4(c, uOpacity * grad * side);
+}`;
+
+/* ─────────── Construcción de la escena ─────────── */
+const FOV = 35, TAN = Math.tan((FOV / 2) * Math.PI / 180);
+const IMG = { W: 8, H: 4, aspect: 2 };
+const frame = { D0: 10, shore: .7, mob: false, a: 1 };
+let titleInfo = null;
+
+function makeTex(src, mip = true) {
+  const t = new THREE.Texture(src);
+  t.generateMipmaps = mip; t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+  t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  t.anisotropy = Math.min(8, scene3.renderer.capabilities.getMaxAnisotropy());
+  t.needsUpdate = true; return t;
+}
+
+function buildScene() {
+  const S = scene3;
+  S.scene = new THREE.Scene();
+  S.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
+  const plane = new THREE.PlaneGeometry(1, 1, 1, 1);
+  const mat = (frag, uniforms, transparent = true) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: frag, uniforms, transparent, depthTest: false, depthWrite: false });
+
+  S.uBG = { uImg: { value: null }, uMask: { value: null }, uSky: { value: null }, uExt: { value: new THREE.Vector2(9, 4) }, uHaze: { value: new THREE.Color() }, uTop: { value: new THREE.Color() }, uOpacity: { value: 1 } };
+  S.bg = new THREE.Mesh(plane, mat(FRAG_BG, S.uBG, false)); S.bg.renderOrder = 0;
+
+  S.uTitle = { uTex: { value: null }, uOpacity: { value: 0 } };
+  S.title = new THREE.Mesh(plane, mat(FRAG_TITLE, S.uTitle)); S.title.renderOrder = 1;
+
+  S.uWater = { uTime: { value: 0 }, uShallow: { value: new THREE.Color(0.17, 0.27, 0.27) }, uDeep: { value: new THREE.Color(0.06, 0.10, 0.09) }, uSkyC: { value: new THREE.Color() }, uSize: { value: new THREE.Vector2(14, 5) } };
+  S.water = new THREE.Mesh(plane, mat(FRAG_WATER, S.uWater, false)); S.water.renderOrder = 2;
+
+  S.uRefl = { uImg: { value: null }, uOpacity: { value: CONFIG.REFLEJO_OPACIDAD }, uTime: { value: 0 }, uFade: { value: CONFIG.REFLEJO_LARGO }, uBlur: { value: new THREE.Vector2(0.001, 0.002) } };
+  S.refl = new THREE.Mesh(plane, mat(FRAG_REFL, S.uRefl)); S.refl.renderOrder = 3;
+
+  S.uFG = { uImg: { value: null }, uMask: { value: null }, uPar: { value: new THREE.Vector2() }, uOpacity: { value: 0 } };
+  S.fg = new THREE.Mesh(plane, mat(FRAG_FG, S.uFG)); S.fg.renderOrder = 4;
+
+  S.scene.add(S.bg, S.title, S.water, S.refl, S.fg);
+}
+
+function applyHouse({ main, mask, fromAlpha }) {
+  const S = scene3;
+  const src = fitSource(main);
+  const info = analyzeImage(src, mask, fromAlpha);
+  ['uBG', 'uFG', 'uRefl'].forEach(k => { if (S[k].uImg.value) S[k].uImg.value.dispose(); });
+  const imgTex = makeTex(src);
+  S.uBG.uImg.value = imgTex; S.uFG.uImg.value = imgTex; S.uRefl.uImg.value = imgTex;
+  // máscara: si viene una máscara/capa en alta resolución se usa directa; si no, la calculada
+  let maskTex;
+  if (mask && !fromAlpha) maskTex = makeTex(fitSource(mask));
+  else if (mask && fromAlpha) {
+    const m = fitSource(mask), { w, h } = dims(m);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const cx = c.getContext('2d');
+    cx.drawImage(m, 0, 0); const d = cx.getImageData(0, 0, w, h);
+    for (let i = 0; i < d.data.length; i += 4) { const a = d.data[i + 3]; d.data[i] = d.data[i + 1] = d.data[i + 2] = a; d.data[i + 3] = 255; }
+    cx.putImageData(d, 0, 0); maskTex = makeTex(c);
+  } else maskTex = makeTex(info.mask);
+  if (S.uFG.uMask.value) S.uFG.uMask.value.dispose();
+  S.uFG.uMask.value = maskTex; S.uBG.uMask.value = maskTex;
+  if (S.uBG.uSky.value) S.uBG.uSky.value.dispose();
+  const sky = new THREE.DataTexture(info.skyData, 1, info.ROWS, THREE.RGBAFormat);
+  sky.magFilter = sky.minFilter = THREE.LinearFilter; sky.needsUpdate = true;
+  S.uBG.uSky.value = sky;
+  S.uBG.uTop.value.setRGB(...info.top);
+  const hz = info.horizon;
+  S.uBG.uHaze.value.setRGB(lerp(hz[0], 0.86, .45), lerp(hz[1], 0.9, .45), lerp(hz[2], 0.93, .45));
+  S.uWater.uSkyC.value.setRGB(...hz);
+  IMG.aspect = info.aspect; IMG.H = IMG.W / IMG.aspect;
+  layout();
+}
+
+/* ─────────── Tipografía monumental (canvas → textura) ─────────── */
+function drawTitle(lines) {
+  const Wc = 2048, pad = 24;
+  const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+  const base = 400;
+  ctx.font = `600 ${base}px Fraunces, "Times New Roman", serif`;
+  const maxW = Math.max(...lines.map(l => ctx.measureText(l).width));
+  const fs = base * (Wc - pad * 2) / maxW;
+  const lh = fs * 0.84, kick = Math.max(28, fs * 0.075);
+  const Hc = Math.ceil(kick * 2.4 + lh * lines.length + fs * 0.08);
+  c.width = Wc; c.height = Hc;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  // kicker
+  ctx.font = `500 ${kick}px "Inter Tight", system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  const kt = CONFIG.TITULO_KICKER.split('').join(String.fromCharCode(8202));
+  ctx.shadowColor = 'rgba(10,40,80,.25)'; ctx.shadowBlur = 12;
+  ctx.fillText(kt, Wc / 2, kick * 1.3);
+  // título
+  ctx.font = `600 ${fs}px Fraunces, "Times New Roman", serif`;
+  const g = ctx.createLinearGradient(0, kick * 2, 0, Hc);
+  g.addColorStop(0, '#FFFDF8'); g.addColorStop(1, '#EFE6D6');
+  ctx.fillStyle = g; ctx.shadowColor = 'rgba(12,38,70,.22)'; ctx.shadowBlur = 36;
+  let y = kick * 2.4 + fs * 0.74;
+  lines.forEach((l, i) => { ctx.fillText(l, Wc / 2, y); if (i < lines.length - 1) y += lh; });
+  return { canvas: c, aspect: Wc / Hc, baseFrac: y / Hc };
+}
+function buildTitle() {
+  const S = scene3;
+  const words = CONFIG.TITULO_MONUMENTAL.trim().split(/\s+/);
+  const lines = frame.a < 0.9 && words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [CONFIG.TITULO_MONUMENTAL];
+  const key = lines.join('|');
+  if (titleInfo && titleInfo.key === key) return;
+  const t = drawTitle(lines);
+  if (S.uTitle.uTex.value) S.uTitle.uTex.value.dispose();
+  const tex = new THREE.CanvasTexture(t.canvas);
+  tex.anisotropy = Math.min(8, S.renderer.capabilities.getMaxAnisotropy());
+  S.uTitle.uTex.value = tex;
+  titleInfo = { ...t, key };
+}
+
+/* ─────────── Cámara: poses y keyframes de scroll ─────────── */
+const SNAPS = [0, 0.46, 0.63, 0.79, 0.96];
+const restPose = () => ({ u: CONFIG.CENTRO_CASA_U, v: 1.0, dist: frame.D0, yaw: 0, pitch: 0, sx: .5, sy: frame.shore });
+function keyframes() {
+  const m = frame.mob, D = frame.D0;
+  const psx = m ? .5 : .67, psy = m ? .30 : .5, hd = m ? .78 : .5;
+  const H = CONFIG.HOTSPOTS;
+  const ov = { u: CONFIG.CENTRO_CASA_U, v: .56, dist: D * (m ? 1.0 : .7), yaw: 0, pitch: .01, sx: .5, sy: m ? .5 : .54 };
+  const h1 = { u: H[0].u, v: H[0].v, dist: D * hd, yaw: -.11, pitch: .02, sx: psx, sy: psy };
+  const h2 = { u: H[1].u, v: H[1].v, dist: D * hd, yaw: .06, pitch: -.02, sx: psx, sy: psy + (m ? .02 : 0) };
+  const h3 = { u: m ? H[2].u - .06 : H[2].u, v: H[2].v, dist: D * (hd + .14), yaw: .07, pitch: .015, sx: m ? .5 : .62, sy: m ? .3 : .46 };
+  const r = restPose();
+  return [[0, r], [.10, r], [.42, ov], [.50, ov], [.60, h1], [.66, h1], [.76, h2], [.82, h2], [.92, h3], [1, h3]];
+}
+let KF = [];
+function samplePose(p) {
+  let i = 0; while (i < KF.length - 2 && p > KF[i + 1][0]) i++;
+  const [p0, a] = KF[i], [p1, b] = KF[i + 1];
+  const t = easeIO(clamp((p - p0) / (p1 - p0 || 1), 0, 1));
+  const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], t); return o;
+}
+const world = (u, v, z = 0) => new THREE.Vector3((u - .5) * IMG.W, (.5 - v) * IMG.H, z);
+function poseTarget(P) {
+  const vh = 2 * P.dist * TAN, vw = vh * frame.a;
+  const an = world(P.u, P.v);
+  return new THREE.Vector3(an.x - (P.sx - .5) * vw, an.y + (P.sy - .5) * vh, 0);
+}
+
+function layout() {
+  const S = scene3; if (!S.renderer) return;
+  const el = $('#sticky'); const w = el.clientWidth, h = el.clientHeight;
+  S.renderer.setSize(w, h, false);
+  S.camera.aspect = w / h; S.camera.updateProjectionMatrix();
+  frame.a = w / h; frame.mob = w < 820;
+  const kh = frame.a >= 1.25 ? .55 : Math.min(.58, 1.5 * frame.a / IMG.aspect);
+  frame.D0 = IMG.H / (kh * 2 * TAN);
+  frame.shore = frame.mob ? .6 : .64;
+  KF = keyframes();
+  buildTitle();
+  const W = IMG.W, H = IMG.H;
+  S.fg.scale.set(W, H, 1); S.fg.position.set(0, 0, 0);
+  S.refl.scale.set(W, H, 1); S.refl.position.set(0, -H, 0);
+  S.water.scale.set(W * 16, H * 6, 1); S.water.position.set(0, -H / 2 - H * 3, 0);
+  S.uWater.uSize.value.set(16, 6);
+  const rp = restPose(), c = poseTarget(rp);
+  const zb = CONFIG.PROFUNDIDAD_FONDO, sb = (rp.dist + zb) / rp.dist;
+  const ext = S.uBG.uExt.value;
+  S.bg.position.set(c.x * (1 - sb), c.y * (1 - sb), -zb);
+  S.bg.scale.set(W * ext.x * sb, H * ext.y * sb, 1);
+  // título: ancho según encuadre de reposo, línea base anclada a TITULO_BASE_V
+  const zt = CONFIG.PROFUNDIDAD_TITULO, st = (rp.dist + zt) / rp.dist;
+  const visW = 2 * rp.dist * TAN * frame.a;
+  const Tw = Math.min(W * .94, visW * (frame.a < .9 ? .86 : .9));
+  const Th = Tw / titleInfo.aspect;
+  const yb = (.5 - CONFIG.TITULO_BASE_V) * H;
+  const cy = yb + (titleInfo.baseFrac - .5) * Th;
+  const cx = c.x;
+  S.titleBase = new THREE.Vector3(c.x + (cx - c.x) * st, c.y + (cy - c.y) * st, -zt);
+  S.title.scale.set(Tw * st, Th * st, 1);
+  S.title.position.copy(S.titleBase);
+  // blur del reflejo: 2px de pantalla convertidos a UV de la imagen
+  const imgPxW = W / (2 * rp.dist * TAN * frame.a) * w, imgPxH = H / (2 * rp.dist * TAN) * h;
+  S.uRefl.uBlur.value.set(CONFIG.REFLEJO_BLUR_PX / imgPxW, CONFIG.REFLEJO_BLUR_PX / imgPxH);
+  hotspots.forEach((hs, i) => hs.world = world(CONFIG.HOTSPOTS[i].u, CONFIG.HOTSPOTS[i].v));
+}
+
+/* ─────────── Estado de scroll, mouse, intro ─────────── */
+const state = { pT: 0, pS: 0, mx: 0, my: 0, mxS: 0, myS: 0, idx: -2, running: true };
+const intro = { cam: 0, title: 0, fg: 0 };
+const hotspots = $$('.hs').map(el => ({ el, world: null }));
+const stageEl = $('#stage'), stickyEl = $('#sticky');
+let st;
+
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { state.mx = (e.clientX / innerWidth) * 2 - 1; state.my = (e.clientY / innerHeight) * 2 - 1; } }, { passive: true });
+
+function heroUiFade(p) {
+  const f = 1 - sstep(.03, .2, p);
+  $$('[data-hero]').forEach(el => { el.style.opacity = f; el.style.pointerEvents = f < .1 ? 'none' : ''; });
+}
+
+function render(now) {
+  const S = scene3;
+  const t = now / 1000;
+  const dt = Math.min(.05, (now - (render.last || now)) / 1000); render.last = now;
+  const k = REDUCED ? 1 : 1 - Math.exp(-dt * 5);
+  state.pS += (state.pT - state.pS) * k;
+  const km = 1 - Math.exp(-dt * 3);
+  state.mxS += (state.mx - state.mxS) * km; state.myS += (state.my - state.myS) * km;
+  const p = state.pS;
+  const P = samplePose(p);
+  const ic = 1 - intro.cam;
+  P.dist *= 1 + .26 * ic; P.yaw += -.07 * ic; P.pitch += .04 * ic;
+  const tgt = poseTarget(P);
+  const amp = REDUCED ? 0 : 1;
+  const idle = REDUCED ? 0 : 1;
+  const yaw = P.yaw + Math.sin(t * .23) * .01 * idle + state.mxS * .045 * amp;
+  const pitch = P.pitch + Math.sin(t * .31) * .006 * idle - state.myS * .03 * amp;
+  S.camera.position.set(tgt.x + Math.sin(yaw) * P.dist, tgt.y + Math.sin(pitch) * P.dist, Math.cos(yaw) * P.dist);
+  S.camera.lookAt(tgt.x, tgt.y, 0);
+
+  // capas
+  const heroOut = sstep(.06, .36, p);
+  S.uFG.uOpacity.value = intro.fg;
+  S.uFG.uPar.value.set(state.mxS * amp, -state.myS * amp);
+  S.uTitle.uOpacity.value = intro.title * (1 - sstep(.16, .38, p));
+  S.title.position.set(S.titleBase.x, S.titleBase.y - (1 - intro.title) * IMG.H * .34 + heroOut * IMG.H * .12, S.titleBase.z);
+  S.uRefl.uOpacity.value = CONFIG.REFLEJO_OPACIDAD * intro.fg * (1 - sstep(.04, .3, p));
+  S.uRefl.uTime.value = t; S.uWater.uTime.value = t;
+
+  S.renderer.render(S.scene, S.camera);
+  updateHotspots(p);
+}
+
+function updateHotspots(p) {
+  const S = scene3, w = stickyEl.clientWidth, h = stickyEl.clientHeight;
+  const v = new THREE.Vector3();
+  hotspots.forEach(hs => {
+    if (!hs.world) return;
+    v.copy(hs.world).project(S.camera);
+    const x = (v.x * .5 + .5) * w, y = (-v.y * .5 + .5) * h;
+    hs.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+  });
+}
+
+/* ─────────── UI del recorrido (Acto 2) ─────────── */
+const NAMES = ['Vista general', 'La fábrica', 'La envolvente', 'El crecimiento'];
+const panels = $$('.tp'), dots = $$('.tb-dots i');
+function idxFromP(p) { if (p < .3) return -2; if (p < .55) return -1; if (p < .71) return 0; if (p < .87) return 1; return 2; }
+function setIdx(i) {
+  if (i === state.idx) return;
+  const prev = state.idx; state.idx = i;
+  stickyEl.classList.toggle('is-tour', i >= -1);
+  stickyEl.classList.toggle('is-ov', i === -1);
+  stickyEl.classList.toggle('has-active', i >= 0);
+  document.body.classList.toggle('in-tour', i >= -1);
+  $('#tourHint').classList.toggle('hide', i !== -1);
+  const n = Math.max(0, i + 1);
+  $('#tbIdx').textContent = `0${n} / 03`;
+  $('#tbName').textContent = NAMES[n];
+  dots.forEach((d, k) => d.classList.toggle('on', k === n));
+  hotspots.forEach((hs, k) => hs.el.classList.toggle('active', k === i));
+  panels.forEach((pn, k) => {
+    if (k === i) {
+      pn.classList.add('on'); pn.scrollTop = 0;
+      gsap.fromTo(pn, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: REDUCED ? 0 : .7, ease: 'expo.out', overwrite: true });
+      gsap.fromTo(pn.querySelectorAll('h3, p, .tp-step, .tp-imgs, .tp-circles figure, .tp-wide, .tp-actions'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: .05, duration: REDUCED ? 0 : .6, ease: 'power3.out', delay: .08, overwrite: true });
+    } else if (k === prev) {
+      gsap.to(pn, { opacity: 0, y: -12, duration: REDUCED ? 0 : .35, ease: 'power2.in', overwrite: true, onComplete: () => pn.classList.remove('on') });
+    } else { pn.classList.remove('on'); gsap.set(pn, { opacity: 0 }); }
+  });
+}
+function scrollToP(p) {
+  if (!st) return;
+  const y = st.start + p * (st.end - st.start);
+  window.scrollTo({ top: y, behavior: REDUCED ? 'auto' : 'smooth' });
+}
+function goTour(i) {
+  if (i < -1) { scrollToP(0); return; }
+  if (i > 2) { goTo('dossier'); return; }
+  scrollToP(SNAPS[i + 2]);
+}
+$('#tbPrev').addEventListener('click', () => goTour((state.idx < -1 ? -1 : state.idx) - 1));
+$('#tbNext').addEventListener('click', () => goTour((state.idx < -1 ? -2 : state.idx) + 1));
+hotspots.forEach((hs, i) => hs.el.addEventListener('click', () => {
+  if (i === 2 && state.idx === 2) goTo('dossier'); else goTour(i);
+}));
+addEventListener('keydown', e => {
+  if (state.idx < -1 || e.target.closest('input,textarea,select,dialog')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); goTour(state.idx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goTour(state.idx - 1); }
+});
+
+/* ─────────── Navegación global ─────────── */
+function goTo(key) {
+  if (key === 'top') return window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  if (key === 'tour') return goTour(-1);
+  const el = document.getElementById(key); if (!el) return;
+  const y = el.getBoundingClientRect().top + scrollY - (key === 'dossier' ? 0 : 70);
+  window.scrollTo({ top: y, behavior: REDUCED ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  e.preventDefault(); goTo(b.dataset.go);
+});
+
+const nav = $('#nav');
+function navTheme() {
+  const d = $('#dossier').getBoundingClientRect().top, c = $('#contacto').getBoundingClientRect().top;
+  nav.classList.toggle('on-paper', d < 60 && c > 60);
+  nav.classList.toggle('on-forest', c <= 60);
+}
+addEventListener('scroll', navTheme, { passive: true });
+
+/* ─────────── Diálogo: tu imagen ─────────── */
+const dlg = $('#imgDialog');
+$('#imgBtn').addEventListener('click', () => dlg.showModal());
+const readFile = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+$('#imgApply').addEventListener('click', async () => {
+  const fm = $('#fileMain').files[0], ff = $('#fileFg').files[0];
+  if (!fm) { toast('Elegí primero la imagen de la casa.'); return; }
+  try {
+    const main = await loadImage(await readFile(fm));
+    const mask = ff ? await loadImage(await readFile(ff)) : null;
+    if (scene3.scene) applyHouse({ main, mask, fromAlpha: !!mask });
+    $$('.fb-scene img').forEach(i => i.src = main.src);
+    if (!mask) { const f = $('#fbFg'); f.style.webkitMaskImage = f.style.maskImage = 'none'; }
+    dlg.close(); window.scrollTo({ top: 0 });
+    toast('Imagen aplicada. Si los puntos no coinciden con tu casa, ajustá CONFIG.HOTSPOTS (agregá ?editar=1 a la URL).', 6500);
+  } catch (e) { toast('No se pudo leer la imagen.'); }
+});
+$('#imgReset').addEventListener('click', async () => {
+  const main = await loadImage(SRC.casa), mask = SRC.mascara ? await loadImage(SRC.mascara) : null;
+  if (scene3.scene) applyHouse({ main, mask, fromAlpha: false });
+  $$('.fb-scene img').forEach(i => i.src = SRC.casa);
+  { const f = $('#fbFg'); f.style.webkitMaskImage = f.style.maskImage = `url(${SRC.mascara})`; }
+  dlg.close(); toast('Imagen original restaurada.');
+});
+
+/* ─────────── Modo edición de hotspots (?editar=1) ─────────── */
+function enableEdit() {
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  $('#gl').style.pointerEvents = 'auto';
+  stickyEl.addEventListener('click', e => {
+    if (e.target.closest('button,a,.tp')) return;
+    const r = stickyEl.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, scene3.camera);
+    const hit = ray.intersectObject(scene3.fg)[0];
+    if (hit) { const u = hit.uv.x.toFixed(3), v = (1 - hit.uv.y).toFixed(3); console.log(`{ u: ${u}, v: ${v} }`); toast(`Coordenadas: { u: ${u}, v: ${v} } — copiá en CONFIG.HOTSPOTS`, 8000); }
+  });
+  toast('Modo edición: hacé clic sobre la casa para obtener coordenadas.', 6000);
+}
+
+/* ─────────── Fallback sin WebGL: hotspots sobre la imagen CSS ─────────── */
+function fallbackHotspots() {
+  const sc = $('#fbScene'); const r = sc.getBoundingClientRect(), s = stickyEl.getBoundingClientRect();
+  hotspots.forEach((hs, i) => {
+    const x = r.left - s.left + CONFIG.HOTSPOTS[i].u * r.width, y = r.top - s.top + CONFIG.HOTSPOTS[i].v * r.height;
+    hs.el.style.transform = `translate3d(${x}px,${y}px,0)`;
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ACTO 3 · DOSSIER — beneficios, tabs, contadores, simulador
+   ════════════════════════════════════════════════════════════════════════ */
+const BENEFICIOS = [
+  ['Mayor rapidez constructiva', 'Con el 80% de la obra resuelta en fábrica, el avance en el terreno es mucho más ágil.', 'Avance de obra hasta un 50% más rápido: mientras se prepara la base en el lote, los paneles ya se están fabricando.'],
+  ['Menor desperdicio de materiales', 'Corte y preparación planificados: se usa lo que se necesita.', 'Optimiza materiales y reduce costos: menor inversión inicial estimada frente a una construcción tradicional, según el proyecto.'],
+  ['Construcción más limpia y organizada', 'Menos escombro y menos acopio en el lote.', 'La obra en el terreno se reduce al 20%: montaje, fijación, cubierta y terminaciones, con un entorno más ordenado y mayor cuidado del ambiente.'],
+  ['Mejor aprovechamiento de los recursos', 'Materiales livianos y fabricación planificada.', 'Cada pieza se prepara para su destino en el panel, lo que simplifica el traslado y el montaje.'],
+  ['Confort térmico y acústico', 'Lana de vidrio en muros exteriores y espuma aluminizada debajo de la cubierta.', 'La lana de vidrio virgen + acústica actúa como aislación termoacústica; la espuma con aluminio bajo la chapa brinda aislación térmica y reduce la condensación.'],
+  ['Flexibilidad y posibilidad de ampliación', 'Una vivienda que puede crecer con vos.', 'Podés proyectar por etapas, agregar ambientes, ampliar superficies o adaptar espacios, con la planificación estructural adecuada desde el inicio.'],
+  ['Adaptabilidad a diferentes proyectos', 'Viviendas nuevas, ampliaciones y distintos tipos de construcciones.', 'Se puede ejecutar sobre losas existentes y sobre distintos sistemas constructivos (hormigón, mampostería, etc.), previa evaluación técnica, con instalación a cargo de personal especializado.'],
+];
+const plusSvg = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg>';
+$('#benefits').innerHTML = BENEFICIOS.map(([t, s, m], i) => `
+  <button class="bf${i === 5 ? ' highlight' : ''}${i === 6 ? ' wide' : ''}" aria-expanded="false" data-reveal>
+    <span class="bf-n">${String(i + 1).padStart(2, '0')}</span>
+    <span><span class="bf-t">${t}</span><span class="bf-s">${s}</span><span class="bf-more"><span><span class="bf-m">${m}</span></span></span></span>
+    <span class="bf-plus">${plusSvg}</span>
+  </button>`).join('');
+$$('.bf').forEach(b => b.addEventListener('click', () => { const o = b.classList.toggle('open'); b.setAttribute('aria-expanded', o); }));
+
+// Tabs de proceso
+const tabs = $$('.tab'), panes = $$('.tabpane');
+function setTab(i) {
+  tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+  panes.forEach((p, k) => p.classList.toggle('on', k === i));
+  const pane = panes[i];
+  gsap.fromTo(pane.children, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: REDUCED ? 0 : .7, stagger: .08, ease: 'expo.out' });
+  gsap.fromTo(pane.querySelectorAll('.checklist li'), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: REDUCED ? 0 : .5, stagger: .04, delay: .15, ease: 'power3.out' });
+}
+tabs.forEach((t, i) => t.addEventListener('click', () => setTab(i)));
+$$('[data-go="proceso"]').forEach(b => b.addEventListener('click', () => setTab(0)));
+
+/* ─────────── Simulador de etapas ─────────── */
+const TIPOS = ['Vivienda nueva', 'Ampliación', 'Segunda vivienda', 'Proyecto evolutivo'];
+const BASES = {
+  plataforma: { n: 'Plataforma propia del sistema', d: 'Base de apoyo según proyecto.' },
+  losa: { n: 'Sobre losa existente', d: 'Previa evaluación técnica de la losa.' },
+  sistema: { n: 'Sobre otro sistema constructivo', d: 'Hormigón, mampostería, etc. — previa evaluación técnica.' },
+};
+const MODULOS = [
+  { id: 'dorm', n: 'Dormitorio', m2: 9 },
+  { id: 'bano', n: 'Baño', m2: 4 },
+  { id: 'estudio', n: 'Estudio / home office', m2: 8 },
+  { id: 'living', n: 'Ampliación de living-comedor', m2: 10 },
+  { id: 'lavadero', n: 'Lavadero', m2: 4 },
+  { id: 'galeria', n: 'Galería (tirantes 2x2)', m2: 12, semi: true },
+];
+const MAX_ETAPAS = 6;
+const DEF = () => ({ tipo: 'Vivienda nueva', m2: 36, dorm: 1, banos: 1, cocina: true, galeria: false, base: 'plataforma', etapas: [] });
+let SIM = DEF();
+
+$('#simTipo').innerHTML = TIPOS.map(t => `<button class="chip" data-tipo="${t}">${t}</button>`).join('');
+$('#simBase').innerHTML = Object.entries(BASES).map(([k, b]) => `<label class="base"><input type="radio" name="base" value="${k}"><span><b>${b.n}</b><small>${b.d}</small></span></label>`).join('');
+$('#simMods').innerHTML = MODULOS.map(m => `<button class="mod" data-mod="${m.id}"><b style="font-weight:550">+ ${m.n}</b><span>${m.semi ? '≈' + m.m2 + ' m² semic.' : '≈' + m.m2 + ' m²'}</span></button>`).join('');
+
+$('#simTipo').addEventListener('click', e => { const b = e.target.closest('[data-tipo]'); if (!b) return; SIM.tipo = b.dataset.tipo; renderSim(); });
+const m2In = $('#simM2');
+m2In.addEventListener('input', () => { SIM.m2 = +m2In.value; renderSim(); });
+$$('[data-step]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.step, d = +b.dataset.d;
+  SIM[k] = clamp(SIM[k] + d, k === 'banos' ? 1 : 0, k === 'banos' ? 3 : 4); renderSim();
+}));
+$('#simCocina').addEventListener('change', e => { SIM.cocina = e.target.checked; renderSim(); });
+$('#simGaleria').addEventListener('change', e => { SIM.galeria = e.target.checked; renderSim(); });
+$('#simBase').addEventListener('change', e => { SIM.base = e.target.value; renderSim(); });
+$('#simMods').addEventListener('click', e => {
+  const b = e.target.closest('[data-mod]'); if (!b) return;
+  if (SIM.etapas.length >= MAX_ETAPAS - 1) { toast(`Máximo ${MAX_ETAPAS} etapas en el simulador.`); return; }
+  SIM.etapas.push(b.dataset.mod); renderSim(true);
+});
+$('#soList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; SIM.etapas.splice(+b.dataset.rm, 1); renderSim(); });
+$('#simReset').addEventListener('click', () => { SIM = DEF(); renderSim(); });
+
+function calc() {
+  const mods = SIM.etapas.map(id => MODULOS.find(m => m.id === id));
+  const cubAmp = mods.filter(m => !m.semi).reduce((a, m) => a + m.m2, 0);
+  const semiAmp = mods.filter(m => m.semi).reduce((a, m) => a + m.m2, 0);
+  const semiIni = SIM.galeria ? 12 : 0;
+  return { mods, cubIni: SIM.m2, cubFinal: SIM.m2 + cubAmp, semi: semiIni + semiAmp, etapas: 1 + mods.length };
+}
+function ambientes() {
+  const a = [];
+  if (SIM.dorm) a.push(`${SIM.dorm} dormitorio${SIM.dorm > 1 ? 's' : ''}`); else a.push('monoambiente');
+  a.push(`${SIM.banos} baño${SIM.banos > 1 ? 's' : ''}`);
+  if (SIM.cocina) a.push('cocina-comedor');
+  if (SIM.galeria) a.push('galería');
+  return a.join(', ');
+}
+const xSvg = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
+function notes(c) {
+  const n = [];
+  if (SIM.base !== 'plataforma') n.push('El montaje sobre losa existente o sobre otro sistema constructivo requiere evaluación técnica previa.');
+  else n.push('Base de apoyo según proyecto.');
+  if (c.etapas > 1) n.push('Las ampliaciones se planifican estructuralmente desde la etapa 1 para que la vivienda crezca sin rehacer lo construido.');
+  if (SIM.tipo === 'Ampliación') n.push('Ampliación de una vivienda existente: se evalúa la conexión con lo construido y la base disponible.');
+  if (SIM.tipo === 'Proyecto evolutivo') n.push('Proyecto evolutivo: ideal para empezar con lo esencial y completar por etapas.');
+  n.push('Cada etapa: 80% fabricación en fábrica · 20% montaje en el terreno.');
+  return n;
+}
+function renderSim(animateLast = false) {
+  const c = calc();
+  $$('#simTipo .chip').forEach(b => b.classList.toggle('on', b.dataset.tipo === SIM.tipo));
+  m2In.value = SIM.m2; $('#simM2Out').textContent = SIM.m2 + ' m²';
+  m2In.style.setProperty('--fill', ((SIM.m2 - 18) / (120 - 18) * 100) + '%');
+  $('#simDorm').textContent = SIM.dorm; $('#simBanos').textContent = SIM.banos;
+  $('#simCocina').checked = SIM.cocina; $('#simGaleria').checked = SIM.galeria;
+  $$('#simBase input').forEach(i => i.checked = i.value === SIM.base);
+  $$('#simMods .mod').forEach(b => b.disabled = c.etapas >= MAX_ETAPAS);
+  $('#soTotal').textContent = c.cubFinal; $('#soStages').textContent = c.etapas;
+  // planta esquemática
+  const blocks = [`<div class="blk e1" style="flex:${SIM.m2} 1 0"><b>ETAPA 1</b><span>${SIM.m2} m²<br>${ambientes()}</span></div>`];
+  if (SIM.galeria) blocks.push(`<div class="blk semi" style="flex:12 1 0"><b>E1 · SEMIC.</b><span>Galería<br>≈12 m²</span></div>`);
+  c.mods.forEach((m, i) => blocks.push(`<div class="blk e${i + 2}${m.semi ? ' semi' : ''}" style="flex:${m.m2} 1 0"><b>ETAPA ${i + 2}</b><span>${m.n}<br>≈${m.m2} m²</span></div>`));
+  $('#soPlan').innerHTML = blocks.join('');
+  if (animateLast && !REDUCED) { const l = $('#soPlan').lastElementChild; gsap.from(l, { scale: .6, opacity: 0, duration: .6, ease: 'back.out(1.6)' }); }
+  // lista de etapas
+  const rows = [`<div class="so-stage"><span class="mono">E1</span><span>Etapa inicial · ${SIM.m2} m²${SIM.galeria ? ' + galería' : ''}</span><span class="bar" title="80% fábrica · 20% terreno"><i></i><i></i></span><span></span></div>`];
+  c.mods.forEach((m, i) => rows.push(`<div class="so-stage"><span class="mono">E${i + 2}</span><span>+ ${m.n} · ≈${m.m2} m²${m.semi ? ' semic.' : ''}</span><span class="bar"><i></i><i></i></span><button data-rm="${i}" aria-label="Quitar etapa ${i + 2}">${xSvg}</button></div>`));
+  $('#soList').innerHTML = rows.join('');
+  $('#soNotes').innerHTML = notes(c).map(n => `<div><span>${n}</span></div>`).join('');
+  renderSummary(c);
+}
+function summaryPairs(c = calc()) {
+  return [
+    ['Tipo de proyecto', SIM.tipo],
+    ['Etapa inicial', `${SIM.m2} m² cubiertos — ${ambientes()}`],
+    ['Base de apoyo', BASES[SIM.base].n + (SIM.base !== 'plataforma' ? ' (previa evaluación técnica)' : '')],
+    ['Ampliaciones futuras', c.mods.length ? c.mods.map((m, i) => `Etapa ${i + 2}: ${m.n} (≈${m.m2} m²${m.semi ? ' semic.' : ''})`).join(' · ') : 'Sin ampliaciones por ahora'],
+    ['Superficie final', `${c.cubFinal} m² cubiertos${c.semi ? ` + ≈${c.semi} m² semicubiertos` : ''}`],
+    ['Etapas', `${c.etapas} · cada una 80% fábrica / 20% terreno`],
+  ];
+}
+function renderSummary(c) {
+  const p = summaryPairs(c);
+  $('#cSum').innerHTML = p.map(([k, v], i) => `<div><dt>${k}</dt><dd${i === 4 ? ' class="em"' : ''}>${v}</dd></div>`).join('');
+}
+function waMessage() {
+  const f = $('#cForm');
+  const nombre = f.nombre.value.trim(), loc = f.localidad.value.trim(), msg = f.mensaje.value.trim();
+  const lines = [CONFIG.WHATSAPP_SALUDO, '', '*Resumen del proyecto*'];
+  summaryPairs().forEach(([k, v]) => lines.push(`• ${k}: ${v}`));
+  if (nombre || loc || msg) lines.push('');
+  if (nombre) lines.push(`Nombre: ${nombre}`);
+  if (loc) lines.push(`Localidad del terreno: ${loc}`);
+  if (msg) lines.push(`Comentarios: ${msg}`);
+  return lines.join('\n');
+}
+const waNum = String(CONFIG.WHATSAPP_NUMERO).replace(/\D/g, '');
+const waOK = waNum.length >= 10;
+const waLink = text => `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
+$('#waNote').textContent = waOK ? 'Te llevamos a WhatsApp con el resumen listo para enviar.' : '';
+// Botón flotante: abre WhatsApp con el saludo; sin número configurado, lleva al formulario de contacto
+const waFab = $('#waFab');
+if (waOK) waFab.href = waLink(CONFIG.WHATSAPP_SALUDO);
+else { waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.dataset.go = 'contacto'; }
+// Envío: página de gracias (gracias.html) que confirma y redirige a WhatsApp con el resumen
+$('#cForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!waOK) { toast('El envío por WhatsApp todavía no está disponible. Podés copiar el resumen.'); return; }
+  const url = waLink(waMessage());
+  try { sessionStorage.setItem('odc_wa', url); location.href = 'gracias.html'; }
+  catch (err) { location.href = url; }
+});
+$('#copySum').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(waMessage()); toast('Resumen copiado al portapapeles.'); }
+  catch { toast('No se pudo copiar automáticamente.'); }
+});
+renderSim();
+
+/* ─────────── Animaciones de scroll del dossier ─────────── */
+function setupScrollFX() {
+  gsap.fromTo('#sheet', { clipPath: 'inset(7% 5% 0% 5% round 28px)' }, {
+    clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+    scrollTrigger: { trigger: '#dossier', start: 'top bottom', end: 'top 15%', scrub: true },
+  });
+  ScrollTrigger.batch('[data-reveal]', {
+    start: 'top 90%', once: true,
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: REDUCED ? 0 : 1, ease: 'expo.out', stagger: .08, overwrite: true }),
+  });
+  $$('[data-count]').forEach(el => {
+    const to = +el.dataset.count, o = { v: 0 };
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: to, duration: REDUCED ? 0 : 1.8, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) });
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ARRANQUE
+   ════════════════════════════════════════════════════════════════════════ */
+async function boot() {
+  setLoad(.1);
+  const fontsReady = Promise.race([
+    Promise.all([document.fonts.load('600 200px Fraunces'), document.fonts.load('500 40px "Inter Tight"')]),
+    new Promise(r => setTimeout(r, 3000)),
+  ]).catch(() => {});
+  const [ok, house] = await Promise.all([initThree(), resolveHouse(), fontsReady]);
+  setLoad(.65);
+  let webgl = ok;
+  if (webgl) {
+    try {
+      buildScene();
+      applyHouse(house);
+      setLoad(.9);
+    } catch (e) { console.error(e); webgl = false; }
+  }
+  if (!webgl) { document.documentElement.classList.add('no-webgl'); setupFallbackImages(); }
+
+  st = ScrollTrigger.create({
+    trigger: stageEl, start: 'top top', end: 'bottom bottom',
+    onUpdate: s => { state.pT = s.progress; setIdx(idxFromP(s.progress)); heroUiFade(s.progress); },
+    snap: REDUCED ? false : { snapTo: SNAPS, duration: { min: .5, max: 1.2 }, delay: .15, ease: 'power2.inOut', directional: true },
+  });
+  setupScrollFX();
+  setIdx(-2); heroUiFade(0); navTheme();
+
+  if (webgl) {
+    new ResizeObserver(() => layout()).observe(stickyEl);
+    let visible = true;
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { rootMargin: '50px' }).observe(stickyEl);
+    scene3.renderer.setAnimationLoop(now => { if (visible && !document.hidden) render(now); });
+    if (EDIT) enableEdit();
+  } else {
+    const loop = () => { fallbackHotspots(); requestAnimationFrame(loop); }; loop();
+    intro.cam = intro.title = intro.fg = 1;
+  }
+  setLoad(1);
+  window.scrollTo(0, 0);
+  ScrollTrigger.refresh();
+
+  await new Promise(r => setTimeout(r, 350));
+  $('#loader').classList.add('out');
+  const d = REDUCED ? 0 : 1;
+  gsap.to(intro, { fg: 1, duration: 1.2 * d, ease: 'power2.out' });
+  gsap.to(intro, { cam: 1, duration: 3.2 * d, ease: 'expo.out' });
+  gsap.to(intro, { title: 1, duration: 2.6 * d, delay: .45 * d, ease: 'expo.out' });
+  gsap.from('[data-hero]', { opacity: 0, y: 26, duration: 1.2 * d, delay: .9 * d, stagger: .09, ease: 'expo.out', clearProps: 'transform' });
+}
+boot().catch(err => { console.error(err); $('#loader').classList.add('out'); toast('Ocurrió un error al iniciar la escena 3D.'); });
+</script>
+
+</body>
+</html>

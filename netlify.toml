@@ -1,0 +1,3 @@
+# Netlify publica solo la carpeta web/ (sitio estático, sin paso de compilación).
+[build]
+  publish = "web"
