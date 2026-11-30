@@ -420,6 +420,7 @@ dialog::backdrop{background:rgba(15,20,17,.55);backdrop-filter:blur(4px)}
 .hero-link:hover{text-decoration-color:#fff}
 .wa-fab{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:#0F7A41;color:#fff;text-decoration:none;font-weight:650;font-size:14.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);transition:transform .4s var(--ease),background .3s,bottom .5s var(--ease)}
 .wa-fab:hover{background:#0B6234;transform:translateY(-2px)}
+body.nf-badge .wa-fab{bottom:84px}
 .wa-fab svg{width:24px;height:24px;flex:none}
 .no-js [data-reveal]{opacity:1;transform:none}
 
@@ -440,6 +441,7 @@ dialog::backdrop{background:rgba(15,20,17,.55);backdrop-filter:blur(4px)}
   .wa-fab{right:14px;bottom:14px;width:56px;padding:0;justify-content:center}
   .wa-fab span{display:none}
   body.in-tour .wa-fab{bottom:calc(47svh + 22px)}
+  body.nf-badge:not(.in-tour) .wa-fab{bottom:76px}
   .hero-tag{display:none}
   .hero-copy{right:var(--gutter);max-width:none;bottom:22px}
   .hero-sub{font-size:14px;margin-bottom:16px}
@@ -1716,6 +1718,9 @@ const waLink = text => `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`
 $('#waNote').textContent = waOK ? 'Te llevamos a WhatsApp con el resumen listo para enviar.' : '';
 // Botón flotante: abre WhatsApp con el saludo; sin número configurado, lleva al formulario de contacto
 const waFab = $('#waFab');
+// Netlify agrega su insignia "Powered by Netlify" abajo a la derecha en cuentas gratuitas: el botón sube para no quedar tapado
+const nfBadge = () => document.body.classList.toggle('nf-badge', !!document.querySelector('script[src*="/.netlify/scripts/hud"], [data-netlify-site-id]'));
+nfBadge(); addEventListener('load', nfBadge);
 if (waOK) waFab.href = waLink(CONFIG.WHATSAPP_SALUDO);
 else { waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.dataset.go = 'contacto'; }
 // Envío: página de gracias (gracias.html) que confirma y redirige a WhatsApp con el resumen
