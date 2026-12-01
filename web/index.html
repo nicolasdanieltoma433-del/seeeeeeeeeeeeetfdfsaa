@@ -253,6 +253,17 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .m-spec ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
 .m-note{margin:12px 0 0 !important;font-size:13px !important}
 .m-note b{color:#8A2E1F}
+.m-media img.contain{object-fit:contain;background:#fff;transform:none !important}
+.m-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.m-facts span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink)}
+.m-variants{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.m-variants button{border:0;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:650;background:var(--paper-2);transition:background .3s,color .3s}
+.m-variants button.on{background:var(--ink);color:var(--paper)}
+.m-price{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--forest);color:var(--paper);display:grid;gap:3px}
+.m-price small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood-l)}
+.m-price b{font-family:var(--serif);font-weight:350;font-size:32px;letter-spacing:-.02em;line-height:1.05}
+.m-price span{font-size:12.5px;color:rgba(244,241,234,.75)}
+.m-disclaimer{margin:20px 0 0;font-size:13px;color:var(--ink-3);max-width:760px}
 .nav-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:2px;border-radius:999px;background:var(--wood-d);color:#fff;font-size:11px;font-weight:700}
 @media (max-width:1020px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.models{grid-template-columns:1fr}}
@@ -687,27 +698,81 @@ body.nf-badge .wa-fab{bottom:84px}
           <button type="button" class="chip" data-linea="cabanas">Cabañas</button>
         </div>
         <div class="models" id="models">
-          <article class="model" data-linea="esencial" data-id="americana" data-nombre="Americana (Línea Outlet Esencial)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/americana.webp" width="720" height="479" loading="lazy" decoding="async" alt="Modelo Americana: vivienda con techo a dos aguas y galería lateral"><span class="m-tag mono">Imagen ilustrativa</span></div>
+          <article class="model" data-linea="esencial" data-id="americana" data-nombre="Americana Estándar · 40 m² · 2 dormitorios" data-precio="$10.965.850" data-reveal>
+            <div class="m-media"><img src="assets/modelos/americana-frente.webp" width="720" height="539" loading="lazy" decoding="async" alt="Americana Estándar terminada, vista de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/americana-frente.webp" data-alt="Americana Estándar terminada, vista de frente" data-tag="" aria-label="Imagen 1 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-galeria.webp" data-alt="Americana Estándar con galería lateral" data-tag="" aria-label="Imagen 2 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-gris.webp" data-alt="Americana Estándar en color gris" data-tag="" aria-label="Imagen 3 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-interior.webp" data-alt="Interior de la Americana Estándar: cielorraso de machimbre y divisiones en Durlock" data-tag="" aria-label="Imagen 4 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-dormitorio.webp" data-alt="Dormitorio de la Americana Estándar" data-tag="" aria-label="Imagen 5 de 7"></button><button type="button" class="" data-src="assets/modelos/plano-36.webp" data-alt="Plano tipo de 36 m² cubiertos: 2 dormitorios, baño y cocina comedor" data-tag="Plano" data-fit="contain" aria-label="Imagen 6 de 7"></button><button type="button" class="" data-src="assets/modelos/americana.webp" data-alt="Americana con galería, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 7 de 7"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
-              <h4>Americana</h4>
-              <p>Techo a dos aguas con galería lateral. Construcción en seco, línea esencial.</p>
+              <h4>Americana Estándar</h4>
+              <p>Techo a dos aguas, placa cementicia Superboard y aislación termoacústica. Se pueden agregar m² de galería con tirantes de 2x2.</p>
+              <div class="m-facts"><span>40 m²</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span></div>
+              <div class="m-price"><small>Precio de fábrica</small><b>$10.965.850</b><span>Válido para Jujuy, Salta, Catamarca y Santiago del Estero</span></div>
+              <details class="m-spec">
+                <summary>Ficha técnica · Americana Estándar</summary>
+                <h5>Incluye</h5>
+                <ul>
+                  <li>Placa cementicia exterior Superboard</li>
+                  <li>Aislación termoacústica</li>
+                  <li>Puerta principal doble chapa inyectada de 0,86 x 2,00 m</li>
+                  <li>Ventanas de aluminio sin rejas de 1,00 x 1,00 m</li>
+                  <li>Ventiluz de aluminio sin reja de 1,20 x 0,60 m para la cocina</li>
+                  <li>Ventiluz de aluminio sin reja de 0,40 x 0,26 m para el baño</li>
+                  <li>Puertas placa interiores</li>
+                </ul>
+                <h5>Interior</h5>
+                <ul>
+                  <li>Cielorraso de machimbre 1/2" x 4" (se puede agregar Durlock; se cotiza aparte)</li>
+                  <li>Chapa calibre 27 con tornillos autoperforantes</li>
+                  <li>Divisiones en Durlock, sin masillado y sin molduras</li>
+                  <li>Instalación eléctrica primaria con cajas y caños corrugados, sin conectores</li>
+                  <li>Sin instalación sanitaria: se entregan 2 caños de polipropileno bicapa de 6 m</li>
+                  <li>Planos estándar sin modificaciones</li>
+                  <li>Sin pintura exterior</li>
+                </ul>
+                <p class="m-note">Se pueden agregar m² de galería con tirantes de 2x2. <b>No incluye platea.</b></p>
+              </details>
               <button type="button" class="m-link" data-go="memoria" style="align-self:flex-start">Ver memoria constructiva Línea Americana Estándar</button>
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="esencial" data-id="minimalista" data-nombre="Minimalista (Línea Outlet Esencial)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/minimalista.webp" width="720" height="540" loading="lazy" decoding="async" alt="Modelo Minimalista: vivienda de techo plano con galería de madera"><span class="m-tag mono">Imagen ilustrativa</span></div>
+          <article class="model" data-linea="esencial" data-id="minimalista" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios" data-precio="$13.598.000" data-reveal>
+            <div class="m-media"><img src="assets/modelos/minimalista-l.webp" width="586" height="416" loading="lazy" decoding="async" alt="Minimalista Estándar terminada"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/minimalista-l.webp" data-alt="Minimalista Estándar terminada" data-tag="" aria-label="Imagen 1 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista-larga.webp" data-alt="Minimalista Estándar de 51 m²" data-tag="" aria-label="Imagen 2 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista-piedra.webp" data-alt="Minimalista Estándar sobre muro de piedra" data-tag="" aria-label="Imagen 3 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista-51.webp" data-alt="Minimalista Estándar con galería" data-tag="" aria-label="Imagen 4 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista.webp" data-alt="Minimalista con galería de madera, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 5 de 5"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
-              <h4>Minimalista</h4>
-              <p>Volumen de techo plano con galería de madera. Construcción en seco, línea esencial.</p>
+              <h4>Minimalista Estándar</h4>
+              <p>Líneas rectas con cajón de fibrocemento que oculta las chapas. Placa cementicia Superboard y aislación termoacústica.</p>
+              <div class="m-variants" role="group" aria-label="Variantes"><button type="button" class="on" aria-pressed="true" data-precio="$13.598.000" data-region="Válido para Jujuy, Salta, Catamarca y Santiago del Estero" data-facts="40 m² · 2 dormitorios · 1 baño · cocina-comedor" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios">40 m² · 2 dorm.</button><button type="button" class="" aria-pressed="false" data-precio="$15.740.300" data-region="Válido para Tucumán" data-facts="51 m² · 3 dormitorios · 1 baño · cocina-comedor" data-nombre="Minimalista Estándar · 51 m² · 3 dormitorios">51 m² · 3 dorm.</button></div>
+              <div class="m-facts"><span>40 m²</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span></div>
+              <div class="m-price"><small>Precio de fábrica</small><b>$13.598.000</b><span>Válido para Jujuy, Salta, Catamarca y Santiago del Estero</span></div>
+              <details class="m-spec">
+                <summary>Ficha técnica · Minimalista Estándar</summary>
+                <h5>Incluye</h5>
+                <ul>
+                  <li>Placa cementicia exterior Superboard</li>
+                  <li>Aislación termoacústica con lana de vidrio en paredes</li>
+                  <li>Puerta principal doble chapa inyectada de 0,86 x 2,00 m</li>
+                  <li>Ventanas de aluminio sin rejas de 1,00 x 1,00 m</li>
+                  <li>Ventiluz de aluminio sin reja de 1,20 x 0,60 m para la cocina</li>
+                  <li>Ventiluz de aluminio sin reja de 0,40 x 0,26 m para el baño</li>
+                  <li>Puertas placa interiores</li>
+                  <li>Diferencial minimalista: cajón de fibrocemento en frente y laterales que oculta las chapas (caída libre)</li>
+                </ul>
+                <h5>Interior</h5>
+                <ul>
+                  <li>Cielorraso de machimbre 1/2" x 4" (Durlock opcional, se cotiza aparte)</li>
+                  <li>Chapa calibre 27 con tornillos autoperforantes</li>
+                  <li>Divisiones en Durlock, sin masillado ni molduras</li>
+                  <li>Instalación eléctrica primaria con cajas octogonales y caños corrugados, sin conectores</li>
+                  <li>Sin instalación sanitaria: se entregan 2 caños de polipropileno bicapa de 6 m con 8 codos</li>
+                  <li>Planos estándar sin modificaciones</li>
+                  <li>Sin pintura exterior</li>
+                </ul>
+                <p class="m-note">Se pueden agregar m² de galería con columnas de 2" x 2" (consultar cotización). <b>No incluye platea: la platea queda a cargo del cliente.</b></p>
+              </details>
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
           <article class="model" data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus (Línea Plus)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="540" loading="lazy" decoding="async" alt="Modelo Americana Plus: vivienda con galería frontal y columnas"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="540" loading="lazy" decoding="async" alt="Americana Plus con galería frontal, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
               <h4>Americana Plus</h4>
@@ -716,7 +781,7 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </article>
           <article class="model" data-linea="plus" data-id="minimalista-plus" data-nombre="Minimalista Plus (Línea Plus)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/minimalista-plus.webp" width="720" height="479" loading="lazy" decoding="async" alt="Modelo Minimalista Plus: vivienda con galería amplia de madera"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-media"><img src="assets/modelos/minimalista-plus.webp" width="720" height="479" loading="lazy" decoding="async" alt="Minimalista Plus con galería de madera, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
               <h4>Minimalista Plus</h4>
@@ -725,7 +790,7 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </article>
           <article class="model" data-linea="mixta" data-id="premium-mixta" data-nombre="Premium Mixta (Línea Premium Mixta)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/llave-en-mano.webp" width="720" height="540" loading="lazy" decoding="async" alt="Vivienda de la línea Premium Mixta, llave en mano"><span class="m-tag mono">Llave en mano</span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/llave-en-mano.webp" data-alt="Vivienda de la línea Premium Mixta, llave en mano" aria-label="Foto 1 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-piedra.webp" data-alt="Vivienda Premium Mixta con revestimiento símil piedra" aria-label="Foto 2 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-gris.webp" data-alt="Vivienda Premium Mixta con zócalo de piedra" aria-label="Foto 3 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-montana.webp" data-alt="Viviendas Premium Mixta en la montaña" aria-label="Foto 4 de 4"></button></div></div>
+            <div class="m-media"><img src="assets/modelos/llave-en-mano.webp" width="720" height="540" loading="lazy" decoding="async" alt="Vivienda de la línea Premium Mixta, llave en mano"><span class="m-tag mono">Llave en mano</span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/llave-en-mano.webp" data-alt="Vivienda de la línea Premium Mixta, llave en mano" data-tag="Llave en mano" aria-label="Imagen 1 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-piedra.webp" data-alt="Vivienda Premium Mixta con revestimiento símil piedra" data-tag="" aria-label="Imagen 2 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-gris.webp" data-alt="Vivienda Premium Mixta con zócalo de piedra" data-tag="" aria-label="Imagen 3 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-montana.webp" data-alt="Viviendas Premium Mixta en la montaña" data-tag="" aria-label="Imagen 4 de 4"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Premium Mixta</span>
               <h4>Premium Mixta</h4>
@@ -733,12 +798,36 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="cabanas" data-id="cabanas" data-nombre="Cabañas forrado simple y doble (Línea Cabañas)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/cabana-troncos.webp" width="720" height="401" loading="lazy" decoding="async" alt="Cabaña de madera símil tronco con galería"><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-troncos.webp" data-alt="Cabaña de madera símil tronco con galería" aria-label="Foto 1 de 2"></button><button type="button" class="" data-src="assets/modelos/cabana-doble.webp" data-alt="Cabaña forrado doble en machimbre" aria-label="Foto 2 de 2"></button></div></div>
+          <article class="model" data-linea="cabanas" data-id="cabanas" data-nombre="Cabaña 40 m² símil tronco de frente" data-precio="$5.500.000" data-reveal>
+            <div class="m-media"><img src="assets/modelos/cabana-40.webp" width="720" height="369" loading="lazy" decoding="async" alt="Cabaña de 40 m² símil tronco de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-40.webp" data-alt="Cabaña de 40 m² símil tronco de frente" data-tag="" aria-label="Imagen 1 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-troncos.webp" data-alt="Cabaña de madera con galería" data-tag="" aria-label="Imagen 2 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-simple.webp" data-alt="Cabaña forrado simple" data-tag="" aria-label="Imagen 3 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-doble.webp" data-alt="Cabaña forrado doble en machimbre" data-tag="" aria-label="Imagen 4 de 5"></button><button type="button" class="" data-src="assets/modelos/plano-cabana-40.webp" data-alt="Plano de la cabaña de 40 m²: 2 dormitorios, baño y cocina comedor integrado" data-tag="Plano" data-fit="contain" aria-label="Imagen 5 de 5"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Cabañas</span>
               <h4>Cabañas forrado simple y doble</h4>
-              <p>Cabañas de madera con galería. Se pueden agregar m² de galería con tirantes de 2x2.</p>
+              <p>Madera símil tronco de frente y machimbre en laterales y fondo. De la base a tu cabaña en un mismo día: a la mañana, la platea lista; a la tarde, tu cabaña implantada.</p>
+              <div class="m-facts"><span>40 m² totales</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor integrado</span></div>
+              <div class="m-price"><small>Cabaña 40 m² símil tronco de frente</small><b>$5.500.000</b><span>Consultá zona y vigencia</span></div>
+              <details class="m-spec">
+                <summary>Ficha técnica · forrado simple</summary>
+                <h5>Incluye</h5>
+                <ul>
+                  <li>Madera símil tronco de frente</li>
+                  <li>Machimbre en laterales y fondo</li>
+                  <li>Puerta principal de algarrobo de 0,80 x 2,00 m, sin cerradura</li>
+                  <li>Ventanas de algarrobo de 1,00 x 1,00 m, sin vidrio</li>
+                  <li>Sin puertas interiores</li>
+                  <li>Distancia a 60 cm de la platea</li>
+                </ul>
+                <h5>Interior</h5>
+                <ul>
+                  <li>Forrado simple</li>
+                  <li>Cielorraso de machimbre 1/2" x 4"</li>
+                  <li>Chapa calibre 27 con tornillos autoperforantes</li>
+                  <li>Sin instalación eléctrica</li>
+                  <li>Sin instalación sanitaria</li>
+                  <li>Planos estándar sin modificaciones</li>
+                </ul>
+                <p class="m-note">Se pueden agregar m² de galería con tirantes de 2x2. <b>No incluye platea.</b></p>
+              </details>
               <details class="m-spec">
                 <summary>Ficha técnica · forrado doble</summary>
                 <h5>Incluye</h5>
@@ -761,12 +850,13 @@ body.nf-badge .wa-fab{bottom:84px}
                   <li>Sin instalación sanitaria: se entregan 2 caños de polipropileno bicapa de 6 m con 8 codos</li>
                   <li>Planos estándar sin modificaciones</li>
                 </ul>
-                <p class="m-note">Se pueden agregar m² de galerías con tirantes de 2x2. <b>No incluye platea.</b></p>
+                <p class="m-note">Se pueden agregar m² de galería con tirantes de 2x2. <b>No incluye platea.</b></p>
               </details>
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
         </div>
+        <p class="m-disclaimer" data-reveal>Precios de fábrica publicados por Outlet de Casas, sujetos a confirmación de vigencia y zona. No incluyen platea: queda a cargo del cliente. Algunas imágenes son ilustrativas.</p>
       </section>
 
       <!-- Proceso -->
@@ -1743,14 +1833,27 @@ models.forEach(m => {
     updatePedido();
     if (add) toast(`${m.dataset.nombre}: sumado a tu solicitud. Envialo desde "Presupuesto".`, 3200);
   });
-  const img = m.querySelector('.m-media img');
+  // galería: cambia foto, etiqueta (ilustrativa / plano) y encuadre (los planos se ven completos)
+  const img = m.querySelector('.m-media img'), tagEl = m.querySelector('.m-tag');
   const dotsM = [...m.querySelectorAll('.m-dots button')];
   dotsM.forEach(d => d.addEventListener('click', () => {
     dotsM.forEach(x => x.classList.toggle('on', x === d));
     img.src = d.dataset.src; img.alt = d.dataset.alt;
+    img.classList.toggle('contain', d.dataset.fit === 'contain');
+    tagEl.textContent = d.dataset.tag; tagEl.hidden = !d.dataset.tag;
+  }));
+  // variantes (superficie / dormitorios): actualizan precio, zona y datos
+  const vars = [...m.querySelectorAll('.m-variants button')];
+  vars.forEach(v => v.addEventListener('click', () => {
+    vars.forEach(x => { x.classList.toggle('on', x === v); x.setAttribute('aria-pressed', x === v); });
+    m.querySelector('.m-price b').textContent = v.dataset.precio;
+    m.querySelector('.m-price span').textContent = v.dataset.region;
+    m.querySelector('.m-facts').innerHTML = v.dataset.facts.split('·').map(t => `<span>${t.trim()}</span>`).join('');
+    m.dataset.nombre = v.dataset.nombre; m.dataset.precio = v.dataset.precio;
+    if (PEDIDO.has(m.dataset.id)) renderSummary(calc());
   }));
 });
-const pedidoNombres = () => models.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre);
+const pedidoNombres = () => models.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre + (m.dataset.precio ? ` — ${m.dataset.precio}` : ''));
 function updatePedido() {
   models.forEach(m => {
     const on = PEDIDO.has(m.dataset.id), b = m.querySelector('.m-add');
@@ -1852,7 +1955,7 @@ function renderSim(animateLast = false) {
 }
 function summaryPairs(c = calc()) {
   return [
-    ...(PEDIDO.size ? [['Modelos de interés', pedidoNombres().join(' · ')]] : []),
+    ...(PEDIDO.size ? [['Modelos de interés', pedidoNombres().join('; ')]] : []),
     ['Tipo de proyecto', SIM.tipo],
     ['Etapa inicial', `${SIM.m2} m² cubiertos — ${ambientes()}`],
     ['Base de apoyo', BASES[SIM.base].n + (SIM.base !== 'plataforma' ? ' (previa evaluación técnica)' : '')],
