@@ -295,6 +295,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .m-price small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood-l)}
 .m-price b{font-family:var(--serif);font-weight:350;font-size:32px;letter-spacing:-.02em;line-height:1.05}
 .m-price span{font-size:12.5px;color:rgba(244,241,234,.75)}
+.m-promo{position:absolute;left:12px;top:12px;z-index:1;background:#F5C518;color:#17140F;padding:6px 11px;border-radius:999px;font-weight:800;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.m-antes{font-size:13px;color:rgba(244,241,234,.65);text-decoration:line-through;text-decoration-color:#F5C518}
+.m-price.promo small{color:#F5C518}
+.promo-band{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 20px;border-radius:18px;background:var(--forest);color:var(--paper);margin-bottom:18px}
+.promo-band b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.02em;color:#F5C518}
+.promo-band span{flex:1;min-width:220px;font-size:14px;color:rgba(244,241,234,.82)}
+.promo-band .btn{background:#F5C518;color:#17140F}
+.promo-band .btn:hover{background:#FFD84D}
+.chip[data-linea="promo"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#E0A800;margin-right:7px;vertical-align:1px}
+.chip.on[data-linea="promo"]::before{background:#F5C518}
+.promo-pill{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:6px 14px 6px 6px;border:0;border-radius:999px;background:rgba(23,20,15,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;text-align:left}
+.promo-pill b{background:#F5C518;color:#17140F;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.promo-pill:hover{background:rgba(23,20,15,.75)}
 .m-disclaimer{margin:20px 0 0;font-size:13px;color:var(--ink-3);max-width:760px}
 .steps4{list-style:none;margin:0 0 clamp(30px,4vh,40px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .steps4 li{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column}
@@ -699,6 +712,7 @@ body.nf-badge .wa-dock{bottom:84px}
     <div class="hero-ui" id="heroUi">
       <div class="hero-tag mono" data-hero><span>Sistema constructivo</span><span>80% fábrica · 20% terreno</span></div>
       <div class="hero-copy">
+        <button type="button" class="promo-pill" data-go="modelos" data-promo-go data-hero><b>Promo fin de año</b>Desde $7.000.000 · contado contra entrega →</button>
         <div class="hero-eyebrow mono" data-hero>Construcción moderna, rápida y eficiente</div>
         <h1 class="hero-lead" data-hero>Una forma inteligente de construir: <em>menos inversión,</em> más rapidez y excelente calidad.</h1>
         <p class="hero-sub" data-hero>Viviendas, ampliaciones y proyectos por etapas: fabricado en fábrica, montado en tu terreno.</p>
@@ -808,8 +822,10 @@ body.nf-badge .wa-dock{bottom:84px}
           <div><span class="d-num mono" data-reveal>Lámina 02 — Modelos</span><h3 class="d-h" data-reveal>Elegí tu línea, <em>un modelo para cada proyecto.</em></h3></div>
           <p data-reveal>Desde la línea esencial hasta cabañas de madera y viviendas llave en mano. Sumá a tu solicitud los modelos que te interesan y te enviamos el presupuesto por WhatsApp.</p>
         </div>
+        <div class="promo-band" data-reveal><b>Promo fin de año</b><span>Americana Estándar, Americana Plus y Cabañas forrado doble en 25 y 36 m². Contado contra entrega.</span><button type="button" class="btn btn-sm" data-promo-go>Ver promos</button></div>
         <div class="m-filters" role="toolbar" aria-label="Filtrar modelos por línea" data-reveal>
           <button type="button" class="chip on" data-linea="todas">Todas</button>
+          <button type="button" class="chip" data-linea="promo">Promo fin de año</button>
           <button type="button" class="chip" data-linea="esencial">Outlet Esencial</button>
           <button type="button" class="chip" data-linea="plus">Plus</button>
           <button type="button" class="chip" data-linea="ladrillo">Ladrillo</button>
@@ -817,14 +833,15 @@ body.nf-badge .wa-dock{bottom:84px}
           <button type="button" class="chip" data-linea="cabanas">Cabañas</button>
         </div>
         <div class="models" id="models">
-          <article class="model" data-pedible data-linea="esencial" data-id="americana" data-nombre="Americana Estándar · 40 m² · 2 dormitorios" data-precio="$10.965.850" data-reveal>
-            <div class="m-media"><img src="assets/modelos/americana-frente.webp" width="720" height="539" loading="lazy" decoding="async" alt="Americana Estándar terminada, vista de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/americana-frente.webp" data-alt="Americana Estándar terminada, vista de frente" data-tag="" aria-label="Imagen 1 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-galeria.webp" data-alt="Americana Estándar con galería lateral" data-tag="" aria-label="Imagen 2 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-gris.webp" data-alt="Americana Estándar en color gris" data-tag="" aria-label="Imagen 3 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-interior.webp" data-alt="Interior de la Americana Estándar: cielorraso de machimbre y divisiones en Durlock" data-tag="" aria-label="Imagen 4 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-dormitorio.webp" data-alt="Dormitorio de la Americana Estándar" data-tag="" aria-label="Imagen 5 de 7"></button><button type="button" class="" data-src="assets/modelos/plano-36.webp" data-alt="Plano tipo de 36 m² cubiertos: 2 dormitorios, baño y cocina comedor" data-tag="Plano" data-fit="contain" aria-label="Imagen 6 de 7"></button><button type="button" class="" data-src="assets/modelos/americana.webp" data-alt="Americana con galería, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 7 de 7"></button></div></div>
+          <article class="model" data-pedible data-linea="esencial" data-id="americana" data-nombre="Americana Estándar · 36 m² · 2 dormitorios" data-precio="$10.837.000" data-nota="promo fin de año, contado contra entrega" data-promo data-reveal>
+            <div class="m-media"><span class="m-promo">Promo fin de año</span><img src="assets/modelos/americana-frente.webp" width="720" height="539" loading="lazy" decoding="async" alt="Americana Estándar terminada, vista de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/americana-frente.webp" data-alt="Americana Estándar terminada, vista de frente" data-tag="" aria-label="Imagen 1 de 8"></button><button type="button" class="" data-src="assets/modelos/americana-galeria.webp" data-alt="Americana Estándar con galería lateral" data-tag="" aria-label="Imagen 2 de 8"></button><button type="button" class="" data-src="assets/modelos/americana-gris.webp" data-alt="Americana Estándar en color gris" data-tag="" aria-label="Imagen 3 de 8"></button><button type="button" class="" data-src="assets/modelos/americana-interior.webp" data-alt="Interior de la Americana Estándar: cielorraso de machimbre y divisiones en Durlock" data-tag="" aria-label="Imagen 4 de 8"></button><button type="button" class="" data-src="assets/modelos/americana-dormitorio.webp" data-alt="Dormitorio de la Americana Estándar" data-tag="" aria-label="Imagen 5 de 8"></button><button type="button" class="" data-src="assets/modelos/plano-36.webp" data-alt="Plano tipo de 36 m² cubiertos: 2 dormitorios, baño y cocina comedor" data-tag="Plano" data-fit="contain" aria-label="Imagen 6 de 8"></button><button type="button" class="" data-src="assets/modelos/americana.webp" data-alt="Americana con galería, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 7 de 8"></button><button type="button" class="" data-src="assets/modelos/americana-25.webp" data-alt="Americana Estándar de 25 m² con galería, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 8 de 8"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
               <h4>Americana Estándar</h4>
               <p>Techo a dos aguas, placa cementicia Superboard y aislación termoacústica. Se pueden agregar m² de galería con tirantes de 2x2.</p>
-              <div class="m-facts"><span>40 m²</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span></div>
-              <div class="m-price"><small>Precio de fábrica</small><b>$10.965.850</b><span>Válido para Jujuy, Salta, Catamarca y Santiago del Estero</span></div>
+              <div class="m-variants" role="group" aria-label="Variantes"><button type="button" class="on" aria-pressed="true" data-precio="$10.837.000" data-antes="$16.700.000" data-label="Promo fin de año" data-region="Contado contra entrega" data-facts="36 m² · 6,00 × 6,00 m · 2 dormitorios · 1 baño · cocina-comedor · living integrado" data-nombre="Americana Estándar · 36 m² · 2 dormitorios" data-nota="promo fin de año, contado contra entrega">36 m² · 2 dorm.</button><button type="button" class="" aria-pressed="false" data-precio="$7.526.000" data-antes="$11.597.000" data-label="Promo fin de año" data-region="Contado contra entrega" data-facts="25 m² · 5,00 × 5,00 m · 1 dormitorio · 1 baño · cocina-comedor · living integrado" data-nombre="Americana Estándar · 25 m² · 1 dormitorio" data-nota="promo fin de año, contado contra entrega">25 m² · 1 dorm.</button></div>
+              <div class="m-facts"><span>36 m²</span><span>6,00 × 6,00 m</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span><span>living integrado</span></div>
+              <div class="m-price promo"><small>Promo fin de año</small><s class="m-antes">Antes $16.700.000</s><b>$10.837.000</b><span>Contado contra entrega</span></div>
               <details class="m-spec">
                 <summary>Ficha técnica · Americana Estándar</summary>
                 <h5>Incluye</h5>
@@ -861,7 +878,7 @@ body.nf-badge .wa-dock{bottom:84px}
               <p>Líneas rectas con cajón de fibrocemento que oculta las chapas. Placa cementicia Superboard y aislación termoacústica.</p>
               <div class="m-variants" role="group" aria-label="Variantes"><button type="button" class="on" aria-pressed="true" data-precio="$13.598.000" data-region="Válido para Jujuy, Salta, Catamarca y Santiago del Estero" data-facts="40 m² · 2 dormitorios · 1 baño · cocina-comedor" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios">40 m² · 2 dorm.</button><button type="button" class="" aria-pressed="false" data-precio="$15.740.300" data-region="Válido para Tucumán" data-facts="51 m² · 3 dormitorios · 1 baño · cocina-comedor" data-nombre="Minimalista Estándar · 51 m² · 3 dormitorios">51 m² · 3 dorm.</button></div>
               <div class="m-facts"><span>40 m²</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span></div>
-              <div class="m-price"><small>Precio de fábrica</small><b>$13.598.000</b><span>Válido para Jujuy, Salta, Catamarca y Santiago del Estero</span></div>
+              <div class="m-price"><small>Precio de fábrica</small><s class="m-antes" hidden></s><b>$13.598.000</b><span>Válido para Jujuy, Salta, Catamarca y Santiago del Estero</span></div>
               <details class="m-spec">
                 <summary>Ficha técnica · Minimalista Estándar</summary>
                 <h5>Incluye</h5>
@@ -890,12 +907,15 @@ body.nf-badge .wa-dock{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-pedible data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus (Línea Plus)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="541" loading="lazy" decoding="async" alt="Americana Plus con galería frontal, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
+          <article class="model" data-pedible data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus · 36 m² · 2 dormitorios" data-precio="$18.423.000" data-nota="promo fin de año, contado contra entrega" data-promo data-reveal>
+            <div class="m-media"><span class="m-promo">Promo fin de año</span><img src="assets/modelos/americana-plus.webp" width="720" height="541" loading="lazy" decoding="async" alt="Americana Plus con galería frontal, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
               <h4>Americana Plus</h4>
               <p>Galería al frente con columnas. Construcción en seco con terminaciones premium.</p>
+              <div class="m-variants" role="group" aria-label="Variantes"><button type="button" class="on" aria-pressed="true" data-precio="$18.423.000" data-antes="$28.800.000" data-label="Promo fin de año" data-region="Contado contra entrega" data-facts="36 m² · 6,00 × 6,00 m · 2 dormitorios · 1 baño · cocina-comedor · living integrado" data-nombre="Americana Plus · 36 m² · 2 dormitorios" data-nota="promo fin de año, contado contra entrega">36 m² · 2 dorm.</button><button type="button" class="" aria-pressed="false" data-precio="$12.794.000" data-antes="$20.000.000" data-label="Promo fin de año" data-region="Contado contra entrega" data-facts="25 m² · 5,00 × 5,00 m · 1 dormitorio · 1 baño · cocina-comedor · living integrado" data-nombre="Americana Plus · 25 m² · 1 dormitorio" data-nota="promo fin de año, contado contra entrega">25 m² · 1 dorm.</button></div>
+              <div class="m-facts"><span>36 m²</span><span>6,00 × 6,00 m</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span><span>living integrado</span></div>
+              <div class="m-price promo"><small>Promo fin de año</small><s class="m-antes">Antes $28.800.000</s><b>$18.423.000</b><span>Contado contra entrega</span></div>
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
@@ -935,14 +955,15 @@ body.nf-badge .wa-dock{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-pedible data-linea="cabanas" data-id="cabanas" data-nombre="Cabaña 40 m² símil tronco de frente" data-precio="$5.500.000" data-reveal>
-            <div class="m-media"><img src="assets/modelos/cabana-40.webp" width="720" height="369" loading="lazy" decoding="async" alt="Cabaña de 40 m² símil tronco de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-40.webp" data-alt="Cabaña de 40 m² símil tronco de frente" data-tag="" aria-label="Imagen 1 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-troncos.webp" data-alt="Cabaña de madera con galería" data-tag="" aria-label="Imagen 2 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-simple.webp" data-alt="Cabaña forrado simple" data-tag="" aria-label="Imagen 3 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-doble.webp" data-alt="Cabaña forrado doble en machimbre" data-tag="" aria-label="Imagen 4 de 5"></button><button type="button" class="" data-src="assets/modelos/plano-cabana-40.webp" data-alt="Plano de la cabaña de 40 m²: 2 dormitorios, baño y cocina comedor integrado" data-tag="Plano" data-fit="contain" aria-label="Imagen 5 de 5"></button></div></div>
+          <article class="model" data-pedible data-linea="cabanas" data-id="cabanas" data-nombre="Cabaña forrado doble · 36 m² · 2 dormitorios" data-precio="$9.900.000" data-nota="promo fin de año, contado contra entrega" data-promo data-reveal>
+            <div class="m-media"><span class="m-promo">Promo fin de año</span><img src="assets/modelos/cabana-40.webp" width="720" height="369" loading="lazy" decoding="async" alt="Cabaña de 40 m² símil tronco de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-40.webp" data-alt="Cabaña de 40 m² símil tronco de frente" data-tag="" aria-label="Imagen 1 de 7"></button><button type="button" class="" data-src="assets/modelos/cabana-troncos.webp" data-alt="Cabaña de madera con galería" data-tag="" aria-label="Imagen 2 de 7"></button><button type="button" class="" data-src="assets/modelos/cabana-simple.webp" data-alt="Cabaña forrado simple" data-tag="" aria-label="Imagen 3 de 7"></button><button type="button" class="" data-src="assets/modelos/cabana-doble.webp" data-alt="Cabaña forrado doble en machimbre" data-tag="" aria-label="Imagen 4 de 7"></button><button type="button" class="" data-src="assets/modelos/plano-cabana-40.webp" data-alt="Plano de la cabaña de 40 m²: 2 dormitorios, baño y cocina comedor integrado" data-tag="Plano" data-fit="contain" aria-label="Imagen 5 de 7"></button><button type="button" class="" data-src="assets/modelos/cabana-doble-36.webp" data-alt="Cabaña forrado doble de 36 m², imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 6 de 7"></button><button type="button" class="" data-src="assets/modelos/cabana-doble-25.webp" data-alt="Cabaña forrado doble de 25 m² con galería, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 7 de 7"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Cabañas</span>
               <h4>Cabañas forrado simple y doble</h4>
               <p>Madera símil tronco de frente y machimbre en laterales y fondo. De la base a tu cabaña en un mismo día: a la mañana, la platea lista; a la tarde, tu cabaña implantada.</p>
-              <div class="m-facts"><span>40 m² totales</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor integrado</span></div>
-              <div class="m-price"><small>Cabaña 40 m² símil tronco de frente</small><b>$5.500.000</b><span>Consultá zona y vigencia</span></div>
+              <div class="m-variants" role="group" aria-label="Variantes"><button type="button" class="on" aria-pressed="true" data-precio="$9.900.000" data-antes="$10.421.000" data-label="Promo fin de año" data-region="Contado contra entrega" data-facts="36 m² · 6,00 × 6,00 m · 2 dormitorios · 1 baño · cocina-comedor integrada · living" data-nombre="Cabaña forrado doble · 36 m² · 2 dormitorios" data-nota="promo fin de año, contado contra entrega">Doble · 36 m²</button><button type="button" class="" aria-pressed="false" data-precio="$7.000.000" data-antes="$7.368.000" data-label="Promo fin de año" data-region="Contado contra entrega" data-facts="25 m² · 5,00 × 5,00 m · 1 dormitorio · 1 baño · cocina-comedor integrada · living" data-nombre="Cabaña forrado doble · 25 m² · 1 dormitorio" data-nota="promo fin de año, contado contra entrega">Doble · 25 m²</button><button type="button" class="" aria-pressed="false" data-precio="$5.500.000" data-antes="" data-label="Cabaña 40 m² símil tronco de frente" data-region="Consultá zona y vigencia" data-facts="40 m² totales · 2 dormitorios · 1 baño · cocina-comedor integrado" data-nombre="Cabaña 40 m² símil tronco de frente" data-nota="">40 m² símil tronco</button></div>
+              <div class="m-facts"><span>36 m²</span><span>6,00 × 6,00 m</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor integrada</span><span>living</span></div>
+              <div class="m-price promo"><small>Promo fin de año</small><s class="m-antes">Antes $10.421.000</s><b>$9.900.000</b><span>Contado contra entrega</span></div>
               <details class="m-spec">
                 <summary>Ficha técnica · forrado simple</summary>
                 <h5>Incluye</h5>
@@ -1007,11 +1028,11 @@ body.nf-badge .wa-dock{bottom:84px}
           <div class="pl-head"><div><span class="mono" style="color:var(--wood-d)">Plantas por superficie</span><h4>Funcional, moderna <em>y a tu medida.</em></h4></div><div class="pl-tabs" role="tablist" aria-label="Superficie"><button type="button" class="chip on" role="tab" aria-selected="true" data-pl="25">25 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="36">36 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="40">40 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="51">51 m²</button></div></div>
           <div class="pl-pane on" role="tabpanel" data-pl="25" data-pedible data-id="planta-25" data-nombre="Planta 25 m² · 1 dormitorio">
             <figure><img src="assets/plantas/planta-25.webp" width="760" height="553" loading="lazy" decoding="async" alt="Planta de 25 m² con 1 dormitorio, baño, cocina comedor, living"></figure>
-            <div class="pl-info"><span class="mono">Modelo</span><b>25 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>1 dormitorio</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            <div class="pl-info"><span class="mono">Modelo</span><b>25 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>5,00 × 5,00 m</li><li>1 dormitorio</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
           </div>
           <div class="pl-pane" role="tabpanel" data-pl="36" data-pedible data-id="planta-36" data-nombre="Planta 36 m² · 2 dormitorios">
             <figure><img src="assets/plantas/planta-36.webp" width="760" height="572" loading="lazy" decoding="async" alt="Planta de 36 m² con 2 dormitorios, baño, cocina comedor, living"></figure>
-            <div class="pl-info"><span class="mono">Modelo</span><b>36 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>2 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            <div class="pl-info"><span class="mono">Modelo</span><b>36 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>6,00 × 6,00 m</li><li>2 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
           </div>
           <div class="pl-pane" role="tabpanel" data-pl="40" data-pedible data-id="planta-40" data-nombre="Planta 40 m² · 2 dormitorios">
             <figure><img src="assets/plantas/planta-40.webp" width="760" height="588" loading="lazy" decoding="async" alt="Planta de 40 m² con 2 dormitorios, baño, cocina, comedor, living"></figure>
@@ -1023,7 +1044,7 @@ body.nf-badge .wa-dock{bottom:84px}
           </div>
           <p class="pl-note">Equipamiento y terminaciones a modo ilustrativo. Cada planta se adapta a la línea y al nivel de terminación que elijas.</p>
         </div>
-        <p class="m-disclaimer" data-reveal>Precios de fábrica publicados por Outlet de Casas, sujetos a confirmación de vigencia y zona. No incluyen platea: puede hacerla el cliente o nuestro equipo, según el proyecto. Algunas imágenes son ilustrativas.</p>
+        <p class="m-disclaimer" data-reveal>Precios publicados por Outlet de Casas, sujetos a confirmación de vigencia y zona. Promo fin de año: pago contado contra entrega. No incluyen platea: puede hacerla el cliente o nuestro equipo, según el proyecto. Algunas imágenes son ilustrativas.</p>
       </section>
 
       <!-- Proceso -->
@@ -2055,7 +2076,7 @@ const models = $$('.model');
 $$('.m-filters .chip').forEach(b => b.addEventListener('click', () => {
   const l = b.dataset.linea;
   $$('.m-filters .chip').forEach(c => c.classList.toggle('on', c === b));
-  models.forEach(m => { m.hidden = l !== 'todas' && m.dataset.linea !== l; if (!m.hidden) gsap.set(m, { opacity: 1, y: 0 }); });
+  models.forEach(m => { m.hidden = l !== 'todas' && (l === 'promo' ? !('promo' in m.dataset) : m.dataset.linea !== l); if (!m.hidden) gsap.set(m, { opacity: 1, y: 0 }); });
   ScrollTrigger.refresh();
 }));
 const PEDIBLES = $$('[data-pedible]');
@@ -2079,14 +2100,20 @@ models.forEach(m => {
   const vars = [...m.querySelectorAll('.m-variants button')];
   vars.forEach(v => v.addEventListener('click', () => {
     vars.forEach(x => { x.classList.toggle('on', x === v); x.setAttribute('aria-pressed', x === v); });
-    m.querySelector('.m-price b').textContent = v.dataset.precio;
-    m.querySelector('.m-price span').textContent = v.dataset.region;
+    const pr = m.querySelector('.m-price'), an = pr.querySelector('.m-antes');
+    pr.querySelector('b').textContent = v.dataset.precio;
+    pr.querySelector('span').textContent = v.dataset.region;
+    if (v.dataset.label) pr.querySelector('small').textContent = v.dataset.label;
+    if (an) { an.textContent = v.dataset.antes ? `Antes ${v.dataset.antes}` : ''; an.hidden = !v.dataset.antes; }
+    pr.classList.toggle('promo', !!v.dataset.antes);
+    const pb = m.querySelector('.m-promo'); if (pb) pb.hidden = !v.dataset.antes;
+    m.dataset.nota = v.dataset.nota || '';
     m.querySelector('.m-facts').innerHTML = v.dataset.facts.split('·').map(t => `<span>${t.trim()}</span>`).join('');
     m.dataset.nombre = v.dataset.nombre; m.dataset.precio = v.dataset.precio;
     if (PEDIDO.has(m.dataset.id)) renderSummary(calc());
   }));
 });
-const pedidoNombres = () => PEDIBLES.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre + (m.dataset.precio ? ` — ${m.dataset.precio}` : ''));
+const pedidoNombres = () => PEDIBLES.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre + (m.dataset.precio ? ` — ${m.dataset.precio}${m.dataset.nota ? ` (${m.dataset.nota})` : ''}` : ''));
 function updatePedido() {
   PEDIBLES.forEach(m => {
     const on = PEDIDO.has(m.dataset.id), b = m.querySelector('.m-add');
@@ -2096,6 +2123,11 @@ function updatePedido() {
   renderSummary(calc());
 }
 
+// Botones "Ver promos": filtran el catálogo por la promo de fin de año
+$$('[data-promo-go]').forEach(b => b.addEventListener('click', () => {
+  const chip = $('.m-filters [data-linea="promo"]'); if (chip) chip.click();
+  if (!b.dataset.go) goTo('modelos');
+}));
 // Plantas por superficie
 $$('.pl-tabs button').forEach(b => b.addEventListener('click', () => {
   $$('.pl-tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
