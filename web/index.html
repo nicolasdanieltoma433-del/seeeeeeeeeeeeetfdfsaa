@@ -29,21 +29,30 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "Outlet de Casas",
-  "slogan": "Tu casa, más cerca",
-  "description": "Viviendas y cabañas en seco y Wood Frame: 80% fabricado en fábrica, 20% montado en el terreno.",
-  "url": "https://outlet-de-casas.netlify.app/",
-  "image": "https://outlet-de-casas.netlify.app/og-image.jpg",
-  "telephone": "+54 9 387 303-8436",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Av. Bicentenario 1151",
-    "addressLocality": "Salta",
-    "addressRegion": "Salta",
-    "addressCountry": "AR"
-  },
-  "areaServed": ["Salta", "Jujuy", "Catamarca", "Santiago del Estero", "Tucumán"]
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://outlet-de-casas.netlify.app/#salta",
+      "name": "Outlet de Casas – Salta",
+      "slogan": "Tu casa, más cerca",
+      "description": "Viviendas, ampliaciones y cabañas en seco y Wood Frame: 80% fabricado en fábrica, 20% montado en el terreno.",
+      "url": "https://outlet-de-casas.netlify.app/",
+      "image": "https://outlet-de-casas.netlify.app/og-image.jpg",
+      "telephone": "+54 9 387 303-8436",
+      "address": { "@type": "PostalAddress", "streetAddress": "Av. Bicentenario 1151", "addressLocality": "Salta", "addressRegion": "Salta", "addressCountry": "AR" },
+      "areaServed": ["Salta", "Jujuy", "Catamarca", "Santiago del Estero"]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://outlet-de-casas.netlify.app/#tucuman",
+      "name": "Outlet de Casas – Tucumán",
+      "url": "https://outlet-de-casas.netlify.app/",
+      "image": "https://outlet-de-casas.netlify.app/og-image.jpg",
+      "telephone": "+54 9 381 557-9368",
+      "address": { "@type": "PostalAddress", "addressRegion": "Tucumán", "addressCountry": "AR" },
+      "areaServed": ["Tucumán"]
+    }
+  ]
 }
 </script>
 <script>/* precarga de la foto de la casa (no aplica al abrir con doble clic) */
@@ -287,6 +296,70 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .m-price b{font-family:var(--serif);font-weight:350;font-size:32px;letter-spacing:-.02em;line-height:1.05}
 .m-price span{font-size:12.5px;color:rgba(244,241,234,.75)}
 .m-disclaimer{margin:20px 0 0;font-size:13px;color:var(--ink-3);max-width:760px}
+.steps4{list-style:none;margin:0 0 clamp(30px,4vh,40px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.steps4 li{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column}
+.steps4 img{width:100%;aspect-ratio:10/9;object-fit:cover}
+.steps4 div{padding:14px 16px 18px;display:grid;gap:4px}
+.steps4 .mono{color:var(--wood-d);font-size:10px}
+.steps4 h4{margin:0;font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;line-height:1.05}
+.steps4 small{font-weight:650;font-size:13px}
+.steps4 p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
+.steps-note{margin:-22px 0 28px;font-size:12.5px;color:var(--ink-3)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}
+.level{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 24px 48px -34px rgba(23,20,15,.45);transition:box-shadow .3s}
+.level.on{box-shadow:0 0 0 2px var(--ink),0 24px 48px -34px rgba(23,20,15,.45)}
+.level img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lv-body{padding:18px 22px 22px;display:grid;gap:6px}
+.lv-body .mono{color:var(--wood-d)}
+.lv-body h4{margin:0;font-family:var(--serif);font-weight:380;font-size:28px;letter-spacing:-.02em;line-height:1}
+.lv-body small{font-weight:650;font-size:13.5px;color:var(--ink-2)}
+.lv-body ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:7px;font-size:14px;color:var(--ink-2)}
+.lv-body li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.lv-body li::before{content:"";width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--forest) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+.lv-pick{justify-self:start;margin-top:8px;background:var(--paper-2);color:var(--ink)}
+.lv-pick:hover{background:var(--paper-3)}
+.lv-pick[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.cmp{border-top:1px solid var(--line)}
+.cmp-row{display:grid;grid-template-columns:minmax(140px,.7fr) repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cmp-row > div{padding:14px 16px;font-size:14px}
+.cmp-row > div:nth-child(2),.cmp-row > div:nth-child(3){background:rgba(181,148,114,.07)}
+.cmp-head > div{padding:18px 16px}
+.cmp-head b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.cmp-head small{display:block;margin-top:4px;color:var(--ink-3);font-size:12px}
+.cmp-head > .ws{background:var(--forest) !important;color:var(--paper)}
+.cmp-head > .ws small{color:var(--wood-l)}
+.cmp-k{font-weight:650;font-size:14.5px}
+.cmp-y,.cmp-n{display:grid;grid-template-columns:18px 1fr;gap:9px;color:var(--ink-2)}
+.cmp-y::before,.cmp-n::before{content:"";width:18px;height:18px;margin-top:1px;border-radius:50%}
+.cmp-y::before{background:#0F7A41 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/13px no-repeat}
+.cmp-n::before{background:#A3352A url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 5l6 6M11 5l-6 6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/></svg>") center/12px no-repeat}
+.cmp-col{display:none}
+.plantas{margin-top:clamp(40px,6vh,64px);background:#fff;border-radius:24px;padding:clamp(18px,2.4vw,32px);box-shadow:0 1px 0 var(--line),0 24px 48px -34px rgba(23,20,15,.45)}
+.pl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.pl-head h4{margin:6px 0 0;font-family:var(--serif);font-weight:380;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
+.pl-head h4 em{font-style:italic;color:var(--wood-d)}
+.pl-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pl-pane{display:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:20px}
+.pl-pane.on{display:grid}
+.pl-pane figure{margin:0}
+.pl-pane img{width:100%;border-radius:14px;background:#F3F4F6}
+.pl-info .mono{color:var(--wood-d)}
+.pl-info b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,84px);letter-spacing:-.05em;line-height:.9;margin:6px 0 10px}
+.pl-info p{margin:0 0 12px;color:var(--ink-2)}
+.pl-feat{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pl-feat li{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--paper-2)}
+.pl-note{margin:16px 0 0;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:1020px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .levels{grid-template-columns:1fr}
+  .pl-pane{grid-template-columns:1fr}
+  .cmp-head{display:none}
+  .cmp-row{grid-template-columns:1fr;padding:6px 0 10px}
+  .cmp-row > div{padding:6px 0}
+  .cmp-row > div:nth-child(2),.cmp-row > div:nth-child(3){background:none}
+  .cmp-k{padding-top:14px !important;font-size:16px}
+  .cmp-col{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+}
 .nav-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:2px;border-radius:999px;background:var(--wood-d);color:#fff;font-size:11px;font-weight:700}
 @media (max-width:1020px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.models{grid-template-columns:1fr}}
@@ -462,13 +535,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .c-note{font-size:12.5px;color:rgba(244,241,234,.55)}
 .ideal{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ideal span{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(244,241,234,.2);font-size:13px}
-.c-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,3vw,40px)}
-.c-info a{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:rgba(244,241,234,.05);box-shadow:inset 0 0 0 1px rgba(244,241,234,.12);text-decoration:none;transition:background .3s}
-.c-info a:hover{background:rgba(244,241,234,.1)}
-.c-info svg{width:26px;height:26px;flex:none;color:var(--wood-l)}
-.c-info span{display:grid;gap:3px}
-.c-info small{font-size:10px;color:rgba(244,241,234,.55)}
-.c-info b{font-weight:600;font-size:15px}
+.c-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,3vw,40px)}
+.suc{padding:20px 22px;border-radius:20px;background:rgba(244,241,234,.05);box-shadow:inset 0 0 0 1px rgba(244,241,234,.12);display:grid;gap:6px;align-content:start}
+.suc .mono{color:var(--wood-l)}
+.suc > b{font-family:var(--serif);font-weight:350;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.suc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.suc-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:13.5px;font-weight:600;background:rgba(244,241,234,.08);box-shadow:inset 0 0 0 1px rgba(244,241,234,.16);transition:background .3s}
+.suc-links a:hover{background:rgba(244,241,234,.16)}
+.suc-links a.wa{background:#0F7A41;box-shadow:none}
+.suc-links a.wa:hover{background:#0B6234}
+.suc-links svg{width:16px;height:16px;flex:none}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(50px,8vh,90px);border-top:1px solid rgba(244,241,234,.14)}
 .trust div{display:flex;gap:14px;align-items:center;padding:22px 18px 0 0;font-size:14px;color:rgba(244,241,234,.8)}
 .trust svg{width:26px;height:26px;color:var(--wood-l);flex:none}
@@ -492,10 +568,20 @@ dialog::backdrop{background:rgba(15,20,17,.55);backdrop-filter:blur(4px)}
 [hidden]{display:none !important}
 .hero-link{background:none;border:0;padding:12px 6px;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45);transition:text-decoration-color .3s}
 .hero-link:hover{text-decoration-color:#fff}
-.wa-fab{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:#0F7A41;color:#fff;text-decoration:none;font-weight:650;font-size:14.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);transition:transform .4s var(--ease),background .3s,bottom .5s var(--ease)}
+.wa-dock{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .5s var(--ease)}
+.wa-fab{position:relative;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:#0F7A41;color:#fff;text-decoration:none;font-weight:650;font-size:14.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);transition:transform .4s var(--ease),background .3s,bottom .5s var(--ease)}
 .wa-fab:hover{background:#0B6234;transform:translateY(-2px)}
-body.nf-badge .wa-fab{bottom:84px}
+body.nf-badge .wa-dock{bottom:84px}
 .wa-fab svg{width:24px;height:24px;flex:none}
+.wa-menu{background:var(--paper);color:var(--ink);border-radius:18px;padding:10px;min-width:240px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);display:grid;gap:6px}
+.wa-menu .mono{font-size:10px;color:var(--ink-3);padding:4px 6px 2px}
+.wa-menu a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;background:var(--paper-2);text-decoration:none;font-weight:650;font-size:15px;transition:background .25s,color .25s}
+.wa-menu a:hover{background:#0F7A41;color:#fff}
+.wa-menu small{font-weight:500;font-size:12.5px;opacity:.8}
+.c-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.c-form legend{padding:0;margin-bottom:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+.c-form .chip{background:rgba(244,241,234,.08);color:var(--paper);box-shadow:inset 0 0 0 1px rgba(244,241,234,.14)}
+.c-form .chip.on{background:var(--paper);color:var(--ink)}
 .no-js [data-reveal]{opacity:1;transform:none}
 
 /* ───────── RESPONSIVE ───────── */
@@ -512,10 +598,11 @@ body.nf-badge .wa-fab{bottom:84px}
 @media (max-width:820px){
   .hero-side{display:none}
   .hero-actions{padding-right:68px}
-  .wa-fab{right:14px;bottom:14px;width:56px;padding:0;justify-content:center}
+  .wa-dock{right:14px;bottom:14px}
+  .wa-fab{width:56px;padding:0;justify-content:center}
   .wa-fab span{display:none}
-  body.in-tour .wa-fab{bottom:calc(47svh + 22px)}
-  body.nf-badge:not(.in-tour) .wa-fab{bottom:76px}
+  body.in-tour .wa-dock{bottom:calc(47svh + 22px)}
+  body.nf-badge:not(.in-tour) .wa-dock{bottom:76px}
   .hero-tag{display:none}
   .hero-copy{right:var(--gutter);max-width:none;bottom:22px}
   .hero-sub{font-size:14px;margin-bottom:16px}
@@ -730,7 +817,7 @@ body.nf-badge .wa-fab{bottom:84px}
           <button type="button" class="chip" data-linea="cabanas">Cabañas</button>
         </div>
         <div class="models" id="models">
-          <article class="model" data-linea="esencial" data-id="americana" data-nombre="Americana Estándar · 40 m² · 2 dormitorios" data-precio="$10.965.850" data-reveal>
+          <article class="model" data-pedible data-linea="esencial" data-id="americana" data-nombre="Americana Estándar · 40 m² · 2 dormitorios" data-precio="$10.965.850" data-reveal>
             <div class="m-media"><img src="assets/modelos/americana-frente.webp" width="720" height="539" loading="lazy" decoding="async" alt="Americana Estándar terminada, vista de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/americana-frente.webp" data-alt="Americana Estándar terminada, vista de frente" data-tag="" aria-label="Imagen 1 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-galeria.webp" data-alt="Americana Estándar con galería lateral" data-tag="" aria-label="Imagen 2 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-gris.webp" data-alt="Americana Estándar en color gris" data-tag="" aria-label="Imagen 3 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-interior.webp" data-alt="Interior de la Americana Estándar: cielorraso de machimbre y divisiones en Durlock" data-tag="" aria-label="Imagen 4 de 7"></button><button type="button" class="" data-src="assets/modelos/americana-dormitorio.webp" data-alt="Dormitorio de la Americana Estándar" data-tag="" aria-label="Imagen 5 de 7"></button><button type="button" class="" data-src="assets/modelos/plano-36.webp" data-alt="Plano tipo de 36 m² cubiertos: 2 dormitorios, baño y cocina comedor" data-tag="Plano" data-fit="contain" aria-label="Imagen 6 de 7"></button><button type="button" class="" data-src="assets/modelos/americana.webp" data-alt="Americana con galería, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 7 de 7"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
@@ -766,7 +853,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="esencial" data-id="minimalista" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios" data-precio="$13.598.000" data-reveal>
+          <article class="model" data-pedible data-linea="esencial" data-id="minimalista" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios" data-precio="$13.598.000" data-reveal>
             <div class="m-media"><img src="assets/modelos/minimalista-l.webp" width="586" height="416" loading="lazy" decoding="async" alt="Minimalista Estándar terminada"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/minimalista-l.webp" data-alt="Minimalista Estándar terminada" data-tag="" aria-label="Imagen 1 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-larga.webp" data-alt="Minimalista Estándar de 51 m²" data-tag="" aria-label="Imagen 2 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-piedra.webp" data-alt="Minimalista Estándar sobre muro de piedra" data-tag="" aria-label="Imagen 3 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-51.webp" data-alt="Minimalista Estándar con galería" data-tag="" aria-label="Imagen 4 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista.webp" data-alt="Minimalista con galería de madera, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 5 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-1.webp" data-alt="Montaje de una Minimalista Estándar sobre su platea" data-tag="En montaje" aria-label="Imagen 6 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-2.webp" data-alt="Minimalista Estándar en montaje, vista lateral" data-tag="En montaje" aria-label="Imagen 7 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-3.webp" data-alt="Equipo montando la cubierta de una Minimalista Estándar" data-tag="En montaje" aria-label="Imagen 8 de 8"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
@@ -803,7 +890,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus (Línea Plus)" data-reveal>
+          <article class="model" data-pedible data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus (Línea Plus)" data-reveal>
             <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="541" loading="lazy" decoding="async" alt="Americana Plus con galería frontal, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
@@ -812,7 +899,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="plus" data-id="minimalista-plus" data-nombre="Minimalista Plus (Línea Plus)" data-reveal>
+          <article class="model" data-pedible data-linea="plus" data-id="minimalista-plus" data-nombre="Minimalista Plus (Línea Plus)" data-reveal>
             <div class="m-media"><img src="assets/modelos/minimalista-plus.webp" width="720" height="355" loading="lazy" decoding="async" alt="Minimalista Plus con galería de madera, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
@@ -821,7 +908,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="ladrillo" data-id="americana-ladrillo" data-nombre="Americana Ladrillo (Línea Ladrillo)" data-reveal>
+          <article class="model" data-pedible data-linea="ladrillo" data-id="americana-ladrillo" data-nombre="Americana Ladrillo (Línea Ladrillo)" data-reveal>
             <div class="m-media"><img src="assets/modelos/americana-ladrillo.webp" width="720" height="348" loading="lazy" decoding="async" alt="Americana Ladrillo: vivienda de ladrillo con techo a dos aguas y cochera"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Ladrillo</span>
@@ -830,7 +917,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="ladrillo" data-id="minimalista-ladrillo" data-nombre="Minimalista Ladrillo (Línea Ladrillo)" data-reveal>
+          <article class="model" data-pedible data-linea="ladrillo" data-id="minimalista-ladrillo" data-nombre="Minimalista Ladrillo (Línea Ladrillo)" data-reveal>
             <div class="m-media"><img src="assets/modelos/minimalista-ladrillo.webp" width="720" height="339" loading="lazy" decoding="async" alt="Minimalista Ladrillo: vivienda de ladrillo con cajón superior blanco"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Ladrillo</span>
@@ -839,7 +926,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="mixta" data-id="premium-mixta" data-nombre="Premium Mixta (Línea Premium Mixta)" data-reveal>
+          <article class="model" data-pedible data-linea="mixta" data-id="premium-mixta" data-nombre="Premium Mixta (Línea Premium Mixta)" data-reveal>
             <div class="m-media"><img src="assets/modelos/llave-en-mano.webp" width="720" height="540" loading="lazy" decoding="async" alt="Vivienda de la línea Premium Mixta, llave en mano"><span class="m-tag mono">Llave en mano</span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/llave-en-mano.webp" data-alt="Vivienda de la línea Premium Mixta, llave en mano" data-tag="Llave en mano" aria-label="Imagen 1 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-piedra.webp" data-alt="Vivienda Premium Mixta con revestimiento símil piedra" data-tag="" aria-label="Imagen 2 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-gris.webp" data-alt="Vivienda Premium Mixta con zócalo de piedra" data-tag="" aria-label="Imagen 3 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-montana.webp" data-alt="Viviendas Premium Mixta en la montaña" data-tag="" aria-label="Imagen 4 de 4"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Premium Mixta</span>
@@ -848,7 +935,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="cabanas" data-id="cabanas" data-nombre="Cabaña 40 m² símil tronco de frente" data-precio="$5.500.000" data-reveal>
+          <article class="model" data-pedible data-linea="cabanas" data-id="cabanas" data-nombre="Cabaña 40 m² símil tronco de frente" data-precio="$5.500.000" data-reveal>
             <div class="m-media"><img src="assets/modelos/cabana-40.webp" width="720" height="369" loading="lazy" decoding="async" alt="Cabaña de 40 m² símil tronco de frente"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-40.webp" data-alt="Cabaña de 40 m² símil tronco de frente" data-tag="" aria-label="Imagen 1 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-troncos.webp" data-alt="Cabaña de madera con galería" data-tag="" aria-label="Imagen 2 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-simple.webp" data-alt="Cabaña forrado simple" data-tag="" aria-label="Imagen 3 de 5"></button><button type="button" class="" data-src="assets/modelos/cabana-doble.webp" data-alt="Cabaña forrado doble en machimbre" data-tag="" aria-label="Imagen 4 de 5"></button><button type="button" class="" data-src="assets/modelos/plano-cabana-40.webp" data-alt="Plano de la cabaña de 40 m²: 2 dormitorios, baño y cocina comedor integrado" data-tag="Plano" data-fit="contain" aria-label="Imagen 5 de 5"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Cabañas</span>
@@ -905,7 +992,7 @@ body.nf-badge .wa-fab{bottom:84px}
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
-          <article class="model" data-linea="cabanas" data-id="cabana-plus" data-nombre="Cabaña Símil Tronco Plus (Línea Cabañas · Sistema Wood Frame)" data-reveal>
+          <article class="model" data-pedible data-linea="cabanas" data-id="cabana-plus" data-nombre="Cabaña Símil Tronco Plus (Línea Cabañas · Sistema Wood Frame)" data-reveal>
             <div class="m-media"><img src="assets/modelos/cabana-plus-1.webp" width="720" height="458" loading="lazy" decoding="async" alt="Cabaña Símil Tronco Plus con galería perimetral"><span class="m-tag mono">Imagen ilustrativa</span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-plus-1.webp" data-alt="Cabaña Símil Tronco Plus con galería perimetral" data-tag="Imagen ilustrativa" aria-label="Imagen 1 de 2"></button><button type="button" class="" data-src="assets/modelos/cabana-plus-2.webp" data-alt="Cabaña Símil Tronco Plus, vista de la galería de acceso" data-tag="Imagen ilustrativa" aria-label="Imagen 2 de 2"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Cabañas · Sistema Wood Frame</span>
@@ -916,7 +1003,27 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </article>
         </div>
-        <p class="m-disclaimer" data-reveal>Precios de fábrica publicados por Outlet de Casas, sujetos a confirmación de vigencia y zona. No incluyen platea: queda a cargo del cliente. Algunas imágenes son ilustrativas.</p>
+        <div class="plantas" id="plantas" data-reveal>
+          <div class="pl-head"><div><span class="mono" style="color:var(--wood-d)">Plantas por superficie</span><h4>Funcional, moderna <em>y a tu medida.</em></h4></div><div class="pl-tabs" role="tablist" aria-label="Superficie"><button type="button" class="chip on" role="tab" aria-selected="true" data-pl="25">25 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="36">36 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="40">40 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="51">51 m²</button></div></div>
+          <div class="pl-pane on" role="tabpanel" data-pl="25" data-pedible data-id="planta-25" data-nombre="Planta 25 m² · 1 dormitorio">
+            <figure><img src="assets/plantas/planta-25.webp" width="760" height="553" loading="lazy" decoding="async" alt="Planta de 25 m² con 1 dormitorio, baño, cocina comedor, living"></figure>
+            <div class="pl-info"><span class="mono">Modelo</span><b>25 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>1 dormitorio</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+          </div>
+          <div class="pl-pane" role="tabpanel" data-pl="36" data-pedible data-id="planta-36" data-nombre="Planta 36 m² · 2 dormitorios">
+            <figure><img src="assets/plantas/planta-36.webp" width="760" height="572" loading="lazy" decoding="async" alt="Planta de 36 m² con 2 dormitorios, baño, cocina comedor, living"></figure>
+            <div class="pl-info"><span class="mono">Modelo</span><b>36 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>2 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+          </div>
+          <div class="pl-pane" role="tabpanel" data-pl="40" data-pedible data-id="planta-40" data-nombre="Planta 40 m² · 2 dormitorios">
+            <figure><img src="assets/plantas/planta-40.webp" width="760" height="588" loading="lazy" decoding="async" alt="Planta de 40 m² con 2 dormitorios, baño, cocina, comedor, living"></figure>
+            <div class="pl-info"><span class="mono">Modelo</span><b>40 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>2 dormitorios</li><li>Baño</li><li>Cocina</li><li>Comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+          </div>
+          <div class="pl-pane" role="tabpanel" data-pl="51" data-pedible data-id="planta-51" data-nombre="Planta 51 m² · 3 dormitorios">
+            <figure><img src="assets/plantas/planta-51.webp" width="760" height="514" loading="lazy" decoding="async" alt="Planta de 51 m² con 3 dormitorios, baño, cocina comedor, living"></figure>
+            <div class="pl-info"><span class="mono">Modelo</span><b>51 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>3 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+          </div>
+          <p class="pl-note">Equipamiento y terminaciones a modo ilustrativo. Cada planta se adapta a la línea y al nivel de terminación que elijas.</p>
+        </div>
+        <p class="m-disclaimer" data-reveal>Precios de fábrica publicados por Outlet de Casas, sujetos a confirmación de vigencia y zona. No incluyen platea: puede hacerla el cliente o nuestro equipo, según el proyecto. Algunas imágenes son ilustrativas.</p>
       </section>
 
       <!-- Proceso -->
@@ -925,6 +1032,13 @@ body.nf-badge .wa-fab{bottom:84px}
           <div><span class="d-num mono" data-reveal>Lámina 03 — Proceso</span><h3 class="d-h" data-reveal>Fabricación, traslado <em>y montaje.</em></h3></div>
           <p data-reveal>La mayor parte de la obra se resuelve antes de llegar a tu terreno. Explorá cada etapa del proceso.</p>
         </div>
+        <ol class="steps4" data-reveal>
+          <li><img src="assets/proceso/paso-plataforma.webp" width="267" height="240" loading="lazy" decoding="async" alt="Platea lisa de hormigón lista para el montaje"><div><span class="mono">Paso 1</span><h4>Plataforma</h4><small>La base de tu hogar</small><p>Se realiza la plataforma o platea lisa, ya sea por el cliente o por nuestro equipo, según el proyecto.</p></div></li>
+          <li><img src="assets/proceso/paso-fabricacion.webp" width="267" height="240" loading="lazy" decoding="async" alt="Muros de entramado de madera fabricándose en el taller"><div><span class="mono">Paso 2</span><h4>Fabricación</h4><small>Muros en nuestro taller</small><p>Los muros se fabrican en planta taller con materiales de primera línea y altos estándares de calidad.</p></div></li>
+          <li><img src="assets/proceso/paso-montaje.webp" width="267" height="240" loading="lazy" decoding="async" alt="Vivienda montada en el terreno con su galería"><div><span class="mono">Paso 3</span><h4>Montaje en obra</h4><small>80% de tu casa en pocos días</small><p>Se transportan y se arman los muros en el terreno, la losa o en ampliaciones. Se colocan cabreadas, cielorrasos, aislaciones y chapas.</p></div></li>
+          <li><img src="assets/proceso/paso-terminaciones.webp" width="267" height="240" loading="lazy" decoding="async" alt="Vivienda terminada con carpinterías y revestimientos"><div><span class="mono">Paso 4</span><h4>Terminaciones</h4><small>Según la línea elegida</small><p>Se colocan carpinterías en obra y se realizan las terminaciones finales, de acuerdo a la línea contratada.</p></div></li>
+        </ol>
+        <p class="steps-note" data-reveal>Rápido · limpio · eficiente · a tu medida. Imágenes ilustrativas.</p>
         <div class="split" data-reveal><div class="s80"><span>Fábrica</span><b>80%</b></div><div class="s20"><b>20%</b></div></div>
         <div class="tabs" role="tablist" aria-label="Etapas del proceso" data-reveal>
           <button class="tab on" role="tab" aria-selected="true" data-tab="0"><span class="mono">01 · 80%</span><b>Fabricación en fábrica</b></button>
@@ -1002,19 +1116,62 @@ body.nf-badge .wa-fab{bottom:84px}
         </div>
       </section>
 
+      <!-- Niveles de terminación -->
+      <section class="d-block" id="terminaciones">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 04 — Niveles de terminación</span><h3 class="d-h" data-reveal>Distintas formas de <em>llegar a tu hogar.</em></h3></div>
+          <p data-reveal>Elegí hasta dónde llegamos nosotros: desde la estructura con terminaciones primarias hasta la casa lista para habitar. El nivel que elijas viaja en tu solicitud.</p>
+        </div>
+        <div class="levels">
+          <article class="level" data-nivel="Línea Estándar (terminaciones primarias)" data-reveal>
+            <img src="assets/proceso/nivel-estandar.webp" width="378" height="205" loading="lazy" decoding="async" alt="Interior con placas de yeso sin enmasillar y cielorraso de machimbre">
+            <div class="lv-body"><span class="mono">Nivel 1</span><h4>Línea Estándar</h4><small>Terminaciones primarias</small><ul><li>Cielorrasos de machimbre.</li><li>Placas de yeso sin enmasillado.</li><li>Sin pisos ni revestimientos.</li><li>Instalaciones según lo contratado.</li><li>El cliente realiza las terminaciones.</li></ul><button type="button" class="btn btn-sm lv-pick" aria-pressed="false">Elegir este nivel</button></div>
+          </article>
+          <article class="level" data-nivel="Semi llave en mano (interior avanzado)" data-reveal>
+            <img src="assets/proceso/nivel-semi.webp" width="380" height="196" loading="lazy" decoding="async" alt="Interior con paredes enmasilladas listo para terminar">
+            <div class="lv-body"><span class="mono">Nivel 2</span><h4>Semi llave en mano</h4><small>Interior avanzado</small><ul><li>Cielorrasos de machimbre.</li><li>Paredes enmasilladas.</li><li>Instalación primaria de agua.</li><li>Instalación primaria de electricidad.</li><li>Sin colocación de pisos ni revestimientos finales.</li><li>Entrega en etapa avanzada, lista para que el cliente continúe las terminaciones.</li></ul><button type="button" class="btn btn-sm lv-pick" aria-pressed="false">Elegir este nivel</button></div>
+          </article>
+          <article class="level" data-nivel="Llave en mano (lista para vivir)" data-reveal>
+            <img src="assets/proceso/nivel-llave.webp" width="377" height="205" loading="lazy" decoding="async" alt="Interior terminado con cocina, comedor y pisos colocados">
+            <div class="lv-body"><span class="mono">Nivel 3</span><h4>Llave en mano</h4><small>Lista para vivir</small><ul><li>Pisos y revestimientos.</li><li>Instalaciones completas de agua, electricidad y sanitarios.</li><li>Carpinterías y griferías.</li><li>Cielorrasos y terminaciones completas.</li><li>Lista para habitar.</li></ul><button type="button" class="btn btn-sm lv-pick" aria-pressed="false">Elegir este nivel</button></div>
+          </article>
+        </div>
+        <p class="steps-note" style="margin:16px 0 0" data-reveal>Imágenes ilustrativas.</p>
+      </section>
+
       <!-- Beneficios -->
       <section class="d-block" id="beneficios">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 04 — Beneficios</span><h3 class="d-h" data-reveal>Siete razones <em>para elegir</em> el sistema.</h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 05 — Beneficios</span><h3 class="d-h" data-reveal>Siete razones <em>para elegir</em> el sistema.</h3></div>
           <p data-reveal>Tocá cada punto para ver el detalle.</p>
         </div>
         <div class="benefits" id="benefits"></div>
       </section>
 
+      <!-- Comparativa -->
+      <section class="d-block" id="comparativa">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 06 — Comparativa</span><h3 class="d-h" data-reveal>Distintas formas de construir, <em>la misma libertad.</em></h3></div>
+          <p data-reveal>Cómo se compara el sistema Wood Frame en seco con la construcción tradicional de ladrillo y hormigón.</p>
+        </div>
+        <div class="cmp" role="table" aria-label="Comparativa de sistemas constructivos" data-reveal>
+          <div class="cmp-row cmp-head" role="row"><div></div><div class="ws"><b>Cabaña Wood Frame</b><small>Construcción en seco · Naturaleza y confort</small></div><div class="ws"><b>Minimalista Wood Frame Premium</b><small>Construcción en seco · Diseño y eficiencia</small></div><div><b>Construcción tradicional</b><small>Ladrillo y hormigón</small></div></div>
+          <div class="cmp-row"><div class="cmp-k">Tiempo de obra</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Hasta 70% más rápida.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Hasta 50% más rápida.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Obra lenta (puede demorar muchos meses).</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Costo total</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Más económica.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Muy buen costo-beneficio. Incluye materiales premium.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Mayor costo (más mano de obra y desperdicios).</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Limpieza de obra</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Obra limpia y sin escombros.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Obra en seco, limpia y ordenada.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Genera escombros, polvo y barro.</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Aislación térmica y acústica</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Excelente aislación.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Aislación superior (térmica, acústica y de humedad).</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Menor aislación (requiere muros más gruesos).</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Impacto ambiental</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Materiales renovables y menor impacto.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Bajo impacto ambiental.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Mayor impacto ambiental (uso intensivo de agua y residuos).</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Resistencia y seguridad</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Estructura resistente y segura.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Estructura de alta resistencia.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Riesgo de humedad, grietas y asentamientos.</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Terminaciones</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Terminaciones de calidad.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Terminaciones modernas y de primera línea.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Terminaciones sujetas a tiempos y clima.</span></div></div>
+          <div class="cmp-row"><div class="cmp-k">Ideal para</div><div class="cmp-y"><span><em class="cmp-col">Cabaña Wood Frame</em>Vivienda permanente, casa de fin de semana o alquiler turístico.</span></div><div class="cmp-y"><span><em class="cmp-col">Minimalista Wood Frame Premium</em>Vivienda permanente, con diseño moderno y mayor confort.</span></div><div class="cmp-n"><span><em class="cmp-col">Construcción tradicional</em>Requiere mayor mantenimiento a largo plazo.</span></div></div>
+        </div>
+        <p class="steps-note" style="margin:14px 0 0" data-reveal>Comparativa elaborada por Outlet de Casas. Los tiempos y costos dependen de cada proyecto.</p>
+      </section>
+
       <!-- Memoria constructiva -->
       <section class="d-block" id="memoria">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 05 — Memoria constructiva</span><h3 class="d-h" data-reveal>Línea Americana <em>Estándar.</em></h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 07 — Memoria constructiva</span><h3 class="d-h" data-reveal>Línea Americana <em>Estándar.</em></h3></div>
           <p data-reveal>Diseño funcional, confort y durabilidad: lo que lleva cada vivienda, capa por capa.</p>
         </div>
         <div class="memoria">
@@ -1069,7 +1226,7 @@ body.nf-badge .wa-fab{bottom:84px}
       <!-- Simulador -->
       <section class="d-block" id="simulador" style="border-bottom:0">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 06 — Simulador</span><h3 class="d-h" data-reveal>Una vivienda que <em>puede crecer con vos.</em></h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 08 — Simulador</span><h3 class="d-h" data-reveal>Una vivienda que <em>puede crecer con vos.</em></h3></div>
           <p data-reveal>Elegí la etapa inicial, la base de apoyo y sumá futuras ampliaciones. El resumen técnico se actualiza en tiempo real y lo podés enviar por WhatsApp.</p>
         </div>
         <div class="sim">
@@ -1135,6 +1292,7 @@ body.nf-badge .wa-fab{bottom:84px}
       </div>
       <form class="c-card c-form" id="cForm" data-reveal novalidate>
         <h3 class="mono" style="color:var(--wood-l);margin-bottom:4px">Consulta / presupuesto</h3>
+        <fieldset class="field suc-pick"><legend>Sucursal</legend><div class="chips" id="sucPick" role="group"></div></fieldset>
         <div class="field"><label for="fNombre">Nombre</label><input id="fNombre" name="nombre" autocomplete="name" placeholder="Tu nombre"></div>
         <div class="field"><label for="fLocalidad">Localidad del terreno</label><input id="fLocalidad" name="localidad" autocomplete="address-level2" placeholder="Ciudad / zona"></div>
         <div class="field"><label for="fMsg">Comentarios</label><textarea id="fMsg" name="mensaje" rows="4" placeholder="Contanos sobre tu terreno, plazos o cualquier detalle"></textarea></div>
@@ -1148,9 +1306,10 @@ body.nf-badge .wa-fab{bottom:84px}
       </form>
     </div>
     <div class="c-info">
-      <a href="https://wa.me/5493873038436" target="_blank" rel="noopener" id="cWa" data-reveal><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg><span><small class="mono">WhatsApp</small><b>387 303-8436</b></span></a>
-      <a href="tel:+5493873038436" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small class="mono">Llamar</small><b>387 303-8436</b></span></a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bicentenario%201151%2C%20Salta%20Capital%2C%20Argentina" target="_blank" rel="noopener" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small class="mono">Outlet de Casas – Salta</small><b>Av. Bicentenario 1151, Salta Capital</b></span></a>
+      <div class="suc" data-reveal><span class="mono">Sucursal Salta</span><b>Av. Bicentenario 1151, Salta Capital</b>
+        <div class="suc-links"><a class="wa" href="https://wa.me/5493873038436" data-wa-suc="salta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>WhatsApp 387 303-8436</a><a href="tel:+5493873038436"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bicentenario%201151%2C%20Salta%20Capital%2C%20Argentina" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div></div>
+      <div class="suc" data-reveal><span class="mono">Sucursal Tucumán</span><b>Tucumán</b>
+        <div class="suc-links"><a class="wa" href="https://wa.me/5493815579368" data-wa-suc="tucuman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>WhatsApp 381 557-9368</a><a href="tel:+5493815579368"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a></div></div>
     </div>
     <div class="trust">
       <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/></svg>Asesoramiento personalizado</div>
@@ -1179,10 +1338,13 @@ body.nf-badge .wa-fab{bottom:84px}
     </div>
   </form>
 </dialog>
+<div class="wa-dock">
+<div class="wa-menu" id="waMenu" hidden></div>
 <a class="wa-fab" id="waFab" href="#contacto" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>
   <span>WhatsApp</span>
 </a>
+</div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1209,7 +1371,12 @@ const CONFIG = {
   HERRAMIENTAS_EDICION: false,
 
   // ► WHATSAPP: número en formato internacional, solo dígitos (54 9 + característica + número).
-  WHATSAPP_NUMERO: '5493873038436',   // 387 303-8436 (Outlet de Casas – Salta). Formato: 54 9 + característica + número.
+  // ► SUCURSALES / WHATSAPP: la primera es la predeterminada. Formato del número: 54 9 + característica + número.
+  //   Con una sola sucursal, el botón flotante abre WhatsApp directo; con varias, muestra un menú para elegir.
+  SUCURSALES: [
+    { id: 'salta', nombre: 'Salta', whatsapp: '5493873038436', telefono: '387 303-8436' },
+    { id: 'tucuman', nombre: 'Tucumán', whatsapp: '5493815579368', telefono: '381 557-9368' },
+  ],
   WHATSAPP_SALUDO: 'Hola Outlet de Casas! Quiero consultar por un proyecto Wood Frame.',
 
   // ► Tipografía monumental entre capas
@@ -1891,13 +2058,14 @@ $$('.m-filters .chip').forEach(b => b.addEventListener('click', () => {
   models.forEach(m => { m.hidden = l !== 'todas' && m.dataset.linea !== l; if (!m.hidden) gsap.set(m, { opacity: 1, y: 0 }); });
   ScrollTrigger.refresh();
 }));
+const PEDIBLES = $$('[data-pedible]');
+PEDIBLES.forEach(m => m.querySelector('.m-add').addEventListener('click', () => {
+  const id = m.dataset.id, add = !PEDIDO.has(id);
+  if (add) PEDIDO.add(id); else PEDIDO.delete(id);
+  updatePedido();
+  if (add) toast(`${m.dataset.nombre}: sumado a tu solicitud. Envialo desde "Presupuesto".`, 3200);
+}));
 models.forEach(m => {
-  m.querySelector('.m-add').addEventListener('click', () => {
-    const id = m.dataset.id, add = !PEDIDO.has(id);
-    if (add) PEDIDO.add(id); else PEDIDO.delete(id);
-    updatePedido();
-    if (add) toast(`${m.dataset.nombre}: sumado a tu solicitud. Envialo desde "Presupuesto".`, 3200);
-  });
   // galería: cambia foto, etiqueta (ilustrativa / plano) y encuadre (los planos se ven completos)
   const img = m.querySelector('.m-media img'), tagEl = m.querySelector('.m-tag');
   const dotsM = [...m.querySelectorAll('.m-dots button')];
@@ -1918,15 +2086,32 @@ models.forEach(m => {
     if (PEDIDO.has(m.dataset.id)) renderSummary(calc());
   }));
 });
-const pedidoNombres = () => models.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre + (m.dataset.precio ? ` — ${m.dataset.precio}` : ''));
+const pedidoNombres = () => PEDIBLES.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre + (m.dataset.precio ? ` — ${m.dataset.precio}` : ''));
 function updatePedido() {
-  models.forEach(m => {
+  PEDIBLES.forEach(m => {
     const on = PEDIDO.has(m.dataset.id), b = m.querySelector('.m-add');
     b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ En tu solicitud' : 'Añadir a mi solicitud';
   });
   const c = $('#navCount'); c.hidden = PEDIDO.size === 0; c.textContent = PEDIDO.size;
   renderSummary(calc());
 }
+
+// Plantas por superficie
+$$('.pl-tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('.pl-tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  $$('.pl-pane').forEach(pn => pn.classList.toggle('on', pn.dataset.pl === b.dataset.pl));
+}));
+// Niveles de terminación (uno a la vez; viaja en la solicitud)
+let NIVEL = null;
+$$('.level').forEach(l => l.querySelector('.lv-pick').addEventListener('click', () => {
+  NIVEL = NIVEL === l.dataset.nivel ? null : l.dataset.nivel;
+  $$('.level').forEach(x => {
+    const on = x.dataset.nivel === NIVEL, b = x.querySelector('.lv-pick');
+    x.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Nivel elegido' : 'Elegir este nivel';
+  });
+  renderSummary(calc());
+  if (NIVEL) toast(`Nivel ${l.querySelector('h4').textContent} sumado a tu solicitud.`, 2800);
+}));
 
 /* ─────────── Simulador de etapas ─────────── */
 const TIPOS = ['Vivienda nueva', 'Ampliación', 'Segunda vivienda', 'Proyecto evolutivo'];
@@ -2025,6 +2210,7 @@ $('.sim-controls').addEventListener('input', () => { SIM_USADO = true; renderSum
 function summaryPairs(c = calc()) {
   const out = [];
   if (PEDIDO.size) out.push(['Modelos de interés', pedidoNombres().join('; ')]);
+  if (NIVEL) out.push(['Nivel de terminación', NIVEL]);
   if (SIM_USADO) out.push(...simPairs(c));
   if (!out.length) out.push(['Consulta', 'Asesoramiento general']);
   return out;
@@ -2054,17 +2240,40 @@ function waMessage() {
   if (msg) lines.push(`Comentarios: ${msg}`);
   return lines.join('\n');
 }
-const waNum = String(CONFIG.WHATSAPP_NUMERO).replace(/\D/g, '');
-const waOK = waNum.length >= 10;
-const waLink = text => `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
+const SUC = (CONFIG.SUCURSALES || []).map(x => ({ ...x, wa: String(x.whatsapp).replace(/\D/g, '') })).filter(x => x.wa.length >= 10);
+let SUC_SEL = SUC[0] ? SUC[0].id : null;
+const sucActual = () => SUC.find(x => x.id === SUC_SEL);
+const waOK = SUC.length > 0;
+const waLink = (text, suc = sucActual()) => `https://wa.me/${suc.wa}?text=${encodeURIComponent(text)}`;
 $('#waNote').textContent = waOK ? 'Te llevamos a WhatsApp con el resumen listo para enviar.' : '';
 // Botón flotante: abre WhatsApp con el saludo; sin número configurado, lleva al formulario de contacto
 const waFab = $('#waFab');
 // Netlify agrega su insignia "Powered by Netlify" abajo a la derecha en cuentas gratuitas: el botón sube para no quedar tapado
 const nfBadge = () => document.body.classList.toggle('nf-badge', !!document.querySelector('script[src*="/.netlify/scripts/hud"], [data-netlify-site-id]'));
 nfBadge(); addEventListener('load', nfBadge);
-if (waOK) { waFab.href = waLink(CONFIG.WHATSAPP_SALUDO); $('#cWa').href = waLink(CONFIG.WHATSAPP_SALUDO); }
+const waMenu = $('#waMenu');
+const closeWaMenu = () => { waMenu.hidden = true; waFab.setAttribute('aria-expanded', 'false'); };
+if (SUC.length > 1) {
+  waMenu.innerHTML = '<span class="mono">¿Con qué sucursal querés hablar?</span>' + SUC.map(x => `<a href="${waLink(CONFIG.WHATSAPP_SALUDO, x)}" target="_blank" rel="noopener">${x.nombre}<small>${x.telefono}</small></a>`).join('');
+  waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.href = '#';
+  waFab.setAttribute('aria-haspopup', 'true'); waFab.setAttribute('aria-controls', 'waMenu'); waFab.setAttribute('aria-expanded', 'false');
+  waFab.addEventListener('click', e => { e.preventDefault(); const open = waMenu.hidden; waMenu.hidden = !open; waFab.setAttribute('aria-expanded', open); });
+  waMenu.addEventListener('click', e => { if (e.target.closest('a')) closeWaMenu(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.wa-dock')) closeWaMenu(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeWaMenu(); });
+} else if (waOK) waFab.href = waLink(CONFIG.WHATSAPP_SALUDO);
 else { waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.dataset.go = 'contacto'; }
+$$('[data-wa-suc]').forEach(a => { const x = SUC.find(y => y.id === a.dataset.waSuc); if (x) a.href = waLink(CONFIG.WHATSAPP_SALUDO, x); });
+// Formulario: elegir a qué sucursal llega la consulta
+const sucPick = $('#sucPick');
+if (SUC.length > 1) {
+  sucPick.innerHTML = SUC.map(x => `<button type="button" class="chip${x.id === SUC_SEL ? ' on' : ''}" data-suc="${x.id}" aria-pressed="${x.id === SUC_SEL}">${x.nombre} · ${x.telefono}</button>`).join('');
+  sucPick.addEventListener('click', e => {
+    const b = e.target.closest('[data-suc]'); if (!b) return;
+    SUC_SEL = b.dataset.suc;
+    $$('#sucPick .chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  });
+} else sucPick.closest('fieldset').hidden = true;
 // Envío: página de gracias (gracias.html) que confirma y redirige a WhatsApp con el resumen
 $('#cForm').addEventListener('submit', e => {
   e.preventDefault();
