@@ -14,7 +14,8 @@
 <meta property="og:site_name" content="Outlet de Casas">
 <meta property="og:title" content="Outlet de Casas — Sistema Wood Frame">
 <meta property="og:description" content="Viviendas y ampliaciones en seco: 80% fabricado en fábrica, 20% montado en tu terreno. Recorré el sistema en 3D y pedí tu presupuesto.">
-<meta property="og:image" content="og-image.jpg">
+<meta property="og:url" content="https://outlet-de-casas.netlify.app/">
+<meta property="og:image" content="https://outlet-de-casas.netlify.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vivienda construida con el sistema Wood Frame de Outlet de Casas">
@@ -23,6 +24,28 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<!-- Al conectar el dominio propio, reemplazar outlet-de-casas.netlify.app en canonical, og:url, og:image y JSON-LD -->
+<link rel="canonical" href="https://outlet-de-casas.netlify.app/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Outlet de Casas",
+  "slogan": "Tu casa, más cerca",
+  "description": "Viviendas y cabañas en seco y Wood Frame: 80% fabricado en fábrica, 20% montado en el terreno.",
+  "url": "https://outlet-de-casas.netlify.app/",
+  "image": "https://outlet-de-casas.netlify.app/og-image.jpg",
+  "telephone": "+54 9 387 303-8436",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Bicentenario 1151",
+    "addressLocality": "Salta",
+    "addressRegion": "Salta",
+    "addressCountry": "AR"
+  },
+  "areaServed": ["Salta", "Jujuy", "Catamarca", "Santiago del Estero", "Tucumán"]
+}
+</script>
 <script>/* precarga de la foto de la casa (no aplica al abrir con doble clic) */
 if (location.protocol !== 'file:') { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.type = 'image/webp'; pl.href = 'assets/casa.webp'; pl.crossOrigin = 'anonymous'; document.head.appendChild(pl); }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -439,6 +462,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .c-note{font-size:12.5px;color:rgba(244,241,234,.55)}
 .ideal{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ideal span{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(244,241,234,.2);font-size:13px}
+.c-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,3vw,40px)}
+.c-info a{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:rgba(244,241,234,.05);box-shadow:inset 0 0 0 1px rgba(244,241,234,.12);text-decoration:none;transition:background .3s}
+.c-info a:hover{background:rgba(244,241,234,.1)}
+.c-info svg{width:26px;height:26px;flex:none;color:var(--wood-l)}
+.c-info span{display:grid;gap:3px}
+.c-info small{font-size:10px;color:rgba(244,241,234,.55)}
+.c-info b{font-weight:600;font-size:15px}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(50px,8vh,90px);border-top:1px solid rgba(244,241,234,.14)}
 .trust div{display:flex;gap:14px;align-items:center;padding:22px 18px 0 0;font-size:14px;color:rgba(244,241,234,.8)}
 .trust svg{width:26px;height:26px;color:var(--wood-l);flex:none}
@@ -515,6 +545,7 @@ body.nf-badge .wa-fab{bottom:84px}
   .on-sobre{grid-template-columns:1fr}
   .mods{grid-template-columns:1fr}
   .trust{grid-template-columns:1fr}
+  .c-info{grid-template-columns:1fr}
   .c-sum div{grid-template-columns:1fr;gap:2px}
   .split b{font-size:22px}
   .split div{padding:0 12px;font-size:12px}
@@ -532,7 +563,7 @@ body.nf-badge .wa-fab{bottom:84px}
 
 <div id="loader" aria-hidden="true">
   <div class="ld-inner">
-    <div class="mono">Outlet de Casas · Construcción en seco</div>
+    <div class="mono">Outlet de Casas · Tu casa, más cerca</div>
     <div class="ld-word">Wood <em>Frame</em></div>
     <div class="ld-bar"><i id="ldBar"></i></div>
     <div class="mono ld-pct" id="ldPct">0%</div>
@@ -543,7 +574,7 @@ body.nf-badge .wa-fab{bottom:84px}
 <header class="nav" id="nav">
   <a class="logo" href="./" data-go="top" aria-label="Outlet de Casas — inicio">
     <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16 20 3l17 13"/><path d="M9 12v17h22V12" stroke-width="2.2"/></svg>
-    <span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>CONSTRUCCIÓN EN SECO</small></span>
+    <span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>TU CASA, MÁS CERCA</small></span>
   </a>
   <nav class="nav-links" aria-label="Secciones">
     <a href="#modelos" data-go="modelos">Modelos</a>
@@ -687,13 +718,14 @@ body.nf-badge .wa-fab{bottom:84px}
       <!-- Modelos -->
       <section class="d-block" id="modelos">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 02 — Modelos</span><h3 class="d-h" data-reveal>Cuatro líneas, <em>un modelo para cada proyecto.</em></h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 02 — Modelos</span><h3 class="d-h" data-reveal>Elegí tu línea, <em>un modelo para cada proyecto.</em></h3></div>
           <p data-reveal>Desde la línea esencial hasta cabañas de madera y viviendas llave en mano. Sumá a tu solicitud los modelos que te interesan y te enviamos el presupuesto por WhatsApp.</p>
         </div>
         <div class="m-filters" role="toolbar" aria-label="Filtrar modelos por línea" data-reveal>
           <button type="button" class="chip on" data-linea="todas">Todas</button>
           <button type="button" class="chip" data-linea="esencial">Outlet Esencial</button>
           <button type="button" class="chip" data-linea="plus">Plus</button>
+          <button type="button" class="chip" data-linea="ladrillo">Ladrillo</button>
           <button type="button" class="chip" data-linea="mixta">Premium Mixta</button>
           <button type="button" class="chip" data-linea="cabanas">Cabañas</button>
         </div>
@@ -772,7 +804,7 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </article>
           <article class="model" data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus (Línea Plus)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="540" loading="lazy" decoding="async" alt="Americana Plus con galería frontal, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="541" loading="lazy" decoding="async" alt="Americana Plus con galería frontal, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
               <h4>Americana Plus</h4>
@@ -781,11 +813,29 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </article>
           <article class="model" data-linea="plus" data-id="minimalista-plus" data-nombre="Minimalista Plus (Línea Plus)" data-reveal>
-            <div class="m-media"><img src="assets/modelos/minimalista-plus.webp" width="720" height="479" loading="lazy" decoding="async" alt="Minimalista Plus con galería de madera, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-media"><img src="assets/modelos/minimalista-plus.webp" width="720" height="355" loading="lazy" decoding="async" alt="Minimalista Plus con galería de madera, imagen ilustrativa"><span class="m-tag mono">Imagen ilustrativa</span></div>
             <div class="m-body">
               <span class="m-line mono">Línea Plus</span>
               <h4>Minimalista Plus</h4>
               <p>Galería amplia con estructura de madera. Construcción en seco con terminaciones premium.</p>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="ladrillo" data-id="americana-ladrillo" data-nombre="Americana Ladrillo (Línea Ladrillo)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/americana-ladrillo.webp" width="720" height="348" loading="lazy" decoding="async" alt="Americana Ladrillo: vivienda de ladrillo con techo a dos aguas y cochera"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Ladrillo</span>
+              <h4>Americana Ladrillo</h4>
+              <p>Diseño Americana de techo a dos aguas con terminación de ladrillo. Consultá características y precio.</p>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="ladrillo" data-id="minimalista-ladrillo" data-nombre="Minimalista Ladrillo (Línea Ladrillo)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/minimalista-ladrillo.webp" width="720" height="339" loading="lazy" decoding="async" alt="Minimalista Ladrillo: vivienda de ladrillo con cajón superior blanco"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Ladrillo</span>
+              <h4>Minimalista Ladrillo</h4>
+              <p>Diseño Minimalista de líneas rectas y cajón superior, con terminación de ladrillo. Consultá características y precio.</p>
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
@@ -852,6 +902,16 @@ body.nf-badge .wa-fab{bottom:84px}
                 </ul>
                 <p class="m-note">Se pueden agregar m² de galería con tirantes de 2x2. <b>No incluye platea.</b></p>
               </details>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="cabanas" data-id="cabana-plus" data-nombre="Cabaña Símil Tronco Plus (Línea Cabañas · Sistema Wood Frame)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/cabana-plus-1.webp" width="720" height="458" loading="lazy" decoding="async" alt="Cabaña Símil Tronco Plus con galería perimetral"><span class="m-tag mono">Imagen ilustrativa</span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-plus-1.webp" data-alt="Cabaña Símil Tronco Plus con galería perimetral" data-tag="Imagen ilustrativa" aria-label="Imagen 1 de 2"></button><button type="button" class="" data-src="assets/modelos/cabana-plus-2.webp" data-alt="Cabaña Símil Tronco Plus, vista de la galería de acceso" data-tag="Imagen ilustrativa" aria-label="Imagen 2 de 2"></button></div></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Cabañas · Sistema Wood Frame</span>
+              <h4>Cabaña Símil Tronco Plus</h4>
+              <p>Revestimiento exterior de machimbre de pino símil tronco, construcción en seco y aislación termoacústica. La calidez de la madera, con la tecnología de hoy. Ideal para vivienda permanente, casa de fin de semana o emprendimiento turístico.</p>
+              <div class="m-facts"><span>Sistema Wood Frame</span><span>Aislación termoacústica</span><span>Interior en madera o placas</span></div>
               <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
             </div>
           </article>
@@ -1071,7 +1131,7 @@ body.nf-badge .wa-fab{bottom:84px}
       <div class="c-card" data-reveal>
         <h3 class="mono" style="color:var(--wood-l)">Resumen del proyecto</h3>
         <dl class="c-sum" id="cSum"></dl>
-        <div class="ideal"><span>Viviendas nuevas</span><span>Ampliaciones</span><span>Segundas viviendas</span><span>Proyectos evolutivos</span></div>
+        <div class="ideal"><span>Viviendas nuevas</span><span>Ampliaciones</span><span>Casa de fin de semana</span><span>Emprendimiento turístico</span><span>Proyectos evolutivos</span></div>
       </div>
       <form class="c-card c-form" id="cForm" data-reveal novalidate>
         <h3 class="mono" style="color:var(--wood-l);margin-bottom:4px">Consulta / presupuesto</h3>
@@ -1087,13 +1147,18 @@ body.nf-badge .wa-fab{bottom:84px}
         <p class="c-note" id="waNote"></p>
       </form>
     </div>
+    <div class="c-info">
+      <a href="https://wa.me/5493873038436" target="_blank" rel="noopener" id="cWa" data-reveal><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg><span><small class="mono">WhatsApp</small><b>387 303-8436</b></span></a>
+      <a href="tel:+5493873038436" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small class="mono">Llamar</small><b>387 303-8436</b></span></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bicentenario%201151%2C%20Salta%20Capital%2C%20Argentina" target="_blank" rel="noopener" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small class="mono">Outlet de Casas – Salta</small><b>Av. Bicentenario 1151, Salta Capital</b></span></a>
+    </div>
     <div class="trust">
       <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/></svg>Asesoramiento personalizado</div>
       <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>Construcción en toda la región</div>
       <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L15 7.2M8 14l-2 7 6-3 6 3-2-7"/></svg>Materiales de primera calidad</div>
     </div>
     <div class="foot">
-      <a class="logo" href="./" data-go="top"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16 20 3l17 13"/><path d="M9 12v17h22V12" stroke-width="2.2"/></svg><span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>CONSTRUCCIÓN EN SECO</small></span></a>
+      <a class="logo" href="./" data-go="top"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16 20 3l17 13"/><path d="M9 12v17h22V12" stroke-width="2.2"/></svg><span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>TU CASA, MÁS CERCA</small></span></a>
       <span>Sistema Wood Frame · Imágenes ilustrativas · © <span id="year"></span> Outlet de Casas</span>
     </div>
   </div>
@@ -1144,7 +1209,7 @@ const CONFIG = {
   HERRAMIENTAS_EDICION: false,
 
   // ► WHATSAPP: número en formato internacional, solo dígitos (54 9 + característica + número).
-  WHATSAPP_NUMERO: '',        // ← PENDIENTE: ej. '5491123456789'. Vacío = el botón flotante lleva al formulario.
+  WHATSAPP_NUMERO: '5493873038436',   // 387 303-8436 (Outlet de Casas – Salta). Formato: 54 9 + característica + número.
   WHATSAPP_SALUDO: 'Hola Outlet de Casas! Quiero consultar por un proyecto Wood Frame.',
 
   // ► Tipografía monumental entre capas
@@ -1902,7 +1967,7 @@ $('#simMods').addEventListener('click', e => {
   SIM.etapas.push(b.dataset.mod); renderSim(true);
 });
 $('#soList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; SIM.etapas.splice(+b.dataset.rm, 1); renderSim(); });
-$('#simReset').addEventListener('click', () => { SIM = DEF(); renderSim(); });
+$('#simReset').addEventListener('click', () => { SIM = DEF(); SIM_USADO = false; renderSim(); });
 
 function calc() {
   const mods = SIM.etapas.map(id => MODULOS.find(m => m.id === id));
@@ -1953,9 +2018,19 @@ function renderSim(animateLast = false) {
   $('#soNotes').innerHTML = notes(c).map(n => `<div><span>${n}</span></div>`).join('');
   renderSummary(c);
 }
+// El resumen solo incluye el simulador si la persona lo usó (así el vendedor no recibe valores por defecto)
+let SIM_USADO = false;
+$('.sim-controls').addEventListener('click', e => { if (e.target.closest('button, input, label')) { SIM_USADO = true; renderSummary(calc()); } });
+$('.sim-controls').addEventListener('input', () => { SIM_USADO = true; renderSummary(calc()); });
 function summaryPairs(c = calc()) {
+  const out = [];
+  if (PEDIDO.size) out.push(['Modelos de interés', pedidoNombres().join('; ')]);
+  if (SIM_USADO) out.push(...simPairs(c));
+  if (!out.length) out.push(['Consulta', 'Asesoramiento general']);
+  return out;
+}
+function simPairs(c) {
   return [
-    ...(PEDIDO.size ? [['Modelos de interés', pedidoNombres().join('; ')]] : []),
     ['Tipo de proyecto', SIM.tipo],
     ['Etapa inicial', `${SIM.m2} m² cubiertos — ${ambientes()}`],
     ['Base de apoyo', BASES[SIM.base].n + (SIM.base !== 'plataforma' ? ' (previa evaluación técnica)' : '')],
@@ -1988,7 +2063,7 @@ const waFab = $('#waFab');
 // Netlify agrega su insignia "Powered by Netlify" abajo a la derecha en cuentas gratuitas: el botón sube para no quedar tapado
 const nfBadge = () => document.body.classList.toggle('nf-badge', !!document.querySelector('script[src*="/.netlify/scripts/hud"], [data-netlify-site-id]'));
 nfBadge(); addEventListener('load', nfBadge);
-if (waOK) waFab.href = waLink(CONFIG.WHATSAPP_SALUDO);
+if (waOK) { waFab.href = waLink(CONFIG.WHATSAPP_SALUDO); $('#cWa').href = waLink(CONFIG.WHATSAPP_SALUDO); }
 else { waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.dataset.go = 'contacto'; }
 // Envío: página de gracias (gracias.html) que confirma y redirige a WhatsApp con el resumen
 $('#cForm').addEventListener('submit', e => {
