@@ -224,6 +224,39 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .d-h em{font-style:italic;color:var(--wood-d)}
 .d-block-head p{margin:0;font-size:16.5px;color:var(--ink-2);max-width:560px}
 
+/* Catálogo de modelos */
+.m-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,3vh,30px)}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}
+.model{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 24px 48px -34px rgba(23,20,15,.45);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.model:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 30px 60px -34px rgba(23,20,15,.55)}
+.m-media{position:relative;aspect-ratio:4/3;background:var(--paper-2);overflow:hidden}
+.m-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.model:hover .m-media img{transform:scale(1.03)}
+.m-tag{position:absolute;left:12px;bottom:12px;background:rgba(23,20,15,.62);color:#fff;padding:5px 10px;border-radius:999px;font-size:9.5px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m-dots{position:absolute;right:8px;bottom:6px;display:flex}
+.m-dots button{width:26px;height:30px;border:0;padding:0;background:none;display:grid;place-items:center}
+.m-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:background .3s,transform .3s}
+.m-dots button.on::before{background:#fff;transform:scale(1.25)}
+.m-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.m-line{color:var(--wood-d)}
+.m-body h4{margin:0;font-family:var(--serif);font-weight:380;font-size:30px;letter-spacing:-.02em;line-height:1}
+.m-body p{margin:0;color:var(--ink-2);font-size:14.5px}
+.m-actions{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.m-add[aria-pressed="true"]{background:var(--forest)}
+.m-link{font-size:13px;font-weight:600;color:var(--ink);text-underline-offset:4px;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--line)}
+.m-spec{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.m-spec summary{cursor:pointer;font-size:13.5px;font-weight:650;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.m-spec summary::-webkit-details-marker{display:none}
+.m-spec summary::after{content:"+";font-size:18px;color:var(--wood-d);transition:transform .3s}
+.m-spec[open] summary::after{transform:rotate(45deg)}
+.m-spec h5{margin:12px 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood-d);font-weight:500}
+.m-spec ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
+.m-note{margin:12px 0 0 !important;font-size:13px !important}
+.m-note b{color:#8A2E1F}
+.nav-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:2px;border-radius:999px;background:var(--wood-d);color:#fff;font-size:11px;font-weight:700}
+@media (max-width:1020px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.models{grid-template-columns:1fr}}
+
 /* Proceso tabs */
 .split{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-bottom:26px;box-shadow:inset 0 0 0 1px var(--line)}
 .split div{display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:600;font-size:14px}
@@ -502,6 +535,7 @@ body.nf-badge .wa-fab{bottom:84px}
     <span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>CONSTRUCCIÓN EN SECO</small></span>
   </a>
   <nav class="nav-links" aria-label="Secciones">
+    <a href="#modelos" data-go="modelos">Modelos</a>
     <a href="#stage" data-go="tour">Recorrido</a>
     <a href="#proceso" data-go="proceso">Proceso</a>
     <a href="#beneficios" data-go="beneficios">Beneficios</a>
@@ -509,7 +543,7 @@ body.nf-badge .wa-fab{bottom:84px}
   </nav>
   <div class="nav-cta">
     <button class="btn btn-ghost btn-sm" id="imgBtn" hidden aria-label="Usar mi imagen de la casa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="lbl">Tu imagen</span></button>
-    <a class="btn btn-light btn-sm" href="#contacto" data-go="contacto">Presupuesto</a>
+    <a class="btn btn-light btn-sm" href="#contacto" data-go="contacto">Presupuesto <span class="nav-count" id="navCount" hidden>0</span></a>
   </div>
 </header>
 
@@ -639,10 +673,106 @@ body.nf-badge .wa-fab{bottom:84px}
         <div class="kpi" data-reveal><span class="mono">Crecimiento</span><b><span data-count="100">0</span><small>%</small></b><p>proyectable por etapas: tu vivienda crece con vos.</p></div>
       </div>
 
+      <!-- Modelos -->
+      <section class="d-block" id="modelos">
+        <div class="d-block-head">
+          <div><span class="d-num mono" data-reveal>Lámina 02 — Modelos</span><h3 class="d-h" data-reveal>Cuatro líneas, <em>un modelo para cada proyecto.</em></h3></div>
+          <p data-reveal>Desde la línea esencial hasta cabañas de madera y viviendas llave en mano. Sumá a tu solicitud los modelos que te interesan y te enviamos el presupuesto por WhatsApp.</p>
+        </div>
+        <div class="m-filters" role="toolbar" aria-label="Filtrar modelos por línea" data-reveal>
+          <button type="button" class="chip on" data-linea="todas">Todas</button>
+          <button type="button" class="chip" data-linea="esencial">Outlet Esencial</button>
+          <button type="button" class="chip" data-linea="plus">Plus</button>
+          <button type="button" class="chip" data-linea="mixta">Premium Mixta</button>
+          <button type="button" class="chip" data-linea="cabanas">Cabañas</button>
+        </div>
+        <div class="models" id="models">
+          <article class="model" data-linea="esencial" data-id="americana" data-nombre="Americana (Línea Outlet Esencial)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/americana.webp" width="720" height="479" loading="lazy" decoding="async" alt="Modelo Americana: vivienda con techo a dos aguas y galería lateral"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Outlet Esencial</span>
+              <h4>Americana</h4>
+              <p>Techo a dos aguas con galería lateral. Construcción en seco, línea esencial.</p>
+              <button type="button" class="m-link" data-go="memoria" style="align-self:flex-start">Ver memoria constructiva Línea Americana Estándar</button>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="esencial" data-id="minimalista" data-nombre="Minimalista (Línea Outlet Esencial)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/minimalista.webp" width="720" height="540" loading="lazy" decoding="async" alt="Modelo Minimalista: vivienda de techo plano con galería de madera"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Outlet Esencial</span>
+              <h4>Minimalista</h4>
+              <p>Volumen de techo plano con galería de madera. Construcción en seco, línea esencial.</p>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus (Línea Plus)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/americana-plus.webp" width="720" height="540" loading="lazy" decoding="async" alt="Modelo Americana Plus: vivienda con galería frontal y columnas"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Plus</span>
+              <h4>Americana Plus</h4>
+              <p>Galería al frente con columnas. Construcción en seco con terminaciones premium.</p>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="plus" data-id="minimalista-plus" data-nombre="Minimalista Plus (Línea Plus)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/minimalista-plus.webp" width="720" height="479" loading="lazy" decoding="async" alt="Modelo Minimalista Plus: vivienda con galería amplia de madera"><span class="m-tag mono">Imagen ilustrativa</span></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Plus</span>
+              <h4>Minimalista Plus</h4>
+              <p>Galería amplia con estructura de madera. Construcción en seco con terminaciones premium.</p>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="mixta" data-id="premium-mixta" data-nombre="Premium Mixta (Línea Premium Mixta)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/llave-en-mano.webp" width="720" height="540" loading="lazy" decoding="async" alt="Vivienda de la línea Premium Mixta, llave en mano"><span class="m-tag mono">Llave en mano</span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/llave-en-mano.webp" data-alt="Vivienda de la línea Premium Mixta, llave en mano" aria-label="Foto 1 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-piedra.webp" data-alt="Vivienda Premium Mixta con revestimiento símil piedra" aria-label="Foto 2 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-gris.webp" data-alt="Vivienda Premium Mixta con zócalo de piedra" aria-label="Foto 3 de 4"></button><button type="button" class="" data-src="assets/modelos/mixta-montana.webp" data-alt="Viviendas Premium Mixta en la montaña" aria-label="Foto 4 de 4"></button></div></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Premium Mixta</span>
+              <h4>Premium Mixta</h4>
+              <p>Combina construcción tradicional y en seco. Llave en mano: cotizá sin cargo.</p>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+          <article class="model" data-linea="cabanas" data-id="cabanas" data-nombre="Cabañas forrado simple y doble (Línea Cabañas)" data-reveal>
+            <div class="m-media"><img src="assets/modelos/cabana-troncos.webp" width="720" height="401" loading="lazy" decoding="async" alt="Cabaña de madera símil tronco con galería"><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/cabana-troncos.webp" data-alt="Cabaña de madera símil tronco con galería" aria-label="Foto 1 de 2"></button><button type="button" class="" data-src="assets/modelos/cabana-doble.webp" data-alt="Cabaña forrado doble en machimbre" aria-label="Foto 2 de 2"></button></div></div>
+            <div class="m-body">
+              <span class="m-line mono">Línea Cabañas</span>
+              <h4>Cabañas forrado simple y doble</h4>
+              <p>Cabañas de madera con galería. Se pueden agregar m² de galería con tirantes de 2x2.</p>
+              <details class="m-spec">
+                <summary>Ficha técnica · forrado doble</summary>
+                <h5>Incluye</h5>
+                <ul>
+                  <li>Madera símil tronco de frente</li>
+                  <li>Machimbre en laterales y fondo</li>
+                  <li>Puerta principal de algarrobo de 0,80 x 2,00 m, sin cerradura</li>
+                  <li>Ventanas de algarrobo de 1,00 x 1,00 m, sin vidrio</li>
+                  <li>Ventiluz de machimbre de 1,20 x 0,30 m para la cocina, sin vidrio</li>
+                  <li>Ventiluz de machimbre de 0,40 x 0,26 m para el baño, sin vidrio</li>
+                  <li>Puertas placa en interiores</li>
+                  <li>Columna de madera a 60 cm de la platea</li>
+                </ul>
+                <h5>Interior</h5>
+                <ul>
+                  <li>Cielorraso de machimbre 1/2" x 4" (se puede agregar Durlock; se cotiza aparte)</li>
+                  <li>Divisiones interiores en machimbre</li>
+                  <li>Chapa calibre 27 con tornillos autoperforantes</li>
+                  <li>Instalación eléctrica primaria con cajas y caños corrugados, sin conectores</li>
+                  <li>Sin instalación sanitaria: se entregan 2 caños de polipropileno bicapa de 6 m con 8 codos</li>
+                  <li>Planos estándar sin modificaciones</li>
+                </ul>
+                <p class="m-note">Se pueden agregar m² de galerías con tirantes de 2x2. <b>No incluye platea.</b></p>
+              </details>
+              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- Proceso -->
       <section class="d-block" id="proceso">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 02 — Proceso</span><h3 class="d-h" data-reveal>Fabricación, traslado <em>y montaje.</em></h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 03 — Proceso</span><h3 class="d-h" data-reveal>Fabricación, traslado <em>y montaje.</em></h3></div>
           <p data-reveal>La mayor parte de la obra se resuelve antes de llegar a tu terreno. Explorá cada etapa del proceso.</p>
         </div>
         <div class="split" data-reveal><div class="s80"><span>Fábrica</span><b>80%</b></div><div class="s20"><b>20%</b></div></div>
@@ -725,7 +855,7 @@ body.nf-badge .wa-fab{bottom:84px}
       <!-- Beneficios -->
       <section class="d-block" id="beneficios">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 03 — Beneficios</span><h3 class="d-h" data-reveal>Siete razones <em>para elegir</em> el sistema.</h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 04 — Beneficios</span><h3 class="d-h" data-reveal>Siete razones <em>para elegir</em> el sistema.</h3></div>
           <p data-reveal>Tocá cada punto para ver el detalle.</p>
         </div>
         <div class="benefits" id="benefits"></div>
@@ -734,7 +864,7 @@ body.nf-badge .wa-fab{bottom:84px}
       <!-- Memoria constructiva -->
       <section class="d-block" id="memoria">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 04 — Memoria constructiva</span><h3 class="d-h" data-reveal>Línea Americana <em>Estándar.</em></h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 05 — Memoria constructiva</span><h3 class="d-h" data-reveal>Línea Americana <em>Estándar.</em></h3></div>
           <p data-reveal>Diseño funcional, confort y durabilidad: lo que lleva cada vivienda, capa por capa.</p>
         </div>
         <div class="memoria">
@@ -789,7 +919,7 @@ body.nf-badge .wa-fab{bottom:84px}
       <!-- Simulador -->
       <section class="d-block" id="simulador" style="border-bottom:0">
         <div class="d-block-head">
-          <div><span class="d-num mono" data-reveal>Lámina 05 — Simulador</span><h3 class="d-h" data-reveal>Una vivienda que <em>puede crecer con vos.</em></h3></div>
+          <div><span class="d-num mono" data-reveal>Lámina 06 — Simulador</span><h3 class="d-h" data-reveal>Una vivienda que <em>puede crecer con vos.</em></h3></div>
           <p data-reveal>Elegí la etapa inicial, la base de apoyo y sumá futuras ampliaciones. El resumen técnico se actualiza en tiempo real y lo podés enviar por WhatsApp.</p>
         </div>
         <div class="sim">
@@ -1597,6 +1727,39 @@ function setTab(i) {
 tabs.forEach((t, i) => t.addEventListener('click', () => setTab(i)));
 $$('[data-go="proceso"]').forEach(b => b.addEventListener('click', () => setTab(0)));
 
+/* ─────────── Catálogo de modelos + "mi solicitud" ─────────── */
+const PEDIDO = new Set();
+const models = $$('.model');
+$$('.m-filters .chip').forEach(b => b.addEventListener('click', () => {
+  const l = b.dataset.linea;
+  $$('.m-filters .chip').forEach(c => c.classList.toggle('on', c === b));
+  models.forEach(m => { m.hidden = l !== 'todas' && m.dataset.linea !== l; if (!m.hidden) gsap.set(m, { opacity: 1, y: 0 }); });
+  ScrollTrigger.refresh();
+}));
+models.forEach(m => {
+  m.querySelector('.m-add').addEventListener('click', () => {
+    const id = m.dataset.id, add = !PEDIDO.has(id);
+    if (add) PEDIDO.add(id); else PEDIDO.delete(id);
+    updatePedido();
+    if (add) toast(`${m.dataset.nombre}: sumado a tu solicitud. Envialo desde "Presupuesto".`, 3200);
+  });
+  const img = m.querySelector('.m-media img');
+  const dotsM = [...m.querySelectorAll('.m-dots button')];
+  dotsM.forEach(d => d.addEventListener('click', () => {
+    dotsM.forEach(x => x.classList.toggle('on', x === d));
+    img.src = d.dataset.src; img.alt = d.dataset.alt;
+  }));
+});
+const pedidoNombres = () => models.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre);
+function updatePedido() {
+  models.forEach(m => {
+    const on = PEDIDO.has(m.dataset.id), b = m.querySelector('.m-add');
+    b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ En tu solicitud' : 'Añadir a mi solicitud';
+  });
+  const c = $('#navCount'); c.hidden = PEDIDO.size === 0; c.textContent = PEDIDO.size;
+  renderSummary(calc());
+}
+
 /* ─────────── Simulador de etapas ─────────── */
 const TIPOS = ['Vivienda nueva', 'Ampliación', 'Segunda vivienda', 'Proyecto evolutivo'];
 const BASES = {
@@ -1689,6 +1852,7 @@ function renderSim(animateLast = false) {
 }
 function summaryPairs(c = calc()) {
   return [
+    ...(PEDIDO.size ? [['Modelos de interés', pedidoNombres().join(' · ')]] : []),
     ['Tipo de proyecto', SIM.tipo],
     ['Etapa inicial', `${SIM.m2} m² cubiertos — ${ambientes()}`],
     ['Base de apoyo', BASES[SIM.base].n + (SIM.base !== 'plataforma' ? ' (previa evaluación técnica)' : '')],
@@ -1699,7 +1863,7 @@ function summaryPairs(c = calc()) {
 }
 function renderSummary(c) {
   const p = summaryPairs(c);
-  $('#cSum').innerHTML = p.map(([k, v], i) => `<div><dt>${k}</dt><dd${i === 4 ? ' class="em"' : ''}>${v}</dd></div>`).join('');
+  $('#cSum').innerHTML = p.map(([k, v]) => `<div><dt>${k}</dt><dd${k === 'Superficie final' ? ' class="em"' : ''}>${v}</dd></div>`).join('');
 }
 function waMessage() {
   const f = $('#cForm');
