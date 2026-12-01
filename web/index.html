@@ -41,9 +41,21 @@
       "url": "https://outlet-de-casas.netlify.app/",
       "image": "https://outlet-de-casas.netlify.app/og-image.jpg",
       "telephone": "+54 9 387 303-8436",
-      "contactPoint": { "@type": "ContactPoint", "telephone": "+54 9 387 585-6664", "contactType": "sales", "availableLanguage": "es" },
       "address": { "@type": "PostalAddress", "streetAddress": "Av. Bicentenario 1151", "addressLocality": "Salta", "addressRegion": "Salta", "addressCountry": "AR" },
-      "areaServed": ["Salta", "Jujuy", "Catamarca", "Santiago del Estero", "Tucumán"]
+      "areaServed": ["Salta", "Jujuy", "Catamarca", "Santiago del Estero"]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://outlet-de-casas.netlify.app/#tucuman",
+      "name": "Outlet de Casas – Sucursal Tucumán",
+      "legalName": "OMDT Construcciones S.A.S.",
+      "taxID": "33-71961032-9",
+      "parentOrganization": { "@id": "https://outlet-de-casas.netlify.app/#salta" },
+      "url": "https://outlet-de-casas.netlify.app/",
+      "image": "https://outlet-de-casas.netlify.app/og-image.jpg",
+      "telephone": "+54 9 387 585-6664",
+      "address": { "@type": "PostalAddress", "addressRegion": "Tucumán", "addressCountry": "AR" },
+      "areaServed": ["Tucumán"]
     }
   ]
 }
@@ -1274,7 +1286,7 @@ body.nf-badge .wa-dock{bottom:84px}
       </div>
       <form class="c-card c-form" id="cForm" data-reveal novalidate>
         <h3 class="mono" style="color:var(--wood-l);margin-bottom:4px">Consulta / presupuesto</h3>
-        <fieldset class="field suc-pick"><legend>Enviar a</legend><div class="chips" id="sucPick" role="group"></div></fieldset>
+        <fieldset class="field suc-pick"><legend>Sucursal</legend><div class="chips" id="sucPick" role="group"></div></fieldset>
         <div class="field"><label for="fNombre">Nombre</label><input id="fNombre" name="nombre" autocomplete="name" placeholder="Tu nombre"></div>
         <div class="field"><label for="fLocalidad">Localidad del terreno</label><input id="fLocalidad" name="localidad" autocomplete="address-level2" placeholder="Ciudad / zona"></div>
         <div class="field"><label for="fMsg">Comentarios</label><textarea id="fMsg" name="mensaje" rows="4" placeholder="Contanos sobre tu terreno, plazos o cualquier detalle"></textarea></div>
@@ -1288,10 +1300,10 @@ body.nf-badge .wa-dock{bottom:84px}
       </form>
     </div>
     <div class="c-info">
-      <div class="suc" data-reveal><span class="mono">Sucursal Salta</span><b>Av. Bicentenario 1151, Salta Capital</b>
+      <div class="suc" data-reveal><span class="mono">Salta · Casa central</span><b>Av. Bicentenario 1151, Salta Capital</b>
         <div class="suc-links"><a class="wa" href="https://wa.me/5493873038436" data-wa-suc="salta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>WhatsApp 387 303-8436</a><a href="tel:+5493873038436"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Bicentenario%201151%2C%20Salta%20Capital%2C%20Argentina" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div></div>
-      <div class="suc" data-reveal><span class="mono">Consultas por WhatsApp</span><b>387 585-6664</b>
-        <div class="suc-links"><a class="wa" href="https://wa.me/5493875856664" data-wa-suc="salta-2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>WhatsApp 387 585-6664</a><a href="tel:+5493875856664"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a></div></div>
+      <div class="suc" data-reveal><span class="mono">Sucursal Tucumán</span><b>Tucumán</b>
+        <div class="suc-links"><a class="wa" href="https://wa.me/5493875856664" data-wa-suc="tucuman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>WhatsApp 387 585-6664</a><a href="tel:+5493875856664"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a></div></div>
     </div>
     <div class="trust">
       <div data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/></svg>Asesoramiento personalizado</div>
@@ -1300,7 +1312,7 @@ body.nf-badge .wa-dock{bottom:84px}
     </div>
     <div class="foot">
       <a class="logo" href="./" data-go="top"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 16 20 3l17 13"/><path d="M9 12v17h22V12" stroke-width="2.2"/></svg><span class="logo-t"><b>OUTLET <span>de</span> CASAS</b><small>TU CASA, MÁS CERCA</small></span></a>
-      <span>© <span id="year"></span> OMDT Construcciones S.A.S. · CUIT 33-71961032-9 · Outlet de Casas – Salta · Imágenes ilustrativas</span>
+      <span>© <span id="year"></span> OMDT Construcciones S.A.S. · CUIT 33-71961032-9 · Outlet de Casas – Salta y Tucumán · Imágenes ilustrativas</span>
     </div>
   </div>
 </section>
@@ -1358,10 +1370,10 @@ const CONFIG = {
   PROMO_HASTA: '2026-12-31',
 
   // ► SUCURSALES / WHATSAPP: la primera es la predeterminada. Formato del número: 54 9 + característica + número.
-  //   Con un solo número, el botón flotante abre WhatsApp directo; con varios, muestra un menú para elegir.
+  //   Con una sola sucursal, el botón flotante abre WhatsApp directo; con varias, muestra un menú para elegir.
   SUCURSALES: [
-    { id: 'salta', nombre: 'Salta', whatsapp: '5493873038436', telefono: '387 303-8436' },
-    { id: 'salta-2', nombre: 'Salta', whatsapp: '5493875856664', telefono: '387 585-6664' },
+    { id: 'salta', nombre: 'Salta', whatsapp: '5493873038436', telefono: '387 303-8436' },   // empresa
+    { id: 'tucuman', nombre: 'Sucursal Tucumán', whatsapp: '5493875856664', telefono: '387 585-6664' },
   ],
   WHATSAPP_SALUDO: 'Hola Outlet de Casas! Quiero consultar por un proyecto Wood Frame.',
 
@@ -2258,7 +2270,7 @@ nfBadge(); addEventListener('load', nfBadge);
 const waMenu = $('#waMenu');
 const closeWaMenu = () => { waMenu.hidden = true; waFab.setAttribute('aria-expanded', 'false'); };
 if (SUC.length > 1) {
-  waMenu.innerHTML = '<span class="mono">¿A qué WhatsApp querés escribir?</span>' + SUC.map(x => `<a href="${waLink(CONFIG.WHATSAPP_SALUDO, x)}" target="_blank" rel="noopener">${x.telefono}<small>${x.nombre}</small></a>`).join('');
+  waMenu.innerHTML = '<span class="mono">¿Con qué sucursal querés hablar?</span>' + SUC.map(x => `<a href="${waLink(CONFIG.WHATSAPP_SALUDO, x)}" target="_blank" rel="noopener">${x.nombre}<small>${x.telefono}</small></a>`).join('');
   waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.href = '#';
   waFab.setAttribute('aria-haspopup', 'true'); waFab.setAttribute('aria-controls', 'waMenu'); waFab.setAttribute('aria-expanded', 'false');
   waFab.addEventListener('click', e => { e.preventDefault(); const open = waMenu.hidden; waMenu.hidden = !open; waFab.setAttribute('aria-expanded', open); });
@@ -2271,7 +2283,7 @@ $$('[data-wa-suc]').forEach(a => { const x = SUC.find(y => y.id === a.dataset.wa
 // Formulario: elegir a qué sucursal llega la consulta
 const sucPick = $('#sucPick');
 if (SUC.length > 1) {
-  sucPick.innerHTML = SUC.map(x => `<button type="button" class="chip${x.id === SUC_SEL ? ' on' : ''}" data-suc="${x.id}" aria-pressed="${x.id === SUC_SEL}">${x.telefono}</button>`).join('');
+  sucPick.innerHTML = SUC.map(x => `<button type="button" class="chip${x.id === SUC_SEL ? ' on' : ''}" data-suc="${x.id}" aria-pressed="${x.id === SUC_SEL}">${x.nombre} · ${x.telefono}</button>`).join('');
   sucPick.addEventListener('click', e => {
     const b = e.target.closest('[data-suc]'); if (!b) return;
     SUC_SEL = b.dataset.suc;
