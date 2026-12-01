@@ -295,7 +295,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .checklist{list-style:none;margin:0;padding:0;counter-reset:c}
 .checklist li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
 .checklist li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--wood-d);padding-top:4px}
-.checklist li small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.checklist li small{display:block;grid-column:2;color:var(--ink-3);font-size:13px;margin-top:-6px}
 .route{display:flex;align-items:center;gap:14px;margin:0 0 22px;flex-wrap:wrap}
 .route span{padding:8px 14px;border-radius:999px;background:var(--paper-2);font-size:13px;font-weight:550}
 .route svg{width:22px;height:22px;color:var(--wood-d)}
@@ -618,7 +618,7 @@ body.nf-badge .wa-fab{bottom:84px}
           <p>Un sistema industrializado que combina fabricación en un entorno organizado con un montaje rápido y limpio en el lote.</p>
           <div class="tp-imgs">
             <figure style="margin:0"><img src="assets/fabrica.webp" width="696" height="218" loading="lazy" decoding="async" alt="Paneles de entramado de madera armándose en fábrica"><figcaption class="mono">Fábrica · 80%</figcaption></figure>
-            <figure style="margin:0"><img src="assets/obra.webp" width="688" height="248" loading="lazy" decoding="async" alt="Paneles de madera montados en el terreno"><figcaption class="mono">Terreno · 20%</figcaption></figure>
+            <figure style="margin:0"><img src="assets/modelos/minimalista-obra-3.webp" width="720" height="402" loading="lazy" decoding="async" alt="Equipo montando una vivienda en el terreno"><figcaption class="mono">Terreno · 20%</figcaption></figure>
           </div>
           <div class="tp-steps">
             <div class="tp-step"><b>80%</b><div><h4>Fabricación en fábrica</h4><ul><li>Preparación y organización de materiales</li><li>Corte de piezas de madera</li><li>Armado de soleras y montantes</li><li>Construcción de paneles y muros</li><li>Incorporación de aislaciones</li><li>Preparación de cerramientos</li><li>Control y organización para el traslado</li></ul></div></div>
@@ -735,7 +735,7 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </article>
           <article class="model" data-linea="esencial" data-id="minimalista" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios" data-precio="$13.598.000" data-reveal>
-            <div class="m-media"><img src="assets/modelos/minimalista-l.webp" width="586" height="416" loading="lazy" decoding="async" alt="Minimalista Estándar terminada"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/minimalista-l.webp" data-alt="Minimalista Estándar terminada" data-tag="" aria-label="Imagen 1 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista-larga.webp" data-alt="Minimalista Estándar de 51 m²" data-tag="" aria-label="Imagen 2 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista-piedra.webp" data-alt="Minimalista Estándar sobre muro de piedra" data-tag="" aria-label="Imagen 3 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista-51.webp" data-alt="Minimalista Estándar con galería" data-tag="" aria-label="Imagen 4 de 5"></button><button type="button" class="" data-src="assets/modelos/minimalista.webp" data-alt="Minimalista con galería de madera, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 5 de 5"></button></div></div>
+            <div class="m-media"><img src="assets/modelos/minimalista-l.webp" width="586" height="416" loading="lazy" decoding="async" alt="Minimalista Estándar terminada"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/minimalista-l.webp" data-alt="Minimalista Estándar terminada" data-tag="" aria-label="Imagen 1 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-larga.webp" data-alt="Minimalista Estándar de 51 m²" data-tag="" aria-label="Imagen 2 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-piedra.webp" data-alt="Minimalista Estándar sobre muro de piedra" data-tag="" aria-label="Imagen 3 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-51.webp" data-alt="Minimalista Estándar con galería" data-tag="" aria-label="Imagen 4 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista.webp" data-alt="Minimalista con galería de madera, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 5 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-1.webp" data-alt="Montaje de una Minimalista Estándar sobre su platea" data-tag="En montaje" aria-label="Imagen 6 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-2.webp" data-alt="Minimalista Estándar en montaje, vista lateral" data-tag="En montaje" aria-label="Imagen 7 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-3.webp" data-alt="Equipo montando la cubierta de una Minimalista Estándar" data-tag="En montaje" aria-label="Imagen 8 de 8"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
               <h4>Minimalista Estándar</h4>
@@ -925,7 +925,7 @@ body.nf-badge .wa-fab{bottom:84px}
             </div>
           </div>
           <div class="tabpane" role="tabpanel" data-pane="2">
-            <figure><img src="assets/obra.webp" width="688" height="248" loading="lazy" decoding="async" alt="Montaje de paneles de madera en el terreno"><figcaption class="mono">Montaje en terreno · 20%</figcaption></figure>
+            <figure><img src="assets/modelos/minimalista-obra-1.webp" width="720" height="538" loading="lazy" decoding="async" alt="Montaje de una Minimalista Estándar sobre su platea"><figcaption class="mono">Montaje en terreno · Minimalista Estándar</figcaption></figure>
             <div>
               <h3>El 20% final, en tu terreno.</h3>
               <p>Instalación a cargo de personal especializado y mano de obra calificada.</p>
