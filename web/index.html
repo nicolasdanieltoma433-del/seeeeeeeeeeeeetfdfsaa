@@ -257,14 +257,30 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}
 .model{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 24px 48px -34px rgba(10,31,68,.45);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .model:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 30px 60px -34px rgba(10,31,68,.55)}
-.m-media{position:relative;aspect-ratio:4/3;background:var(--paper-2);overflow:hidden}
-.m-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.model:hover .m-media img{transform:scale(1.03)}
-.m-tag{position:absolute;left:12px;bottom:12px;background:rgba(10,31,68,.62);color:#fff;padding:5px 10px;border-radius:999px;font-size:9.5px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.m-dots{position:absolute;right:8px;bottom:6px;display:flex}
+.m-media{position:relative;aspect-ratio:3/2;background:var(--paper-2);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.m-media > img{width:100%;height:100%;object-fit:cover}
+.m-slide{position:absolute;inset:0;overflow:hidden;transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+.m-slide.enter{opacity:0;transform:scale(1.045)}
+.m-slide-bg{position:absolute;inset:-24px;background:center/cover no-repeat;filter:blur(20px) saturate(1.15) brightness(.97);transform:scale(1.08);opacity:0;transition:opacity .4s}
+.m-slide.fit .m-slide-bg{opacity:1}
+.m-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;transition:transform 1.4s var(--ease)}
+.m-slide.fit img{object-fit:contain}
+.model:hover .m-slide img{transform:scale(1.03)}
+.m-slide.plan{background:#fff}
+.m-slide.plan img{object-fit:contain;transform:none !important}
+.m-slide.plan .m-slide-bg{display:none}
+.m-nav{position:absolute;top:50%;z-index:2;width:38px;height:38px;margin-top:-19px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);opacity:0;transition:opacity .3s,transform .3s var(--ease)}
+.m-nav svg{width:16px;height:16px}
+.m-nav.prev{left:10px;transform:translateX(-6px)}
+.m-nav.next{right:10px;transform:translateX(6px)}
+.model:hover .m-nav,.m-nav:focus-visible{opacity:1;transform:none}
+@media (hover:none){.m-nav{display:none}}
+.m-tag{position:absolute;z-index:2;left:12px;top:12px;background:rgba(10,31,68,.62);color:#fff;padding:5px 10px;border-radius:999px;font-size:9.5px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m-dots{position:absolute;z-index:2;right:8px;bottom:6px;display:flex}
 .m-dots button{width:26px;height:30px;border:0;padding:0;background:none;display:grid;place-items:center}
-.m-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:background .3s,transform .3s}
-.m-dots button.on::before{background:#fff;transform:scale(1.25)}
+.m-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:background .3s,transform .3s,width .4s var(--ease),border-radius .4s}
+.m-dots button{width:22px}
+.m-dots button.on::before{background:#fff;width:18px;border-radius:999px}
 .m-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .m-line{color:var(--wood-d)}
 .m-body h4{margin:0;font-family:var(--serif);font-weight:380;font-size:30px;letter-spacing:-.02em;line-height:1}
@@ -281,7 +297,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .m-spec ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
 .m-note{margin:12px 0 0 !important;font-size:13px !important}
 .m-note b{color:#8A2E1F}
-.m-media img.contain{object-fit:contain;background:#fff;transform:none !important}
 .m-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .m-facts span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink)}
 .m-variants{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
@@ -846,7 +861,7 @@ body.nf-badge .wa-dock{bottom:84px}
             </div>
           </article>
           <article class="model" data-pedible data-linea="esencial" data-id="minimalista" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios" data-reveal>
-            <div class="m-media"><img src="assets/modelos/minimalista-l.webp" width="586" height="416" loading="lazy" decoding="async" alt="Minimalista Estándar terminada"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/minimalista-l.webp" data-alt="Minimalista Estándar terminada" data-tag="" aria-label="Imagen 1 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-larga.webp" data-alt="Minimalista Estándar de 51 m²" data-tag="" aria-label="Imagen 2 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-piedra.webp" data-alt="Minimalista Estándar sobre muro de piedra" data-tag="" aria-label="Imagen 3 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-51.webp" data-alt="Minimalista Estándar con galería" data-tag="" aria-label="Imagen 4 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista.webp" data-alt="Minimalista con galería de madera, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 5 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-1.webp" data-alt="Montaje de una Minimalista Estándar sobre su platea" data-tag="En montaje" aria-label="Imagen 6 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-2.webp" data-alt="Minimalista Estándar en montaje, vista lateral" data-tag="En montaje" aria-label="Imagen 7 de 8"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-3.webp" data-alt="Equipo montando la cubierta de una Minimalista Estándar" data-tag="En montaje" aria-label="Imagen 8 de 8"></button></div></div>
+            <div class="m-media"><img src="assets/modelos/minimalista-l.webp" width="586" height="416" loading="lazy" decoding="async" alt="Minimalista Estándar terminada"><span class="m-tag mono" hidden></span><div class="m-dots"><button type="button" class="on" data-src="assets/modelos/minimalista-l.webp" data-alt="Minimalista Estándar terminada" data-tag="" aria-label="Imagen 1 de 6"></button><button type="button" class="" data-src="assets/modelos/minimalista-larga.webp" data-alt="Minimalista Estándar de 51 m²" data-tag="" aria-label="Imagen 2 de 6"></button><button type="button" class="" data-src="assets/modelos/minimalista.webp" data-alt="Minimalista con galería de madera, imagen ilustrativa" data-tag="Imagen ilustrativa" aria-label="Imagen 3 de 6"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-1.webp" data-alt="Montaje de una Minimalista Estándar sobre su platea" data-tag="En montaje" aria-label="Imagen 4 de 6"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-2.webp" data-alt="Minimalista Estándar en montaje, vista lateral" data-tag="En montaje" aria-label="Imagen 5 de 6"></button><button type="button" class="" data-src="assets/modelos/minimalista-obra-3.webp" data-alt="Equipo montando la cubierta de una Minimalista Estándar" data-tag="En montaje" aria-label="Imagen 6 de 6"></button></div></div>
             <div class="m-body">
               <span class="m-line mono">Línea Outlet Esencial</span>
               <h4>Minimalista Estándar</h4>
@@ -1333,6 +1348,9 @@ const CONFIG = {
   HERRAMIENTAS_EDICION: false,
 
   // ► WHATSAPP: número en formato internacional, solo dígitos (54 9 + característica + número).
+  // ► CATÁLOGO: cada cuánto cambian solas las fotos de una tarjeta mientras está a la vista (ms). 0 = no cambian solas.
+  CATALOGO_AUTOPLAY_MS: 4500,
+
   // ► SUCURSALES / WHATSAPP: la primera es la predeterminada. Formato del número: 54 9 + característica + número.
   //   Con una sola sucursal, el botón flotante abre WhatsApp directo; con varias, muestra un menú para elegir.
   SUCURSALES: [
@@ -2010,6 +2028,105 @@ function setTab(i) {
 tabs.forEach((t, i) => t.addEventListener('click', () => setTab(i)));
 $$('[data-go="proceso"]').forEach(b => b.addEventListener('click', () => setTab(0)));
 
+/* ─────────── Galerías del catálogo ───────────
+   Cada foto es una "slide": la imagen + una copia desenfocada de fondo. Si la foto es mucho más apaisada
+   (o más alta) que la tarjeta, se muestra completa sobre ese fondo en lugar de recortarla. Al cambiar,
+   la nueva entra con un fundido y un leve zoom. Avanzan solas mientras la tarjeta está a la vista. */
+const GALLERIES = [];
+const ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+const ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+function fitSlide(slide, media) {
+  const img = slide.querySelector('img');
+  if (!img.naturalWidth || slide.classList.contains('plan')) return;
+  const k = (img.naturalWidth / img.naturalHeight) / ((media.clientWidth / media.clientHeight) || 1.5);
+  slide.classList.toggle('fit', k > 1.25 || k < 0.8);
+  slide.querySelector('.m-slide-bg').style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+}
+function makeSlide(img, plan) {
+  const slide = document.createElement('div');
+  slide.className = 'm-slide' + (plan ? ' plan' : '');
+  const bg = document.createElement('div'); bg.className = 'm-slide-bg';
+  slide.append(bg, img);
+  return slide;
+}
+function setupGallery(m) {
+  const media = m.querySelector('.m-media'); if (!media) return;
+  const tagEl = media.querySelector('.m-tag');
+  const dots = [...media.querySelectorAll('.m-dots button')];
+  const img0 = media.querySelector(':scope > img');
+  let slide = makeSlide(img0, dots[0] && dots[0].dataset.fit === 'contain');
+  media.prepend(slide);
+  const fit0 = () => fitSlide(slide, media);
+  if (img0.complete && img0.naturalWidth) fit0(); else img0.addEventListener('load', fit0, { once: true });
+  if (dots.length < 2) return;
+  const g = { m, media, cur: 0, busy: false, visible: false, hover: false, pausedUntil: 0, next: 0 };
+  const show = (i, manual) => {
+    i = (i + dots.length) % dots.length;
+    if (i === g.cur || g.busy) return;
+    if (manual) g.pausedUntil = performance.now() + 9000;
+    g.busy = true; g.cur = i;
+    const d = dots[i];
+    dots.forEach(x => x.classList.toggle('on', x === d));
+    tagEl.textContent = d.dataset.tag; tagEl.hidden = !d.dataset.tag;
+    const img = new Image();
+    img.decoding = 'async'; img.alt = d.dataset.alt; img.src = d.dataset.src;
+    const s2 = makeSlide(img, d.dataset.fit === 'contain');
+    s2.classList.add('enter');
+    media.insertBefore(s2, slide.nextSibling);
+    const old = slide; slide = s2;
+    let done = false;
+    const reveal = () => {
+      if (done) return; done = true;
+      fitSlide(s2, media);
+      requestAnimationFrame(() => requestAnimationFrame(() => s2.classList.remove('enter')));
+      setTimeout(() => { old.remove(); g.busy = false; }, REDUCED ? 0 : 820);
+    };
+    (img.decode ? img.decode() : Promise.reject()).then(reveal, () => img.complete ? reveal() : img.addEventListener('load', reveal, { once: true }));
+    setTimeout(reveal, 2500);
+  };
+  g.show = show;
+  dots.forEach((d, i) => d.addEventListener('click', () => show(i, true)));
+  // flechas (en pantallas con mouse)
+  const prev = document.createElement('button'), nxt = document.createElement('button');
+  prev.type = nxt.type = 'button';
+  prev.className = 'm-nav prev'; prev.setAttribute('aria-label', 'Foto anterior'); prev.innerHTML = ARROW_L;
+  nxt.className = 'm-nav next'; nxt.setAttribute('aria-label', 'Foto siguiente'); nxt.innerHTML = ARROW_R;
+  prev.addEventListener('click', () => show(g.cur - 1, true));
+  nxt.addEventListener('click', () => show(g.cur + 1, true));
+  media.append(prev, nxt);
+  // deslizar con el dedo (o arrastrar con el mouse)
+  let sx = null, sy = 0;
+  media.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; });
+  media.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(g.cur + (dx < 0 ? 1 : -1), true);
+  });
+  media.addEventListener('pointercancel', () => { sx = null; });
+  m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') g.hover = true; });
+  m.addEventListener('pointerleave', () => { g.hover = false; });
+  GALLERIES.push(g);
+}
+// Avance automático: solo tarjetas a la vista, sin el mouse encima y sin interacción reciente
+if (!REDUCED && CONFIG.CATALOGO_AUTOPLAY_MS > 0) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const g = GALLERIES.find(x => x.m === e.target); if (!g) return;
+    g.visible = e.isIntersecting && e.intersectionRatio >= 0.55;
+    if (g.visible && !g.next) g.next = performance.now() + CONFIG.CATALOGO_AUTOPLAY_MS * (0.6 + Math.random() * 0.5);
+    if (!g.visible) g.next = 0;
+  }), { threshold: [0, 0.55, 1] });
+  setTimeout(() => GALLERIES.forEach(g => io.observe(g.m)), 0);
+  setInterval(() => {
+    if (document.hidden) return;
+    const now = performance.now();
+    GALLERIES.forEach(g => {
+      if (!g.visible || g.hover || g.m.hidden || now < g.pausedUntil || !g.next || now < g.next) return;
+      g.show(g.cur + 1, false);
+      g.next = now + CONFIG.CATALOGO_AUTOPLAY_MS + Math.random() * 800;
+    });
+  }, 400);
+}
+
 /* ─────────── Catálogo de modelos + "mi solicitud" ─────────── */
 const PEDIDO = new Set();
 const models = $$('.model');
@@ -2027,15 +2144,7 @@ PEDIBLES.forEach(m => m.querySelector('.m-add').addEventListener('click', () => 
   if (add) toast(`${m.dataset.nombre}: sumado a tu solicitud. Envialo desde "Presupuesto".`, 3200);
 }));
 models.forEach(m => {
-  // galería: cambia foto, etiqueta (ilustrativa / plano) y encuadre (los planos se ven completos)
-  const img = m.querySelector('.m-media img'), tagEl = m.querySelector('.m-tag');
-  const dotsM = [...m.querySelectorAll('.m-dots button')];
-  dotsM.forEach(d => d.addEventListener('click', () => {
-    dotsM.forEach(x => x.classList.toggle('on', x === d));
-    img.src = d.dataset.src; img.alt = d.dataset.alt;
-    img.classList.toggle('contain', d.dataset.fit === 'contain');
-    tagEl.textContent = d.dataset.tag; tagEl.hidden = !d.dataset.tag;
-  }));
+  setupGallery(m);
   // variantes (superficie / dormitorios): actualizan precio, zona y datos
   const vars = [...m.querySelectorAll('.m-variants button')];
   vars.forEach(v => v.addEventListener('click', () => {
