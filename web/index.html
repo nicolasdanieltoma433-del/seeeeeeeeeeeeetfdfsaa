@@ -286,7 +286,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .m-body h4{margin:0;font-family:var(--serif);font-weight:380;font-size:30px;letter-spacing:-.02em;line-height:1}
 .m-body p{margin:0;color:var(--ink-2);font-size:14.5px}
 .m-actions{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.m-add[aria-pressed="true"]{background:var(--forest)}
+.m-wa svg,.lv-wa svg{width:16px;height:16px;flex:none}
 .m-link{font-size:13px;font-weight:600;color:var(--ink);text-underline-offset:4px;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--line)}
 .m-spec{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
 .m-spec summary{cursor:pointer;font-size:13.5px;font-weight:650;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -319,13 +319,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .lv-body{padding:18px 22px 22px;display:grid;gap:6px}
 .lv-body .mono{color:var(--wood-d)}
 .lv-body h4{margin:0;font-family:var(--serif);font-weight:380;font-size:28px;letter-spacing:-.02em;line-height:1}
+.lv-wa{justify-self:start;margin-top:8px}
 .lv-body small{font-weight:650;font-size:13.5px;color:var(--ink-2)}
 .lv-body ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:7px;font-size:14px;color:var(--ink-2)}
 .lv-body li{display:grid;grid-template-columns:18px 1fr;gap:8px}
 .lv-body li::before{content:"";width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--forest) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
-.lv-pick{justify-self:start;margin-top:8px;background:var(--paper-2);color:var(--ink)}
-.lv-pick:hover{background:var(--paper-3)}
-.lv-pick[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .cmp{border-top:1px solid var(--line)}
 .cmp-row{display:grid;grid-template-columns:minmax(140px,.7fr) repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .cmp-row > div{padding:14px 16px;font-size:14px}
@@ -680,7 +678,7 @@ body.nf-badge .wa-dock{bottom:84px}
   </nav>
   <div class="nav-cta">
     <button class="btn btn-ghost btn-sm" id="imgBtn" hidden aria-label="Usar mi imagen de la casa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="lbl">Tu imagen</span></button>
-    <a class="btn btn-light btn-sm" href="#contacto" data-go="contacto">Presupuesto <span class="nav-count" id="navCount" hidden>0</span></a>
+    <a class="btn btn-light btn-sm" href="#contacto" data-go="contacto">Consultar</a>
   </div>
 </header>
 
@@ -711,7 +709,7 @@ body.nf-badge .wa-dock{bottom:84px}
         <h1 class="hero-lead" data-hero>Una forma inteligente de construir: <em>menos inversión,</em> más rapidez y excelente calidad.</h1>
         <p class="hero-sub" data-hero>Viviendas, ampliaciones y proyectos por etapas: fabricado en fábrica, montado en tu terreno.</p>
         <div class="hero-actions" data-hero>
-          <a class="btn btn-light" href="#contacto" data-go="contacto">Pedir presupuesto
+          <a class="btn btn-light" href="#modelos" data-go="modelos">Ver catálogo
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <button class="hero-link" data-go="tour">Ver el recorrido 3D</button>
         </div>
@@ -814,7 +812,7 @@ body.nf-badge .wa-dock{bottom:84px}
       <section class="d-block" id="modelos">
         <div class="d-block-head">
           <div><span class="d-num mono" data-reveal>Lámina 02 — Catálogo</span><h3 class="d-h" data-reveal>Elegí tu línea, <em>un modelo para cada proyecto.</em></h3></div>
-          <p data-reveal>Desde la línea esencial hasta cabañas de madera y viviendas de ladrillo. Sumá a tu solicitud los modelos que te interesan y te enviamos el presupuesto por WhatsApp.</p>
+          <p data-reveal>Desde la línea esencial hasta cabañas de madera y viviendas de ladrillo. Mirá cada modelo y consultanos directo por WhatsApp el que te interese.</p>
         </div>
         <div class="m-filters" role="toolbar" aria-label="Filtrar modelos por línea" data-reveal>
           <button type="button" class="chip on" data-linea="todas">Todas</button>
@@ -857,7 +855,7 @@ body.nf-badge .wa-dock{bottom:84px}
                 <p class="m-note">Se pueden agregar m² de galería con tirantes de 2x2. <b>No incluye platea.</b></p>
               </details>
               <button type="button" class="m-link" data-go="memoria" style="align-self:flex-start">Ver memoria constructiva Línea Americana Estándar</button>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="esencial" data-id="minimalista" data-nombre="Minimalista Estándar · 40 m² · 2 dormitorios" data-reveal>
@@ -893,7 +891,7 @@ body.nf-badge .wa-dock{bottom:84px}
                 </ul>
                 <p class="m-note">Se pueden agregar m² de galería con columnas de 2" x 2" (consultar cotización). <b>No incluye platea: la platea queda a cargo del cliente.</b></p>
               </details>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="plus" data-id="americana-plus" data-nombre="Americana Plus · 36 m² cubiertos · 2 dormitorios" data-reveal>
@@ -904,7 +902,7 @@ body.nf-badge .wa-dock{bottom:84px}
               <p>Galería al frente con columnas. Construcción en seco con terminaciones premium.</p>
               <div class="m-variants" role="group" aria-label="Variantes"><button type="button" class="on" aria-pressed="true" data-facts="36 m² cubiertos · 6,00 × 6,00 m · 2 dormitorios · 1 baño · cocina-comedor · living integrado" data-nombre="Americana Plus · 36 m² cubiertos · 2 dormitorios">36 m² · 2 dorm.</button><button type="button" class="" aria-pressed="false" data-facts="25 m² cubiertos · 5,00 × 5,00 m · 1 dormitorio · 1 baño · cocina-comedor · living integrado" data-nombre="Americana Plus · 25 m² cubiertos · 1 dormitorio">25 m² · 1 dorm.</button></div>
               <div class="m-facts"><span>36 m² cubiertos</span><span>6,00 × 6,00 m</span><span>2 dormitorios</span><span>1 baño</span><span>cocina-comedor</span><span>living integrado</span></div>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="plus" data-id="minimalista-plus" data-nombre="Minimalista Plus (Línea Plus)" data-reveal>
@@ -913,7 +911,7 @@ body.nf-badge .wa-dock{bottom:84px}
               <span class="m-line mono">Línea Plus</span>
               <h4>Minimalista Plus</h4>
               <p>Galería amplia con estructura de madera. Construcción en seco con terminaciones premium.</p>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="ladrillo" data-id="americana-ladrillo" data-nombre="Americana Ladrillo (Línea Ladrillo)" data-reveal>
@@ -922,7 +920,7 @@ body.nf-badge .wa-dock{bottom:84px}
               <span class="m-line mono">Línea Ladrillo</span>
               <h4>Americana Ladrillo</h4>
               <p>Diseño Americana de techo a dos aguas con terminación de ladrillo. Consultá características y precio.</p>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="ladrillo" data-id="minimalista-ladrillo" data-nombre="Minimalista Ladrillo (Línea Ladrillo)" data-reveal>
@@ -931,7 +929,7 @@ body.nf-badge .wa-dock{bottom:84px}
               <span class="m-line mono">Línea Ladrillo</span>
               <h4>Minimalista Ladrillo</h4>
               <p>Diseño Minimalista de líneas rectas y cajón superior, con terminación de ladrillo. Consultá características y precio.</p>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="cabanas" data-id="cabanas" data-nombre="Cabaña forrado doble · 36 m² cubiertos · 2 dormitorios" data-reveal>
@@ -966,7 +964,7 @@ body.nf-badge .wa-dock{bottom:84px}
                 </ul>
                 <p class="m-note">Se pueden agregar m² de galería con tirantes de 2x2. <b>No incluye platea.</b></p>
               </details>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
           <article class="model" data-pedible data-linea="cabanas" data-id="cabana-plus" data-nombre="Cabaña Símil Tronco Plus (Línea Cabañas · Sistema Wood Frame)" data-reveal>
@@ -976,7 +974,7 @@ body.nf-badge .wa-dock{bottom:84px}
               <h4>Cabaña Símil Tronco Plus</h4>
               <p>Revestimiento exterior de machimbre de pino símil tronco, construcción en seco y aislación termoacústica. La calidez de la madera, con la tecnología de hoy. Ideal para vivienda permanente, casa de fin de semana o emprendimiento turístico.</p>
               <div class="m-facts"><span>Sistema Wood Frame</span><span>Aislación termoacústica</span><span>Interior en madera o placas</span></div>
-              <div class="m-actions"><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+              <div class="m-actions"><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
             </div>
           </article>
         </div>
@@ -984,19 +982,19 @@ body.nf-badge .wa-dock{bottom:84px}
           <div class="pl-head"><div><span class="mono" style="color:var(--wood-d)">Plantas por superficie</span><h4>Funcional, moderna <em>y a tu medida.</em></h4></div><div class="pl-tabs" role="tablist" aria-label="Superficie"><button type="button" class="chip on" role="tab" aria-selected="true" data-pl="25">25 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="36">36 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="40">40 m²</button><button type="button" class="chip" role="tab" aria-selected="false" data-pl="51">51 m²</button></div></div>
           <div class="pl-pane on" role="tabpanel" data-pl="25" data-pedible data-id="planta-25" data-nombre="Planta 25 m² · 1 dormitorio">
             <figure><img src="assets/plantas/planta-25.webp" width="760" height="553" loading="lazy" decoding="async" alt="Planta de 25 m² con 1 dormitorio, baño, cocina comedor, living"></figure>
-            <div class="pl-info"><span class="mono">Modelo</span><b>25 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>5,00 × 5,00 m</li><li>1 dormitorio</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            <div class="pl-info"><span class="mono">Modelo</span><b>25 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>5,00 × 5,00 m</li><li>1 dormitorio</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
           </div>
           <div class="pl-pane" role="tabpanel" data-pl="36" data-pedible data-id="planta-36" data-nombre="Planta 36 m² · 2 dormitorios">
             <figure><img src="assets/plantas/planta-36.webp" width="760" height="572" loading="lazy" decoding="async" alt="Planta de 36 m² con 2 dormitorios, baño, cocina comedor, living"></figure>
-            <div class="pl-info"><span class="mono">Modelo</span><b>36 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>6,00 × 6,00 m</li><li>2 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            <div class="pl-info"><span class="mono">Modelo</span><b>36 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>6,00 × 6,00 m</li><li>2 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
           </div>
           <div class="pl-pane" role="tabpanel" data-pl="40" data-pedible data-id="planta-40" data-nombre="Planta 40 m² · 2 dormitorios">
             <figure><img src="assets/plantas/planta-40.webp" width="760" height="588" loading="lazy" decoding="async" alt="Planta de 40 m² con 2 dormitorios, baño, cocina, comedor, living"></figure>
-            <div class="pl-info"><span class="mono">Modelo</span><b>40 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>2 dormitorios</li><li>Baño</li><li>Cocina</li><li>Comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            <div class="pl-info"><span class="mono">Modelo</span><b>40 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>2 dormitorios</li><li>Baño</li><li>Cocina</li><li>Comedor</li><li>Living</li></ul><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
           </div>
           <div class="pl-pane" role="tabpanel" data-pl="51" data-pedible data-id="planta-51" data-nombre="Planta 51 m² · 3 dormitorios">
             <figure><img src="assets/plantas/planta-51.webp" width="760" height="514" loading="lazy" decoding="async" alt="Planta de 51 m² con 3 dormitorios, baño, cocina comedor, living"></figure>
-            <div class="pl-info"><span class="mono">Modelo</span><b>51 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>3 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><button type="button" class="btn btn-ink btn-sm m-add" aria-pressed="false">Añadir a mi solicitud</button></div>
+            <div class="pl-info"><span class="mono">Modelo</span><b>51 m²</b><p>Funcional, moderna y a tu medida.</p><ul class="pl-feat"><li>3 dormitorios</li><li>Baño</li><li>Cocina comedor</li><li>Living</li></ul><a class="btn btn-wa btn-sm m-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar por WhatsApp</a></div>
           </div>
           <p class="pl-note">Equipamiento y terminaciones a modo ilustrativo. Cada planta se adapta a la línea y al nivel de terminación que elijas.</p>
         </div>
@@ -1097,20 +1095,20 @@ body.nf-badge .wa-dock{bottom:84px}
       <section class="d-block" id="terminaciones">
         <div class="d-block-head">
           <div><span class="d-num mono" data-reveal>Lámina 04 — Niveles de terminación</span><h3 class="d-h" data-reveal>Distintas formas de <em>llegar a tu hogar.</em></h3></div>
-          <p data-reveal>Elegí hasta dónde llegamos nosotros: desde la estructura con terminaciones primarias hasta la casa lista para habitar. El nivel que elijas viaja en tu solicitud.</p>
+          <p data-reveal>Elegí hasta dónde llegamos nosotros: desde la estructura con terminaciones primarias hasta la casa lista para habitar. Consultanos por WhatsApp el que te interese.</p>
         </div>
         <div class="levels">
           <article class="level" data-nivel="Línea Estándar (terminaciones primarias)" data-reveal>
             <img src="assets/proceso/nivel-estandar.webp" width="378" height="205" loading="lazy" decoding="async" alt="Interior con placas de yeso sin enmasillar y cielorraso de machimbre">
-            <div class="lv-body"><span class="mono">Nivel 1</span><h4>Línea Estándar</h4><small>Terminaciones primarias</small><ul><li>Cielorrasos de machimbre.</li><li>Placas de yeso sin enmasillado.</li><li>Sin pisos ni revestimientos.</li><li>Instalaciones según lo contratado.</li><li>El cliente realiza las terminaciones.</li></ul><button type="button" class="btn btn-sm lv-pick" aria-pressed="false">Elegir este nivel</button></div>
+            <div class="lv-body"><span class="mono">Nivel 1</span><h4>Línea Estándar</h4><small>Terminaciones primarias</small><ul><li>Cielorrasos de machimbre.</li><li>Placas de yeso sin enmasillado.</li><li>Sin pisos ni revestimientos.</li><li>Instalaciones según lo contratado.</li><li>El cliente realiza las terminaciones.</li></ul><a class="btn btn-wa btn-sm lv-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar este nivel</a></div>
           </article>
           <article class="level" data-nivel="Semi llave en mano (interior avanzado)" data-reveal>
             <img src="assets/proceso/nivel-semi.webp" width="380" height="196" loading="lazy" decoding="async" alt="Interior con paredes enmasilladas listo para terminar">
-            <div class="lv-body"><span class="mono">Nivel 2</span><h4>Semi llave en mano</h4><small>Interior avanzado</small><ul><li>Cielorrasos de machimbre.</li><li>Paredes enmasilladas.</li><li>Instalación primaria de agua.</li><li>Instalación primaria de electricidad.</li><li>Sin colocación de pisos ni revestimientos finales.</li><li>Entrega en etapa avanzada, lista para que el cliente continúe las terminaciones.</li></ul><button type="button" class="btn btn-sm lv-pick" aria-pressed="false">Elegir este nivel</button></div>
+            <div class="lv-body"><span class="mono">Nivel 2</span><h4>Semi llave en mano</h4><small>Interior avanzado</small><ul><li>Cielorrasos de machimbre.</li><li>Paredes enmasilladas.</li><li>Instalación primaria de agua.</li><li>Instalación primaria de electricidad.</li><li>Sin colocación de pisos ni revestimientos finales.</li><li>Entrega en etapa avanzada, lista para que el cliente continúe las terminaciones.</li></ul><a class="btn btn-wa btn-sm lv-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar este nivel</a></div>
           </article>
           <article class="level" data-nivel="Llave en mano (lista para vivir)" data-reveal>
             <img src="assets/proceso/nivel-llave.webp" width="377" height="205" loading="lazy" decoding="async" alt="Interior terminado con cocina, comedor y pisos colocados">
-            <div class="lv-body"><span class="mono">Nivel 3</span><h4>Llave en mano</h4><small>Lista para vivir</small><ul><li>Pisos y revestimientos.</li><li>Instalaciones completas de agua, electricidad y sanitarios.</li><li>Carpinterías y griferías.</li><li>Cielorrasos y terminaciones completas.</li><li>Lista para habitar.</li></ul><button type="button" class="btn btn-sm lv-pick" aria-pressed="false">Elegir este nivel</button></div>
+            <div class="lv-body"><span class="mono">Nivel 3</span><h4>Llave en mano</h4><small>Lista para vivir</small><ul><li>Pisos y revestimientos.</li><li>Instalaciones completas de agua, electricidad y sanitarios.</li><li>Carpinterías y griferías.</li><li>Cielorrasos y terminaciones completas.</li><li>Lista para habitar.</li></ul><a class="btn btn-wa btn-sm lv-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .96-2.27.24-.27.53-.33.71-.33l.51.01c.16 0 .39-.06.6.46.24.56.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.13.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.87.9.28.13.46.2.53.31.07.12.07.66-.17 1.33Z"/></svg>Consultar este nivel</a></div>
           </article>
         </div>
         <p class="steps-note" style="margin:16px 0 0" data-reveal>Imágenes ilustrativas.</p>
@@ -2128,20 +2126,12 @@ if (!REDUCED && CONFIG.CATALOGO_AUTOPLAY_MS > 0) {
 }
 
 /* ─────────── Catálogo de modelos + "mi solicitud" ─────────── */
-const PEDIDO = new Set();
 const models = $$('.model');
 $$('.m-filters .chip').forEach(b => b.addEventListener('click', () => {
   const l = b.dataset.linea;
   $$('.m-filters .chip').forEach(c => c.classList.toggle('on', c === b));
   models.forEach(m => { m.hidden = l !== 'todas' && m.dataset.linea !== l; if (!m.hidden) gsap.set(m, { opacity: 1, y: 0 }); });
   ScrollTrigger.refresh();
-}));
-const PEDIBLES = $$('[data-pedible]');
-PEDIBLES.forEach(m => m.querySelector('.m-add').addEventListener('click', () => {
-  const id = m.dataset.id, add = !PEDIDO.has(id);
-  if (add) PEDIDO.add(id); else PEDIDO.delete(id);
-  updatePedido();
-  if (add) toast(`${m.dataset.nombre}: sumado a tu solicitud. Envialo desde "Presupuesto".`, 3200);
 }));
 models.forEach(m => {
   setupGallery(m);
@@ -2151,34 +2141,14 @@ models.forEach(m => {
     vars.forEach(x => { x.classList.toggle('on', x === v); x.setAttribute('aria-pressed', x === v); });
     m.querySelector('.m-facts').innerHTML = v.dataset.facts.split('·').map(t => `<span>${t.trim()}</span>`).join('');
     m.dataset.nombre = v.dataset.nombre;
-    if (PEDIDO.has(m.dataset.id)) renderSummary(calc());
+    setWaItem(m.querySelector('.m-wa'), m.dataset.nombre);
   }));
 });
-const pedidoNombres = () => PEDIBLES.filter(m => PEDIDO.has(m.dataset.id)).map(m => m.dataset.nombre);
-function updatePedido() {
-  PEDIBLES.forEach(m => {
-    const on = PEDIDO.has(m.dataset.id), b = m.querySelector('.m-add');
-    b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ En tu solicitud' : 'Añadir a mi solicitud';
-  });
-  const c = $('#navCount'); c.hidden = PEDIDO.size === 0; c.textContent = PEDIDO.size;
-  renderSummary(calc());
-}
 
 // Plantas por superficie
 $$('.pl-tabs button').forEach(b => b.addEventListener('click', () => {
   $$('.pl-tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   $$('.pl-pane').forEach(pn => pn.classList.toggle('on', pn.dataset.pl === b.dataset.pl));
-}));
-// Niveles de terminación (uno a la vez; viaja en la solicitud)
-let NIVEL = null;
-$$('.level').forEach(l => l.querySelector('.lv-pick').addEventListener('click', () => {
-  NIVEL = NIVEL === l.dataset.nivel ? null : l.dataset.nivel;
-  $$('.level').forEach(x => {
-    const on = x.dataset.nivel === NIVEL, b = x.querySelector('.lv-pick');
-    x.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Nivel elegido' : 'Elegir este nivel';
-  });
-  renderSummary(calc());
-  if (NIVEL) toast(`Nivel ${l.querySelector('h4').textContent} sumado a tu solicitud.`, 2800);
 }));
 
 /* ─────────── Simulador de etapas ─────────── */
@@ -2277,8 +2247,6 @@ $('.sim-controls').addEventListener('click', e => { if (e.target.closest('button
 $('.sim-controls').addEventListener('input', () => { SIM_USADO = true; renderSummary(calc()); });
 function summaryPairs(c = calc()) {
   const out = [];
-  if (PEDIDO.size) out.push(['Modelos de interés', pedidoNombres().join('; ')]);
-  if (NIVEL) out.push(['Nivel de terminación', NIVEL]);
   if (SIM_USADO) out.push(...simPairs(c));
   if (!out.length) out.push(['Consulta', 'Asesoramiento general']);
   return out;
@@ -2331,6 +2299,15 @@ if (SUC.length > 1) {
   addEventListener('keydown', e => { if (e.key === 'Escape') closeWaMenu(); });
 } else if (waOK) waFab.href = waLink(CONFIG.WHATSAPP_SALUDO);
 else { waFab.removeAttribute('target'); waFab.removeAttribute('rel'); waFab.dataset.go = 'contacto'; }
+// Catálogo: cada modelo, planta y nivel se consulta directo por WhatsApp, con lo elegido ya escrito
+const consultaTexto = item => `Hola Outlet de Casas! Quiero consultar por: ${item}. Lo vi en el catálogo de la web.`;
+function setWaItem(a, item) {
+  if (!a) return;
+  if (waOK) { a.href = waLink(consultaTexto(item)); a.target = '_blank'; }
+  else { a.href = '#contacto'; a.removeAttribute('target'); a.dataset.go = 'contacto'; }
+}
+$$('[data-pedible]').forEach(m => setWaItem(m.querySelector('.m-wa'), m.dataset.nombre));
+$$('.level').forEach(l => setWaItem(l.querySelector('.lv-wa'), 'nivel de terminación ' + l.dataset.nivel));
 $$('[data-wa-suc]').forEach(a => { const x = SUC.find(y => y.id === a.dataset.waSuc); if (x) a.href = waLink(CONFIG.WHATSAPP_SALUDO, x); });
 // Formulario: elegir a qué sucursal llega la consulta
 const sucPick = $('#sucPick');
