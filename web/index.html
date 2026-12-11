@@ -1413,6 +1413,8 @@ function setLoad(p) { ldProg = Math.max(ldProg, p); ldBar.style.transform = `sca
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 if (!gsap || !ScrollTrigger) { $('#loader').classList.add('out'); toast('No se pudo cargar GSAP desde el CDN. Revisá tu conexión.'); throw new Error('GSAP no disponible'); }
 gsap.registerPlugin(ScrollTrigger);
+// En celulares, que la barra del navegador al aparecer/ocultarse no recalcule todo (evita saltos)
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /* ─────────── Carga de imágenes ─────────── */
 function loadImage(src) {
@@ -1549,7 +1551,11 @@ async function initThree() {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   } catch (e) { return false; }
   if (!renderer.capabilities.isWebGL2) { renderer.dispose(); return false; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  // Resolución: en celular algo menor para mantener 60 cuadros por segundo; se ajusta sola si el equipo va lento
+  const TOUCH = matchMedia('(pointer: coarse)').matches;
+  scene3.dprMax = Math.min(devicePixelRatio || 1, TOUCH ? 1.5 : 1.75);
+  scene3.dpr = scene3.dprMax;
+  renderer.setPixelRatio(scene3.dpr);
   renderer.setClearColor(0x01214F, 1);
   Object.assign(scene3, { renderer, canvas });
   return true;
@@ -1835,7 +1841,15 @@ function render(now) {
   const S = scene3;
   const t = now / 1000;
   const dt = Math.min(.05, (now - (render.last || now)) / 1000); render.last = now;
-  const k = REDUCED ? 1 : 1 - Math.exp(-dt * 5);
+  // Rendimiento: si los cuadros van lentos, baja un poco la resolución (nunca menos de 1)
+  if (dt > 0) {
+    render.acc = (render.acc || 0) + dt; render.n = (render.n || 0) + 1;
+    if (render.n >= 45) {
+      const avg = render.acc / render.n; render.acc = 0; render.n = 0;
+      if (avg > .021 && S.dpr > 1) { S.dpr = Math.max(1, S.dpr - .25); S.renderer.setPixelRatio(S.dpr); layout(); }
+    }
+  }
+  const k = REDUCED ? 1 : 1 - Math.exp(-dt * 3.6);
   state.pS += (state.pT - state.pS) * k;
   const km = 1 - Math.exp(-dt * 3);
   state.mxS += (state.mx - state.mxS) * km; state.myS += (state.my - state.myS) * km;
@@ -2376,7 +2390,7 @@ async function boot() {
   st = ScrollTrigger.create({
     trigger: stageEl, start: 'top top', end: 'bottom bottom',
     onUpdate: s => { state.pT = s.progress; setIdx(idxFromP(s.progress)); heroUiFade(s.progress); },
-    snap: REDUCED ? false : { snapTo: SNAPS, duration: { min: .5, max: 1.2 }, delay: .15, ease: 'power2.inOut', directional: true },
+    snap: REDUCED ? false : { snapTo: SNAPS, duration: { min: .8, max: 1.5 }, delay: .3, ease: 'sine.inOut', directional: true },
   });
   setupScrollFX();
   setIdx(-2); heroUiFade(0); navTheme();
