@@ -1,0 +1,11 @@
+// Cloudflare Workers: publica la carpeta web/ como sitio estático (sin código de servidor).
+// "name" tiene que ser igual al nombre del Worker en el panel de Cloudflare;
+// si renombrás el Worker allá, cambialo también acá o la publicación falla.
+{
+  "name": "seeeeeeeeeeeeetfdfsaa",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./web",
+    "not_found_handling": "404-page"
+  }
+}

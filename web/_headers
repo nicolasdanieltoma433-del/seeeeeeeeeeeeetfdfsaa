@@ -1,5 +1,5 @@
-# Encabezados HTTP. Mismo formato en Cloudflare Pages y Netlify.
-# https://developers.cloudflare.com/pages/configuration/headers/
+# Encabezados HTTP. Mismo formato en Cloudflare (Workers y Pages) y Netlify.
+# https://developers.cloudflare.com/workers/static-assets/headers/
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -23,6 +23,6 @@
 /404.html
   X-Robots-Tag: noindex
 
-# La dirección técnica de Cloudflare (*.pages.dev) no se indexa: en Google solo aparece outlet-de-casas.com
-https://:project.pages.dev/*
+# La dirección técnica de Cloudflare (*.workers.dev) no se indexa: en Google solo aparece outlet-de-casas.com
+https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
