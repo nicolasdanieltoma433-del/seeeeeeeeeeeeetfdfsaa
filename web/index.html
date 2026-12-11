@@ -621,7 +621,8 @@ body.nf-badge .wa-dock{bottom:84px}
   .tb-dots{display:none}
   .tb-arrows button{width:40px;height:40px}
   .tour-hint{top:auto;bottom:calc(47svh + 26px)}
-  .is-ov .tour-hint{bottom:26%}
+  .is-ov .tour-hint{bottom:11%}
+  .sheet{clip-path:none}
   .hs-label{display:none}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .kpi:nth-child(2){border-right:0}
@@ -1938,8 +1939,10 @@ document.addEventListener('click', e => {
 const nav = $('#nav');
 function navTheme() {
   const d = $('#dossier').getBoundingClientRect().top, c = $('#contacto').getBoundingClientRect().top;
+  // Cuando la escena 3D termina y se va hacia arriba, la barra toma fondo para que el logo no se pierda sobre las fotos
+  const leaving = d >= 60 && $('#stage').getBoundingClientRect().bottom < innerHeight - 1;
   nav.classList.toggle('on-paper', d < 60 && c > 60);
-  nav.classList.toggle('on-forest', c <= 60);
+  nav.classList.toggle('on-forest', c <= 60 || leaving);
 }
 addEventListener('scroll', navTheme, { passive: true });
 
@@ -2334,7 +2337,8 @@ renderSim();
 
 /* ─────────── Animaciones de scroll del dossier ─────────── */
 function setupScrollFX() {
-  gsap.fromTo('#sheet', { clipPath: 'inset(7% 5% 0% 5% round 28px)' }, {
+  // En celular el recorte animado dejaba una franja vacía y cortaba los títulos: solo en pantallas grandes
+  if (matchMedia('(min-width: 821px)').matches) gsap.fromTo('#sheet', { clipPath: 'inset(7% 5% 0% 5% round 28px)' }, {
     clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
     scrollTrigger: { trigger: '#dossier', start: 'top bottom', end: 'top 15%', scrub: true },
   });
